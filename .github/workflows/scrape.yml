@@ -1,0 +1,42 @@
+name: 은행 채용모아 수집
+
+on:
+  schedule:
+    # KST 08:10 (UTC 23:10 전날) — 하루 1회
+    - cron: "12 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape-bank-jobs
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 공고 수집 (13개 소스 · 부분 실패 허용)
+        run: python3 scripts/scrape_bank_jobs.py
+
+      - name: data/ 변경분 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json data/institutions.json
+          if git diff --cached --quiet; then
+            echo "변경된 공고가 없습니다."
+            exit 0
+          fi
+          COUNT=$(python3 -c "import json;d=json.load(open('data/jobs.json'));print(f\"진행중 {d['stats']['open']}건 / 전체 {d['stats']['jobs']}건\")")
+          git commit -m "chore(data): 은행 채용공고 갱신 ${COUNT}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push
