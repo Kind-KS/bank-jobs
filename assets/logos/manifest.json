@@ -148,6 +148,47 @@
       "license": "권리자 표시",
       "recipe": "160x32 원본 그대로(한국수출입은행 심벌 + 워드마크)",
       "note": "기관 홈페이지(www.koreaexim.go.kr)는 TLS 중간 인증서 누락·해외 IP 차단으로 무인 수집이 안 돼, 공식 채용 사이트가 제공하는 로고 파일을 쓴다"
+    },
+    {
+      "file": "busan.png",
+      "institutions": ["busan"],
+      "type": "공식 채용 사이트",
+      "source": "https://busanbank.recruiter.co.kr/career/home (헤더 로고, https://infra1-static.recruiter.co.kr/builder/2025/08/04/53539978-a74d-4e98-a881-23da86d99d9d.png)",
+      "license": "권리자 표시",
+      "recipe": "199x55 원본 그대로(BNK 심벌 + 부산은행)"
+    },
+    {
+      "file": "kn.png",
+      "institutions": ["kn"],
+      "type": "공식 채용 사이트",
+      "source": "https://knbank.recruiter.co.kr/career/home (헤더 로고, https://infra1-static.recruiter.co.kr/builder/2025/08/04/b38ae265-048e-4e87-8f54-51cd214ed38b.png)",
+      "license": "권리자 표시",
+      "recipe": "291x58 원본 그대로(BNK 심벌 + 경남은행)"
+    },
+    {
+      "file": "jb.png",
+      "institutions": ["jb"],
+      "type": "공식 홈페이지",
+      "source": "https://www.jbbank.co.kr/img/common/renew-logo.png",
+      "license": "권리자 표시",
+      "recipe": "120x26 원본 그대로(JB 심벌 + 전북은행)"
+    },
+    {
+      "file": "kj.png",
+      "institutions": ["kj"],
+      "type": "공식 홈페이지",
+      "source": "https://www.kjbank.com/resource/img/common/logo.png (채용공고 페이지 상단 로고와 같은 파일)",
+      "license": "권리자 표시",
+      "recipe": "160x30 원본 그대로(광주은행 심벌 + 워드마크)"
+    },
+    {
+      "file": "jeju.png",
+      "institutions": ["jeju"],
+      "type": "공식 채용 사이트",
+      "source": "https://jejubank.recruiter.co.kr/career/home (헤더 로고, https://infra1-static.recruiter.co.kr/builder/2026/04/06/45f43f70-9324-480a-bc0d-43b0a9c79eda.png)",
+      "license": "권리자 표시",
+      "recipe": "296x82 원본 그대로(제주은행 심벌 + 워드마크)",
+      "note": "기관 홈페이지(www.jejubank.com)는 해외 IP 접속이 타임아웃돼 공식 채용 사이트 헤더 로고를 쓴다"
     }
   ]
 }

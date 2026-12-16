@@ -17,6 +17,8 @@
   --slate-soft: #eef1f5;
   --policy: #c2255c;
   --policy-soft: #fdeaf1;
+  --regional: #d98200;
+  --regional-soft: #fff3e0;
 
   --ink: #191f28;
   --ink-2: #333d4b;
@@ -322,6 +324,7 @@ main { padding-bottom: 56px; }
 .lg { display: inline-flex; align-items: center; gap: 5px; }
 .lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .dot-major { background: var(--blue); }
+.dot-regional { background: var(--regional); }
 .dot-policy { background: var(--policy); }
 .dot-internet { background: var(--violet); }
 .dot-mutual { background: var(--green); }
@@ -482,7 +485,8 @@ main { padding-bottom: 56px; }
 .tag.dday.today { background: var(--red-soft); color: var(--red); }
 .tag.role { background: var(--violet-soft); color: #5b46c9; }
 .tag.posted { background: var(--bg-soft); color: var(--muted); }
-.tag.group-major { background: var(--blue-soft); color: var(--blue-strong); }
+.tag.group-commercial { background: var(--blue-soft); color: var(--blue-strong); }
+.tag.group-regional { background: var(--regional-soft); color: #a86400; }
 .tag.group-policy { background: var(--policy-soft); color: var(--policy); }
 .tag.group-internet { background: var(--violet-soft); color: #5b46c9; }
 .tag.group-mutual_hq { background: var(--green-soft); color: #0b7d5d; }

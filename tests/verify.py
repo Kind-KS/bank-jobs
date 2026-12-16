@@ -6,8 +6,8 @@
   · 달력 / 목록 / 기관별 3탭 전환과 #calendar · #list · #banks 해시 딥링크
   · 정규직만 유지 — 계약직·기간제·파트타임·대체직·보조직·퇴직자 재채용·체험형 인턴 0건
   · 상시 인재풀 공고 미포함(데이터 + 화면)
-  · 기관 로고 20곳 전부 로드(naturalWidth > 0) — 목록·기관별·상세·달력 상세
-  · 업권 필터(5대·iM · **국책은행** · 인터넷은행 · 상호금융 … ) · 기관·채용구분 필터, D-3, 검색
+  · 기관 로고 25곳 전부 로드(naturalWidth > 0) — 목록·기관별·상세·달력 상세
+  · 업권 필터(**시중은행** · **지방은행** · **국책은행** · 인터넷은행 · 상호금융 … ) · 기관·채용구분 필터, D-3, 검색
   · 날짜 클릭 → 그날 마감 목록 → 공고 상세 모달(원문 링크)
   · 마감일 미정 섹션
   · 은행별 카드 → 목록 이동
@@ -150,9 +150,10 @@ def main():
                   "업데이트" in page.inner_text("#stampText")
                   and "제외" in page.inner_text("#stampText"),
                   page.inner_text("#stampText")[:80])
-            check("달력 범례에 국책은행",
-                  "국책은행" in page.inner_text(".cal-legend"),
-                  page.inner_text(".cal-legend").replace("\n", " "))
+            legend = page.inner_text(".cal-legend")
+            check("달력 범례에 시중은행·지방은행·국책은행 모두 표기",
+                  all(k in legend for k in ("시중은행", "지방은행", "국책은행")),
+                  legend.replace("\n", " "))
 
             # ── 2. 3탭 전환
             check("기본 탭 = 달력", page.locator("#viewCalendar").is_visible())
@@ -210,25 +211,41 @@ def main():
                        if i.get("logo") and not os.path.exists(os.path.join(ROOT, i["logo"]))]
             check("로고 파일이 저장소에 실제 존재", not missing, str(missing))
 
-            # ── 4c. 국책은행(KDB산업 · IBK기업 · 한국수출입) 등록·수집
-            policy_insts = [i for i in insts if i.get("group") == "policy"]
-            check("국책은행 기관 3곳 등록(KDB·IBK·수출입)",
-                  {i["id"] for i in policy_insts} == {"kdb", "ibk", "kexim"},
-                  str([(i["id"], i["name"]) for i in policy_insts]))
-            check("국책은행 로고 파일 3개 존재",
+            # ── 4c. 업권 구성 — 시중은행·지방은행·국책은행·인터넷은행
+            def ids_of(group):
+                return {i["id"] for i in insts if i.get("group") == group}
+
+            check("시중은행 6곳(KB·신한·하나·우리·NH·iM)",
+                  ids_of("commercial") == {"kb", "shinhan", "hana", "woori", "nh", "im"},
+                  str(sorted(ids_of("commercial"))))
+            check("지방은행 5곳(BNK부산·BNK경남·JB전북·JB광주·제주)",
+                  ids_of("regional") == {"busan", "kn", "jb", "kj", "jeju"},
+                  str(sorted(ids_of("regional"))))
+            check("국책은행 3곳(KDB산업·IBK기업·한국수출입)",
+                  ids_of("policy") == {"kdb", "ibk", "kexim"},
+                  str(sorted(ids_of("policy"))))
+            check("인터넷은행 3곳(케이·카카오·토스)",
+                  ids_of("internet") == {"kbank", "kakao", "toss"},
+                  str(sorted(ids_of("internet"))))
+            check("옛 그룹값 major5 가 데이터에 남아있지 않음",
+                  not any(i.get("group") == "major5" for i in insts)
+                  and not any(j.get("group") == "major5" for j in jobs))
+            check("지방은행·국책은행 로고 파일 8개 존재",
                   all(i.get("logo") and os.path.exists(os.path.join(ROOT, i["logo"]))
-                      for i in policy_insts),
-                  str([i.get("logo") for i in policy_insts]))
+                      for i in insts if i.get("group") in ("regional", "policy")),
+                  str([i.get("logo") for i in insts
+                       if i.get("group") in ("regional", "policy")]))
             src_ids = {s["id"]: s for s in data.get("sources", [])}
-            check("소스 17곳에 국책은행 3곳 + 알리오 교차확인이 포함",
-                  {"kdb", "ibk", "kexim", "alio"} <= set(src_ids)
-                  and len(data.get("sources", [])) == 17,
+            check("소스 22곳에 지방은행 5곳·국책은행 3곳·알리오 교차확인이 포함",
+                  {"busan", "kn", "jb", "kj", "jeju", "kdb", "ibk", "kexim", "alio"}
+                  <= set(src_ids) and len(data.get("sources", [])) == 22,
                   str(sorted(src_ids)))
             bad_src = [s["id"] for s in data.get("sources", []) if not s["ok"]]
             check("소스 전부 수집 성공(부분 실패 0)", not bad_src, str(bad_src))
-            pol_jobs = [j for j in jobs if j["group"] == "policy"]
-            check("국책은행 공고의 institution_id 가 3곳 중 하나",
-                  all(j["institution_id"] in {"kdb", "ibk", "kexim"} for j in pol_jobs),
+            pol_jobs = [j for j in jobs if j["group"] in ("regional", "policy")]
+            check("지방·국책은행 공고의 institution_id 가 해당 기관 중 하나",
+                  all(j["institution_id"] in ({"busan", "kn", "jb", "kj", "jeju"}
+                                               | {"kdb", "ibk", "kexim"}) for j in pol_jobs),
                   str(sorted({j["institution_id"] for j in pol_jobs})))
 
             # ── 5. 상시 인재풀 미포함
@@ -261,37 +278,31 @@ def main():
                   list_logos and all("로고" in i["alt"] for i in list_logos),
                   str(list_logos[0]["alt"] if list_logos else ""))
 
-            page.click('#sectorSeg button[data-sector="internet"]')
-            page.wait_for_timeout(200)
-            internet_n = len([j for j in jobs if j["group"] == "internet"])
-            check("업권 필터 — 인터넷은행 건수",
-                  num(page.inner_text("#listCount")) == internet_n,
-                  f"{page.inner_text('#listCount')} / 기대 {internet_n}")
-            groups = page.eval_on_selector_all(
-                "#jobList .job .tag[class*='group-']",
-                "els => els.map(e => e.textContent.trim())")
-            check("업권 필터 — 카드가 모두 인터넷은행",
-                  groups and all(g == "인터넷은행" for g in groups), str(set(groups)))
-
-            policy_n = len([j for j in jobs if j["group"] == "policy"])
-            page.click('#sectorSeg button[data-sector="policy"]')
-            page.wait_for_timeout(250)
-            check("업권 필터 — 국책은행 탭 존재·선택",
-                  page.get_attribute('#sectorSeg button[data-sector="policy"]',
-                                     'aria-selected') == "true")
-            check("업권 필터 — 국책은행 건수",
-                  num(page.inner_text("#listCount")) == policy_n,
-                  f"{page.inner_text('#listCount')} / 기대 {policy_n}")
-            if policy_n:
-                pol_groups = page.eval_on_selector_all(
-                    "#jobList .job .tag[class*='group-']",
-                    "els => els.map(e => e.textContent.trim())")
-                check("업권 필터 — 카드가 모두 국책은행",
-                      pol_groups and all(g == "국책은행" for g in pol_groups),
-                      str(set(pol_groups)))
-            else:
-                check("업권 필터 — 국책은행 진행중 0건이면 빈 상태 안내",
-                      page.locator("#listEmpty").is_visible())
+            SECTORS = [("commercial", "시중은행"), ("regional", "지방은행"), ("policy", "국책은행"),
+                       ("internet", "인터넷은행"), ("mutual_hq", "상호금융 중앙회"),
+                       ("mutual_local", "개별 상호금융"), ("association", "은행연합회")]
+            seg_labels = page.eval_on_selector_all(
+                "#sectorSeg button", "els => els.map(e => e.textContent.trim())")
+            check("업권 세그먼트 = 전체·시중은행·지방은행·국책은행·인터넷은행·상호금융 중앙회·개별 상호금융·은행연합회",
+                  seg_labels == ["전체"] + [lab for _, lab in SECTORS], str(seg_labels))
+            check("옛 분류(5대·iM은행) 표기 사라짐",
+                  not any("5대" in s for s in seg_labels), str(seg_labels))
+            for sector, label in SECTORS:
+                page.click(f'#sectorSeg button[data-sector="{sector}"]')
+                page.wait_for_timeout(200)
+                expect = len([j for j in jobs if j["group"] == sector])
+                check(f"업권 필터 — {label} 건수",
+                      num(page.inner_text("#listCount")) == expect,
+                      f"{page.inner_text('#listCount')} / 기대 {expect}")
+                if expect:
+                    tags = page.eval_on_selector_all(
+                        "#jobList .job .tag[class*='group-']",
+                        "els => els.map(e => e.textContent.trim())")
+                    check(f"업권 필터 — 카드가 모두 {label}",
+                          tags and all(g == label for g in tags), str(set(tags)))
+                else:
+                    check(f"업권 필터 — {label} 0건이면 빈 상태 안내",
+                          page.locator("#listEmpty").is_visible())
 
             page.click('#sectorSeg button[data-sector="all"]')
             page.wait_for_timeout(150)
@@ -430,18 +441,28 @@ def main():
             check("은행별 카드에 진행중 건수·대표 공고",
                   "진행중" in cards.first.inner_text() and cards.first.locator("li").count() >= 1)
             pol_cards = page.locator(
-                '#bankGrid .bank-card[data-inst="kdb"], '
-                '#bankGrid .bank-card[data-inst="ibk"], '
-                '#bankGrid .bank-card[data-inst="kexim"]')
-            check("은행별 — 국책은행 카드 3장", pol_cards.count() == 3, str(pol_cards.count()))
-            pol_logos = images(page, '#bankGrid .bank-card[data-inst="kdb"] .bank-logo img, '
-                                     '#bankGrid .bank-card[data-inst="ibk"] .bank-logo img, '
-                                     '#bankGrid .bank-card[data-inst="kexim"] .bank-logo img')
-            check("은행별 — 국책은행 로고 3장 로드(naturalWidth>0)",
-                  len(pol_logos) == 3 and all(i["ok"] for i in pol_logos),
+                '#bankGrid .bank-card[data-inst="busan"], #bankGrid .bank-card[data-inst="kn"], '
+                '#bankGrid .bank-card[data-inst="jb"], #bankGrid .bank-card[data-inst="kj"], '
+                '#bankGrid .bank-card[data-inst="jeju"], #bankGrid .bank-card[data-inst="kdb"], '
+                '#bankGrid .bank-card[data-inst="ibk"], #bankGrid .bank-card[data-inst="kexim"]')
+            check("은행별 — 지방은행 5 + 국책은행 3 카드", pol_cards.count() == 8,
+                  str(pol_cards.count()))
+            pol_logos = images(page,
+                               '#bankGrid .bank-card[data-inst="busan"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="kn"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="jb"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="kj"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="jeju"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="kdb"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="ibk"] .bank-logo img, '
+                               '#bankGrid .bank-card[data-inst="kexim"] .bank-logo img')
+            check("은행별 — 지방·국책은행 로고 8장 로드(naturalWidth>0)",
+                  len(pol_logos) == 8 and all(i["ok"] for i in pol_logos),
                   str([(i["src"], i["w"]) for i in pol_logos]))
-            check("은행별 — 국책은행 카드에 업권 표기 '국책은행'",
-                  all("국책은행" in pol_cards.nth(i).inner_text() for i in range(pol_cards.count())),
+            check("은행별 — 지방·국책은행 카드에 업권 표기 일치",
+                  all(("지방은행" if pol_cards.nth(i).get_attribute("data-inst") in
+                       ("busan", "kn", "jb", "kj", "jeju") else "국책은행")
+                      in pol_cards.nth(i).inner_text() for i in range(pol_cards.count())),
                   pol_cards.first.inner_text().replace("\n", " ")[:60])
 
             card = page.locator('#bankGrid .bank-card[data-inst="kb"]')

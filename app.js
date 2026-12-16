@@ -3,7 +3,7 @@
   "use strict";
 
   const GROUP_LABEL = {
-    major5: "5대 은행",
+    commercial: "시중은행",
     regional: "지방은행",
     policy: "국책은행",
     internet: "인터넷은행",
@@ -12,8 +12,8 @@
     association: "은행연합회",
   };
   const GROUP_COLOR = {
-    major5: "var(--blue)",
-    regional: "var(--blue)",
+    commercial: "var(--blue)",
+    regional: "var(--regional)",
     policy: "var(--policy)",
     internet: "var(--violet)",
     mutual_hq: "var(--green)",
@@ -22,7 +22,8 @@
   };
   const SECTOR_MATCH = {
     all: null,
-    major: ["major5", "regional"],
+    commercial: ["commercial"],
+    regional: ["regional"],
     policy: ["policy"],
     internet: ["internet"],
     mutual_hq: ["mutual_hq"],

@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T11:45:34+09:00",
+ "generated_at": "2026-12-16T12:06:00+09:00",
  "institutions": [
   {
    "id": "kb",
    "name": "KB국민은행",
    "sector": "bank",
-   "group": "major5",
+   "group": "commercial",
    "badge": "KB",
    "color": "#ffb800",
    "order": 1,
@@ -15,7 +15,7 @@
    "id": "shinhan",
    "name": "신한은행",
    "sector": "bank",
-   "group": "major5",
+   "group": "commercial",
    "badge": "신한",
    "color": "#0046ff",
    "order": 2,
@@ -25,7 +25,7 @@
    "id": "hana",
    "name": "하나은행",
    "sector": "bank",
-   "group": "major5",
+   "group": "commercial",
    "badge": "하나",
    "color": "#008485",
    "order": 3,
@@ -35,7 +35,7 @@
    "id": "woori",
    "name": "우리은행",
    "sector": "bank",
-   "group": "major5",
+   "group": "commercial",
    "badge": "우리",
    "color": "#0067ac",
    "order": 4,
@@ -45,7 +45,7 @@
    "id": "nh",
    "name": "NH농협은행",
    "sector": "bank",
-   "group": "major5",
+   "group": "commercial",
    "badge": "NH",
    "color": "#00a05b",
    "order": 5,
@@ -55,11 +55,61 @@
    "id": "im",
    "name": "iM뱅크",
    "sector": "bank",
-   "group": "regional",
+   "group": "commercial",
    "badge": "iM",
    "color": "#0f4c9a",
    "order": 6,
    "logo": "assets/logos/im.png"
+  },
+  {
+   "id": "busan",
+   "name": "BNK부산은행",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "부산",
+   "color": "#d6001c",
+   "order": 7,
+   "logo": "assets/logos/busan.png"
+  },
+  {
+   "id": "kn",
+   "name": "BNK경남은행",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "경남",
+   "color": "#b5121b",
+   "order": 8,
+   "logo": "assets/logos/kn.png"
+  },
+  {
+   "id": "jb",
+   "name": "JB전북은행",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "전북",
+   "color": "#1b3f7a",
+   "order": 9,
+   "logo": "assets/logos/jb.png"
+  },
+  {
+   "id": "kj",
+   "name": "JB광주은행",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "광주",
+   "color": "#11337a",
+   "order": 10,
+   "logo": "assets/logos/kj.png"
+  },
+  {
+   "id": "jeju",
+   "name": "제주은행",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "제주",
+   "color": "#0b5cd5",
+   "order": 11,
+   "logo": "assets/logos/jeju.png"
   },
   {
    "id": "kdb",
@@ -68,7 +118,7 @@
    "group": "policy",
    "badge": "KDB",
    "color": "#003a70",
-   "order": 7,
+   "order": 12,
    "logo": "assets/logos/kdb.png"
   },
   {
@@ -78,7 +128,7 @@
    "group": "policy",
    "badge": "IBK",
    "color": "#0055a2",
-   "order": 8,
+   "order": 13,
    "logo": "assets/logos/ibk.svg"
   },
   {
@@ -88,7 +138,7 @@
    "group": "policy",
    "badge": "수은",
    "color": "#0b5aa5",
-   "order": 9,
+   "order": 14,
    "logo": "assets/logos/kexim.png"
   },
   {
@@ -98,7 +148,7 @@
    "group": "internet",
    "badge": "K",
    "color": "#e6007e",
-   "order": 10,
+   "order": 15,
    "logo": "assets/logos/kbank.svg"
   },
   {
@@ -108,7 +158,7 @@
    "group": "internet",
    "badge": "kakao",
    "color": "#fee500",
-   "order": 11,
+   "order": 16,
    "logo": "assets/logos/kakao.svg"
   },
   {
@@ -118,7 +168,7 @@
    "group": "internet",
    "badge": "toss",
    "color": "#3182f6",
-   "order": 12,
+   "order": 17,
    "logo": "assets/logos/toss.png"
   },
   {
@@ -128,7 +178,7 @@
    "group": "mutual_hq",
    "badge": "농협",
    "color": "#00a05b",
-   "order": 13,
+   "order": 18,
    "logo": "assets/logos/nhhq.png"
   },
   {
@@ -138,7 +188,7 @@
    "group": "mutual_hq",
    "badge": "수협",
    "color": "#1c4fa1",
-   "order": 14,
+   "order": 19,
    "logo": "assets/logos/suhyup.svg"
   },
   {
@@ -148,7 +198,7 @@
    "group": "mutual_hq",
    "badge": "신협",
    "color": "#0073cf",
-   "order": 15,
+   "order": 20,
    "logo": "assets/logos/shinhyup.svg"
   },
   {
@@ -158,7 +208,7 @@
    "group": "mutual_hq",
    "badge": "산림",
    "color": "#2e7d32",
-   "order": 16,
+   "order": 21,
    "logo": "assets/logos/nfcf.png"
   },
   {
@@ -168,7 +218,7 @@
    "group": "association",
    "badge": "은행",
    "color": "#4e5968",
-   "order": 17,
+   "order": 22,
    "logo": "assets/logos/kfb.png"
   },
   {
@@ -178,7 +228,7 @@
    "group": "mutual_local",
    "badge": "농협",
    "color": "#00a05b",
-   "order": 18,
+   "order": 23,
    "logo": "assets/logos/coop_local.png"
   },
   {
@@ -188,7 +238,7 @@
    "group": "mutual_local",
    "badge": "신협",
    "color": "#0073cf",
-   "order": 19,
+   "order": 24,
    "logo": "assets/logos/shinhyup.svg"
   },
   {
@@ -198,7 +248,7 @@
    "group": "mutual_local",
    "badge": "산림",
    "color": "#2e7d32",
-   "order": 20,
+   "order": 25,
    "logo": "assets/logos/nfcf.png"
   }
  ]

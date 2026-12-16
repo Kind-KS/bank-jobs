@@ -1,12 +1,13 @@
 # 은행 채용모아 (bank-jobs)
 
-은행·인터넷은행·국책은행·상호금융·은행연합회의 **정규직(공개채용) 채용공고**를 **진행중인 것만** 모아
+시중은행·지방은행·국책은행·인터넷은행·상호금융·은행연합회의 **정규직(공개채용) 채용공고**를 **진행중인 것만** 모아
 **달력 · 목록 · 은행별** 세 가지 화면으로 보는 토스 UI 정적 웹앱입니다.
 계약직·기간제·파트타임 같은 비정규 공고는 수집 단계에서 제외합니다.
 
 > ⚠️ **비공식 오픈소스 프로젝트**
-> 이 사이트는 KB국민은행·신한은행·하나은행·우리은행·NH농협은행·iM뱅크·케이뱅크·카카오뱅크·토스뱅크,
-> KDB산업은행·IBK기업은행·한국수출입은행,
+> 이 사이트는 KB국민은행·신한은행·하나은행·우리은행·NH농협은행·iM뱅크,
+> BNK부산은행·BNK경남은행·JB전북은행·JB광주은행·제주은행,
+> KDB산업은행·IBK기업은행·한국수출입은행, 케이뱅크·카카오뱅크·토스뱅크,
 > 농협중앙회·수협중앙회·신협중앙회·산림조합중앙회, 은행연합회와 **아무런 관련이 없는** 개인 프로젝트입니다.
 > 공고 원문 확인과 입사지원은 각 기관의 공식 채용 사이트에서만 진행됩니다.
 > 이 사이트는 지원서를 받지 않으며, 어떤 대리 접수·수정도 하지 않습니다.
@@ -16,7 +17,7 @@
 | 탭 | 설명 |
 | --- | --- |
 | **달력** (`#calendar`) | 월간 달력에 **마감일** 기준 공고 수와 업권 색 점을 표시. 날짜를 누르면 그날 마감하는 공고가 아래에 열리고, 공고를 누르면 상세 시트가 뜹니다. 마감일이 구조화되지 않은 공고(토스 일부·수협·신협·산림조합)는 달력 아래 **‘마감일 미정 · 게시일 기준 공고’** 로 따로 모읍니다. |
-| **목록** (`#list`) | 업권(전체 · 5대·iM은행 · **국책은행** · 인터넷은행 · 상호금융 중앙회 · 개별 상호금융 · 은행연합회), 기관, 채용구분, 정렬(마감임박·게시일·기관명), **D-3 마감임박만**, 검색어로 거릅니다. |
+| **목록** (`#list`) | 업권(전체 · **시중은행** · **지방은행** · **국책은행** · 인터넷은행 · 상호금융 중앙회 · 개별 상호금융 · 은행연합회), 기관, 채용구분, 정렬(마감임박·게시일·기관명), **D-3 마감임박만**, 검색어로 거릅니다. |
 | **은행별** (`#banks`) | 기관별 카드에 **기관 공식 로고**, 진행중 건수, 가장 빠른 마감일, 대표 공고 2건을 보여 줍니다. 카드를 누르면 그 기관의 목록으로 이동합니다. 지역 농·축협 / 지역 신협(공동채용) / 지역 산림조합은 업권 카드로 묶었습니다. |
 
 상세 시트에는 기관 로고·제목·기관·업권·채용구분·접수기간·지역·사무소, **원문 공고 링크**가 나옵니다.
@@ -31,7 +32,12 @@
 | | 하나은행 | `hanabankhr.career.co.kr/jobs/Default.asp` (EUC-KR, 9페이지) |
 | | 우리은행 | `recruit.incruit.com/wooribank/job/` |
 | | NH농협은행 | `with.nonghyup.com/jbnf/jbnfLst.do` (범농협 목록) |
-| 지방은행 | iM뱅크 | Recruiter API `im.recruiter.co.kr` |
+| 시중은행 | iM뱅크 | Recruiter API `im.recruiter.co.kr` |
+| 지방은행 | BNK부산은행 | Recruiter API `busanbank.recruiter.co.kr` |
+| | BNK경남은행 | Recruiter API `knbank.recruiter.co.kr` |
+| | JB전북은행 | Recruiter API `jbbank.recruiter.co.kr` |
+| | JB광주은행 | 자체 사이트 `www.kjbank.com/ib20/mnu/BHPBKIF070200` (서버렌더 표: 번호·제목·시작일·종료일) |
+| | 제주은행 | Recruiter API `jejubank.recruiter.co.kr` |
 | 국책은행 | KDB산업은행 | 인크루트 채용사이트 `kdb.incruit.com` (홈·`hire/hirelist.asp`·`hire/viewhire.asp?projectid=` 상세의 접수기간) |
 | | IBK기업은행 | 인크루트 채용사이트 `ibk.incruit.com` (`index_main_2025.asp`의 공고 링크 + `viewhire.asp?projectid=` 상세) |
 | | 한국수출입은행 | 인크루트 채용사이트 `koreaexim.incruit.com` (홈의 접수 카드 `case_date` + `viewhire.asp?projectid=` 상세) |
@@ -65,11 +71,14 @@
 - 남기는 것: 정규직 · 신입(공개채용) · 경력(정규직) · **채용연계형**(정규직 전환 전제) · 고용형태 표기가 없는 정규 포지션.
 - `영업지원직`(농·축협) · `일반관리직` · `기능직` 은 상호금융의 **정규직 직렬**이라 제외하지 않습니다.
 - 고용형태 표기가 불명확한 공고(수협 해외 무역지원센터 현지직원 등)는 제목·직무에 계약/단기/대체 표시가 없으면 남깁니다.
+- **Recruiter 계열 소스(신한·iM·케이뱅크·은행연합회·BNK부산·BNK경남·JB전북·제주은행)** 는 목록에 고용형태가 없어,
+  상세 API(`api-recruiter.recruiter.co.kr/position/v2/jobflex/{sn}`)의 `jobDescription` 에서 **채용형태/고용형태** 줄을 한 번 더 확인합니다.
+  예: BNK경남은행 ‘창신대학영업소 사무원 채용’은 제목만 보면 정규직 같지만 상세에 `채용형태 : 계약직(사무원)` 이라 제외됩니다(2026-12-16 실제 확인).
 - 제외 건수는 `sources[].excluded_contract` · `stats.excluded_contract` 와 사유별 `stats.excluded_contract_reasons` 에 기록합니다.
 
 ## 기관 로고
 
-`assets/logos/` 에 20개 기관의 공식 로고를 **저장소에 직접 보관**합니다(외부 핫링크로 깨지지 않게).
+`assets/logos/` 에 25개 기관의 공식 로고를 **저장소에 직접 보관**합니다(외부 핫링크로 깨지지 않게).
 파일별 출처·라이선스·가공 방법은 `assets/logos/manifest.json` 에 있습니다.
 출처는 각 기관 공식 홈페이지·CI 페이지 또는 위키미디어 공용의 공개 로고 파일이며,
 로고·상표의 권리는 각 기관에 있습니다. 파일이 없거나 못 불러오면 이니셜 배지로 자동 대체합니다.
@@ -82,12 +91,12 @@
 | 우리은행 | `woori.png` | 산림조합중앙회 · 지역 산림조합 | `nfcf.png` |
 | NH농협은행 | `nh.png` | 은행연합회 | `kfb.png` |
 | iM뱅크 | `im.png` | 지역 농·축협 | `coop_local.png` |
-| KDB산업은행 | `kdb.png` | | |
-| IBK기업은행 | `ibk.svg` | | |
-| 한국수출입은행 | `kexim.png` | | |
-| 케이뱅크 | `kbank.svg` | | |
-| 카카오뱅크 | `kakao.svg` | | |
-| 토스뱅크 | `toss.png` | | |
+| BNK부산은행 | `busan.png` | KDB산업은행 | `kdb.png` |
+| BNK경남은행 | `kn.png` | IBK기업은행 | `ibk.svg` |
+| JB전북은행 | `jb.png` | 한국수출입은행 | `kexim.png` |
+| JB광주은행 | `kj.png` | 케이뱅크 | `kbank.svg` |
+| 제주은행 | `jeju.png` | 카카오뱅크 | `kakao.svg` |
+| | | 토스뱅크 | `toss.png` |
 
 ## 데이터 스키마
 
@@ -100,14 +109,14 @@
   "stats": {"jobs": 0, "open": 0, "today": 0, "d3": 0, "undated": 0,
             "excluded_pool": 0, "excluded_contract": 0, "excluded_nonjob": 0,
             "excluded_contract_reasons": {"계약·기간제": 0},
-            "sources_ok": 17, "sources_total": 17},
+            "sources_ok": 22, "sources_total": 22},
   "sources": [{"id": "kb", "name": "KB국민은행", "ok": true, "count": 11,
                "scanned": 49, "excluded_pool": 11, "excluded_contract": 26,
                "excluded_contract_reasons": {"퇴직자 재채용": 17}, "closed": 1, "error": null}],
   "jobs": [{
     "id": "kb-2612150008",
     "sector": "bank",                // bank | mutual | association  (추후 securities 확장)
-    "group": "major5",               // major5 | regional | policy | internet | mutual_hq | mutual_local | association
+    "group": "commercial",           // commercial | regional | policy | internet | mutual_hq | mutual_local | association
     "institution": "KB국민은행",
     "institution_id": "kb",
     "title": "…",
@@ -148,7 +157,7 @@ GitHub 저장소를 Vercel 프로젝트에 연결해 두면 푸시할 때마다 
 index.html            토스 UI 3탭 화면
 styles.css            디자인 시스템 (Pretendard, #3182F6, #F2F4F6)
 app.js                data/jobs.json 렌더 · 달력 · 필터 · 상세 시트 · 해시 라우팅
-assets/logos/         기관 공식 로고 20종 + manifest.json(출처·라이선스)
+assets/logos/         기관 공식 로고 25종 + manifest.json(출처·라이선스)
 data/jobs.json        수집 결과
 data/institutions.json 기관 메타
 scripts/scrape_bank_jobs.py  무인 수집기 (소스별 성공/실패·제외 건수 기록)
@@ -156,16 +165,18 @@ tests/verify.py       Playwright 검증 (3탭·해시·필터·모달·로고 �
 .github/workflows/scrape.yml  매일 1회 자동 수집 (KST 08:10)
 ```
 
-## 국책은행 수집 경로·확인 사항
+## 지방은행·국책은행 수집 경로·확인 사항
 
-세 기관 모두 **인크루트 프로젝트형 채용 사이트**를 공식 채용 홈페이지로 쓰고 있어, 목록·상세 화면만 읽으면
-진행중 공고와 접수기간을 얻습니다. `url`은 각 공고의 `viewhire.asp?projectid=…` 원문 주소입니다.
-
-| 기관 | 공식 채용 사이트 | 특이사항 |
+| 기관 (업권) | 공식 채용 사이트 | 특이사항 |
 | --- | --- | --- |
-| KDB산업은행 | <https://kdb.incruit.com> | 목록(`hire/hirelist.asp`)이 세션 쿠키를 요구해 홈을 먼저 한 번 읽고 부릅니다. 접수기간은 상세의 진행일정 표(`접수기간 : 2026. 8. 31. ∼ 9. 14.`)에서 읽습니다. 신규 포털 `recruit.kdb.co.kr`도 같은 내용을 게시합니다(둘 다 확인). |
-| IBK기업은행 | <https://ibk.incruit.com> | 홈이 메타 리프레시로 `index_main_2025.asp`를 열고, 공고가 `ibk`·`ibk1`·`ibk4` 여러 하위 도메인에 나뉩니다(2026-12-16 4건). 접수기간은 `서류접수 : ’26.8.28.∼9.14.` 표기에서 읽습니다. |
-| 한국수출입은행 | <https://koreaexim.incruit.com> | 홈 접수 카드에 상태(`진행`/`접수마감`)·기간이 그대로 있습니다. 기관 인재채용 포털 `recruit.koreaexim.go.kr/rr/HPHFRR033M01`도 같은 결과(진행중 0건, 2026-12-16). |
+| BNK부산은행 (지방) | <https://busanbank.recruiter.co.kr> | Recruiter API. 진행중 2건은 ‘전문계약직’·‘코어/피크타이머(단시간·상시)’라 모두 제외되고 정규직 0건(2026-12-16). |
+| BNK경남은행 (지방) | <https://knbank.recruiter.co.kr> | Recruiter API + 상세 고용형태 확인. ‘창신대학영업소 사무원’은 상세에 `채용형태 : 계약직(사무원)` 이라 제외, ‘CS강사’는 채용형태 표기가 없어 유지(1건 진행중). |
+| JB전북은행 (지방) | <https://jbbank.recruiter.co.kr> | Recruiter API. 2026년 신입행원(09-26 마감) 1건뿐이라 현재 0건. |
+| JB광주은행 (지방) | <https://www.kjbank.com/ib20/mnu/BHPBKIF070200> | 자체 IB20 채용 페이지가 서버렌더 표(번호·제목·시작일·종료일)로 나옵니다. 상세는 `SEQNO` 위젯 주소로 연결. 2026년 신입행원(09-30 마감) 1건이라 현재 0건. |
+| 제주은행 (지방) | <https://jejubank.recruiter.co.kr> | Recruiter API. 2026-12-16 조회 결과 등록 공고 0건. |
+| KDB산업은행 (국책) | <https://kdb.incruit.com> | 목록(`hire/hirelist.asp`)이 세션 쿠키를 요구해 홈을 먼저 한 번 읽고 부릅니다. 접수기간은 상세의 진행일정 표(`접수기간 : 2026. 8. 31. ∼ 9. 14.`)에서 읽습니다. 신규 포털 `recruit.kdb.co.kr`도 같은 내용을 게시합니다(둘 다 확인). |
+| IBK기업은행 (국책) | <https://ibk.incruit.com> | 홈이 메타 리프레시로 `index_main_2025.asp`를 열고, 공고가 `ibk`·`ibk1`·`ibk4` 여러 하위 도메인에 나뉩니다(2026-12-16 4건). 접수기간은 `서류접수 : ’26.8.28.∼9.14.` 표기에서 읽습니다. |
+| 한국수출입은행 (국책) | <https://koreaexim.incruit.com> | 홈 접수 카드에 상태(`진행`/`접수마감`)·기간이 그대로 있습니다. 기관 인재채용 포털 `recruit.koreaexim.go.kr/rr/HPHFRR033M01`도 같은 결과(진행중 0건, 2026-12-16). |
 
 - **알리오 교차확인**: 국책은행은 공고를 채용 사이트 밖(기관 홈페이지·알리오)에도 올립니다. 기획재정부 알리오에서
   `진행중` + 기관명 일치 + 고용형태 `정규직`인 건만 모아, 인크루트 쪽과 제목이 사실상 같은 공고는 빼고 더합니다.
@@ -174,10 +185,16 @@ tests/verify.py       Playwright 검증 (3탭·해시·필터·모달·로고 �
   - `www.ibk.co.kr` 의 채용공고 목록(`/engage/recruitListEngage.ibk`)은 해외 IP 접속이 타임아웃돼 수집하지 않습니다(국내망 전제).
   - `www.koreaexim.go.kr` 은 TLS 중간 인증서가 빠져 일반 클라이언트가 인증서 검증에 실패합니다. 두 기관 모두 로고도 공식 채용 사이트 파일을 씁니다.
   - `kdb.incruit.com` 의 지난 프로젝트(예: projectid=123·129)는 상세가 빈 페이지라 공고로 세지 않습니다.
+  - `www.busanbank.co.kr`·`www.knbank.co.kr`·`www.jbbank.co.kr`·`www.kjbank.com` 은 NetFunnel(유량제어) 스크립트를 거쳐야 본 화면이 열려 `urllib` 로는 본문을 얻을 수 없습니다.
+    그래서 부산·경남·전북·제주는 Recruiter API 를, 광주은행은 NetFunnel 을 거치지 않는 채용공고 목록 주소를 씁니다.
+  - `www.jejubank.com` 은 해외 IP 접속이 타임아웃돼, 제주은행 로고도 공식 채용 사이트 헤더 파일을 씁니다.
+  - `kjbank.saramin.co.kr`(사람인 채용 템플릿)은 접속이 되지 않아 쓰지 않습니다.
 - **별도 소스 확인**: Sh수협은행도 `shbank.incruit.com` 이라는 자체 채용 사이트가 있습니다(수협중앙회와 별개).
   2026-12-16 기준 진행중 공고 0건이라 이번에는 기관으로 넣지 않았습니다. 필요하면 `ibk` 와 같은 방식으로 추가하면 됩니다.
-- **2026-12-16 수집 결과**: 인크루트 기준 KDB 2건(모두 09-14 마감)·IBK 4건(1건 준정규직, 1건 체험형 인턴, 2건 마감)·
-  수출입은행 1건(10-19 마감) — 진행중 정규직은 세 곳 모두 0건이라 사이트에는 “진행중인 공고가 없습니다” 로 표시됩니다.
+- **2026-12-16 수집 결과**
+  - 국책: KDB 2건(모두 09-14 마감)·IBK 4건(준정규직 1·체험형 인턴 1·마감 2)·수출입은행 1건(10-19 마감) → 진행중 정규직 **0건**.
+  - 지방: 부산 7건 중 정규직 0(계약직 1·상시풀 2·마감 4), 경남 11건 중 **1건**(CS강사, 12-20 마감), 전북 1건(마감), 광주 1건(마감), 제주 0건.
+  - 그래서 사이트에는 해당 기관 카드가 “진행중인 공고가 없습니다” 로 표시되며, 새 공고가 올라오면 다음 자동 수집(매일 08:10 KST)에서 그대로 채워집니다.
 
 ## 로컬 실행
 

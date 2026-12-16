@@ -93,6 +93,27 @@ def http_get(url: str, cs: str | None = None, headers: dict | None = None,
     raise RuntimeError(f"GET 실패: {url} ({last})")
 
 
+def http_get_json(url: str, headers: dict | None = None,
+                  tries: int = 2, timeout: int = 40) -> dict:
+    """GET 으로 JSON 을 받아 온다(Recruiter 상세 API 등)."""
+    hdr = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
+    if headers:
+        hdr.update(headers)
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=hdr)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            return json.loads(raw)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1.2 * (i + 1))
+    raise RuntimeError(f"GET(JSON) 실패: {url} ({last})")
+
+
 def http_post_json(url: str, payload: dict, headers: dict | None = None,
                    tries: int = 3, timeout: int = 45) -> dict:
     hdr = {"User-Agent": UA, "Accept": "application/json",
@@ -216,47 +237,57 @@ def norm_category(*raws: str) -> str:
 # ── 소스 정의 ────────────────────────────────────────────────────────────────
 INSTITUTIONS = [
     # id, 기관명, 업권, 그룹, 배지, 대표색, 로고(저장소 로컬 번들)
-    {"id": "kb", "name": "KB국민은행", "sector": "bank", "group": "major5",
+    {"id": "kb", "name": "KB국민은행", "sector": "bank", "group": "commercial",
      "badge": "KB", "color": "#ffb800", "order": 1, "logo": "assets/logos/kb.svg"},
-    {"id": "shinhan", "name": "신한은행", "sector": "bank", "group": "major5",
+    {"id": "shinhan", "name": "신한은행", "sector": "bank", "group": "commercial",
      "badge": "신한", "color": "#0046ff", "order": 2, "logo": "assets/logos/shinhan.png"},
-    {"id": "hana", "name": "하나은행", "sector": "bank", "group": "major5",
+    {"id": "hana", "name": "하나은행", "sector": "bank", "group": "commercial",
      "badge": "하나", "color": "#008485", "order": 3, "logo": "assets/logos/hana.svg"},
-    {"id": "woori", "name": "우리은행", "sector": "bank", "group": "major5",
+    {"id": "woori", "name": "우리은행", "sector": "bank", "group": "commercial",
      "badge": "우리", "color": "#0067ac", "order": 4, "logo": "assets/logos/woori.png"},
-    {"id": "nh", "name": "NH농협은행", "sector": "bank", "group": "major5",
+    {"id": "nh", "name": "NH농협은행", "sector": "bank", "group": "commercial",
      "badge": "NH", "color": "#00a05b", "order": 5, "logo": "assets/logos/nh.png"},
-    {"id": "im", "name": "iM뱅크", "sector": "bank", "group": "regional",
+    {"id": "im", "name": "iM뱅크", "sector": "bank", "group": "commercial",
      "badge": "iM", "color": "#0f4c9a", "order": 6, "logo": "assets/logos/im.png"},
+    {"id": "busan", "name": "BNK부산은행", "sector": "bank", "group": "regional",
+     "badge": "부산", "color": "#d6001c", "order": 7, "logo": "assets/logos/busan.png"},
+    {"id": "kn", "name": "BNK경남은행", "sector": "bank", "group": "regional",
+     "badge": "경남", "color": "#b5121b", "order": 8, "logo": "assets/logos/kn.png"},
+    {"id": "jb", "name": "JB전북은행", "sector": "bank", "group": "regional",
+     "badge": "전북", "color": "#1b3f7a", "order": 9, "logo": "assets/logos/jb.png"},
+    {"id": "kj", "name": "JB광주은행", "sector": "bank", "group": "regional",
+     "badge": "광주", "color": "#11337a", "order": 10, "logo": "assets/logos/kj.png"},
+    {"id": "jeju", "name": "제주은행", "sector": "bank", "group": "regional",
+     "badge": "제주", "color": "#0b5cd5", "order": 11, "logo": "assets/logos/jeju.png"},
     {"id": "kdb", "name": "KDB산업은행", "sector": "bank", "group": "policy",
-     "badge": "KDB", "color": "#003a70", "order": 7, "logo": "assets/logos/kdb.png"},
+     "badge": "KDB", "color": "#003a70", "order": 12, "logo": "assets/logos/kdb.png"},
     {"id": "ibk", "name": "IBK기업은행", "sector": "bank", "group": "policy",
-     "badge": "IBK", "color": "#0055a2", "order": 8, "logo": "assets/logos/ibk.svg"},
+     "badge": "IBK", "color": "#0055a2", "order": 13, "logo": "assets/logos/ibk.svg"},
     {"id": "kexim", "name": "한국수출입은행", "sector": "bank", "group": "policy",
-     "badge": "수은", "color": "#0b5aa5", "order": 9, "logo": "assets/logos/kexim.png"},
+     "badge": "수은", "color": "#0b5aa5", "order": 14, "logo": "assets/logos/kexim.png"},
     {"id": "kbank", "name": "케이뱅크", "sector": "bank", "group": "internet",
-     "badge": "K", "color": "#e6007e", "order": 10, "logo": "assets/logos/kbank.svg"},
+     "badge": "K", "color": "#e6007e", "order": 15, "logo": "assets/logos/kbank.svg"},
     {"id": "kakao", "name": "카카오뱅크", "sector": "bank", "group": "internet",
-     "badge": "kakao", "color": "#fee500", "order": 11, "logo": "assets/logos/kakao.svg"},
+     "badge": "kakao", "color": "#fee500", "order": 16, "logo": "assets/logos/kakao.svg"},
     {"id": "toss", "name": "토스뱅크", "sector": "bank", "group": "internet",
-     "badge": "toss", "color": "#3182f6", "order": 12, "logo": "assets/logos/toss.png"},
+     "badge": "toss", "color": "#3182f6", "order": 17, "logo": "assets/logos/toss.png"},
     {"id": "nhhq", "name": "농협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "농협", "color": "#00a05b", "order": 13, "logo": "assets/logos/nhhq.png"},
+     "badge": "농협", "color": "#00a05b", "order": 18, "logo": "assets/logos/nhhq.png"},
     {"id": "suhyup", "name": "수협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "수협", "color": "#1c4fa1", "order": 14, "logo": "assets/logos/suhyup.svg"},
+     "badge": "수협", "color": "#1c4fa1", "order": 19, "logo": "assets/logos/suhyup.svg"},
     {"id": "shinhyup", "name": "신협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "신협", "color": "#0073cf", "order": 15, "logo": "assets/logos/shinhyup.svg"},
+     "badge": "신협", "color": "#0073cf", "order": 20, "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf", "name": "산림조합중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "산림", "color": "#2e7d32", "order": 16, "logo": "assets/logos/nfcf.png"},
+     "badge": "산림", "color": "#2e7d32", "order": 21, "logo": "assets/logos/nfcf.png"},
     {"id": "kfb", "name": "은행연합회", "sector": "association", "group": "association",
-     "badge": "은행", "color": "#4e5968", "order": 17, "logo": "assets/logos/kfb.png"},
+     "badge": "은행", "color": "#4e5968", "order": 22, "logo": "assets/logos/kfb.png"},
     {"id": "coop_local", "name": "지역 농·축협", "sector": "mutual", "group": "mutual_local",
-     "badge": "농협", "color": "#00a05b", "order": 18, "logo": "assets/logos/coop_local.png"},
+     "badge": "농협", "color": "#00a05b", "order": 23, "logo": "assets/logos/coop_local.png"},
     {"id": "shinhyup_local", "name": "지역 신협(공동채용)", "sector": "mutual",
-     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 19,
+     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 24,
      "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf_local", "name": "지역 산림조합", "sector": "mutual",
-     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 20,
+     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 25,
      "logo": "assets/logos/nfcf.png"},
 ]
 INST_BY_ID = {i["id"]: i for i in INSTITUTIONS}
@@ -374,13 +405,31 @@ RECRUITER_SITES = {
     "kfb": "kfbrecruit.recruiter.co.kr",
 }
 CAREER_TYPE = {"NEW": "신입", "CAREER": "경력", "ANY": "무관"}
+RECRUITER_DETAIL = RECRUITER_API + "/position/v2/jobflex/{sn}"
+# 목록에는 고용형태가 없고 상세(jobDescription)에만 적히는 경우가 있어 상세에서 한 줄을 뽑는다.
+#   예) "■ 근무조건 - 채용형태 : 계약직(사무원) - 근무기간 : 1년" → "계약직(사무원) - 근무기간 : 1년"
+EMP_LINE_RE = re.compile(r"(?:채용\s*형태|고용\s*형태)\s*[:：]\s*([^\n]{0,24})")
+
+
+def recruiter_employment(prefix: str, sn) -> str:
+    """Recruiter 상세에서 고용형태 한 줄을 골라 낸다(없으면 빈 문자열)."""
+    try:
+        d = http_get_json(RECRUITER_DETAIL.format(sn=sn),
+                          headers={"prefix": prefix, "Origin": f"https://{prefix}",
+                                   "Referer": f"https://{prefix}/"})
+    except Exception:  # noqa: BLE001
+        return ""
+    desc = clean(d.get("jobDescription") or "")
+    m = EMP_LINE_RE.search(desc)
+    return m.group(1).strip() if m else ""
 
 
 def collect_recruiter(source_id: str, inst_id: str, prefix: str,
-                      max_pages: int = 10) -> dict:
+                      max_pages: int = 10, check_employment: bool = True) -> dict:
     headers = {"prefix": prefix, "Origin": f"https://{prefix}",
                "Referer": f"https://{prefix}/"}
     jobs, excluded, closed, scanned = [], 0, 0, 0
+    emp_excluded, emp_reasons, emp_samples = 0, {}, []
     page = 1
     while page <= max_pages:
         data = http_post_json(RECRUITER_API + "/position/v1/jobflex",
@@ -398,6 +447,20 @@ def collect_recruiter(source_id: str, inst_id: str, prefix: str,
             if it.get("submissionStatus") != "IN_SUBMISSION" or (end and end < TODAY):
                 closed += 1
                 continue
+            sn = it.get("positionSn")
+            employment = ""
+            if check_employment:
+                employment = recruiter_employment(prefix, sn)
+                if employment:
+                    reason_emp = contract_reason(employment)
+                    if reason_emp:
+                        emp_excluded += 1
+                        emp_reasons[reason_emp] = emp_reasons.get(reason_emp, 0) + 1
+                        if len(emp_samples) < 3:
+                            emp_samples.append(f"{clean(title)[:50]} ({employment})")
+                        time.sleep(0.2)
+                        continue
+                time.sleep(0.2)
             tags = " ".join(t.get("tagName", "") for t in it.get("tagList", []) or [])
             cat_raw = it.get("classificationCode") or ""
             career = CAREER_TYPE.get(it.get("careerType") or "", "")
@@ -406,16 +469,17 @@ def collect_recruiter(source_id: str, inst_id: str, prefix: str,
                 category_candidates.append(career)
             category_candidates.append(tags)
             category = norm_category(*category_candidates)
-            sn = it.get("positionSn")
             jobs.append(make_job(source_id, inst_id, str(sn), title,
                                  category=category, start=start, end=end,
-                                 url=f"https://{prefix}/career/jobs/{sn}"))
+                                 url=f"https://{prefix}/career/jobs/{sn}",
+                                 extra={"employment": employment} if employment else None))
         pg = data.get("pagination") or {}
         if page >= int(pg.get("totalPages") or 1):
             break
         page += 1
     return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
-            "closed": closed}
+            "closed": closed, "employment_excluded": emp_excluded,
+            "employment_reasons": emp_reasons, "employment_samples": emp_samples}
 
 
 # ── 4) 카카오뱅크 (recruit.kakaobank.com) ───────────────────────────────────
@@ -1158,6 +1222,45 @@ def collect_alio(prior_jobs: list[dict], window_days: int = 120,
             "pre_excluded": pre_excluded, "pre_reasons": reasons, "dup_skipped": dup}
 
 
+# ── 10) JB광주은행 자체 채용공고 (www.kjbank.com) ──────────────────────────────
+# 광주은행은 인터넷뱅킹과 같은 IB20 프레임 안에 채용공고 목록을 둔다. 목록 페이지가
+# 서버렌더 표로 나오고(번호·제목·시작일·종료일), 상세는 `SEQNO`를 받는 위젯 주소로 연다.
+KJ_LIST = "https://www.kjbank.com/ib20/mnu/BHPBKIF070200"
+KJ_DETAIL = ("https://www.kjbank.com/ib20/wgt/BHPBKIF070200V10:BHPBKIF070200V20"
+             "?END_NO=10&PAGE_NO=1&SEQNO={seq}&SRCH_CTNT_S100=&STRT_NO=1&action_type=wgt"
+             "&ib20_cur_mnu=BHPBKIF070200&ib20_pre_wgt=BHPBKIF070200V10")
+KJ_ROW_RE = re.compile(
+    r"onDetail\('(\d+)'[^)]*\)[^>]*>(.*?)</a>.*?<td>\s*(\d{4}-\d{2}-\d{2})\s*</td>"
+    r"\s*<td>\s*(\d{4}-\d{2}-\d{2})", re.S)
+
+
+def collect_kjbank(source_id: str = "kj", inst_id: str = "kj", max_pages: int = 2) -> dict:
+    jobs, excluded, closed, scanned = [], 0, 0, 0
+    for page in range(1, max_pages + 1):
+        url = KJ_LIST if page == 1 else KJ_LIST + f"?PAGE_NO={page}"
+        html = http_get(url)
+        rows = KJ_ROW_RE.findall(html)
+        if not rows:
+            break
+        scanned += len(rows)
+        for seq, title, start_s, end_s in rows:
+            title = clean(title)
+            if not title:
+                continue
+            if is_pool(title):
+                excluded += 1
+                continue
+            start, end = parse_dot_date(start_s), parse_dot_date(end_s)
+            if end and end < TODAY:
+                closed += 1
+                continue
+            jobs.append(make_job(source_id, inst_id, seq, title,
+                                 category=norm_category(title), start=start, end=end,
+                                 url=KJ_DETAIL.format(seq=seq)))
+        time.sleep(0.4)
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded, "closed": closed}
+
+
 # ── 실행 ────────────────────────────────────────────────────────────────────
 COLLECTORS = {
     "kb": ("KB국민은행", "kb", lambda: collect_incruit("kb", "kb", "kbstar")),
@@ -1167,6 +1270,15 @@ COLLECTORS = {
     "hana": ("하나은행", "hana", lambda: collect_hana("hana", "hana")),
     "nh": ("범농협(NH농협은행·농협중앙회·농·축협)", "nh", lambda: collect_nh()),
     "im": ("iM뱅크", "im", lambda: collect_recruiter("im", "im", "im.recruiter.co.kr")),
+    "busan": ("BNK부산은행", "busan",
+              lambda: collect_recruiter("busan", "busan", "busanbank.recruiter.co.kr")),
+    "kn": ("BNK경남은행", "kn",
+           lambda: collect_recruiter("kn", "kn", "knbank.recruiter.co.kr")),
+    "jb": ("JB전북은행", "jb",
+           lambda: collect_recruiter("jb", "jb", "jbbank.recruiter.co.kr")),
+    "kj": ("JB광주은행", "kj", lambda: collect_kjbank("kj", "kj")),
+    "jeju": ("제주은행", "jeju",
+             lambda: collect_recruiter("jeju", "jeju", "jejubank.recruiter.co.kr")),
     "kdb": ("KDB산업은행", "kdb", lambda: collect_incruit_policy("kdb", "kdb")),
     "ibk": ("IBK기업은행", "ibk", lambda: collect_incruit_policy("ibk", "ibk")),
     "kexim": ("한국수출입은행", "kexim", lambda: collect_incruit_policy("kexim", "kexim")),
@@ -1208,9 +1320,11 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0,
         jobs, contract_n, nonjob_n = [], 0, 0
         reasons: dict[str, int] = {}
         samples: list[str] = []
-        # 알리오처럼 고용형태 칸으로 이미 걸러 낸 소스는 그 건수를 그대로 더한다
-        contract_n = int(res.get("pre_excluded") or 0)
+        # 알리오·Recruiter 상세처럼 고용형태 칸으로 이미 걸러 낸 소스는 그 건수를 그대로 더한다
+        contract_n = int(res.get("pre_excluded") or 0) + int(res.get("employment_excluded") or 0)
         for k, v in (res.get("pre_reasons") or {}).items():
+            reasons[k] = reasons.get(k, 0) + v
+        for k, v in (res.get("employment_reasons") or {}).items():
             reasons[k] = reasons.get(k, 0) + v
         for j in jobs_raw:
             title = j["title"]
@@ -1239,7 +1353,7 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0,
             "excluded_pool": res.get("excluded_pool", 0),
             "excluded_contract": contract_n,
             "excluded_contract_reasons": reasons,
-            "excluded_contract_samples": samples,
+            "excluded_contract_samples": (list(res.get("employment_samples") or []) + samples)[:3],
             "excluded_nonjob": nonjob_n,
             "closed": res.get("closed", 0),
             "excluded_notice": notice_n,
