@@ -83,23 +83,32 @@
   };
 
   /* ── 데이터 ─────────────────────────────────────────── */
+  // 배포본은 저장소의 최신 JSON 을 직접 읽어, GitHub Actions 가 하루 한 번 커밋한
+  // 공고가 재배포 없이 바로 반영된다. 로컬(개발·검증)에서는 같은 폴더의 파일을 읽는다.
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)
+    || location.protocol === "file:";
+  const RAW_BASE = "https://raw.githubusercontent.com/Kind-KS/bank-jobs/main/";
+
+  async function fetchJSON(path) {
+    const urls = IS_LOCAL ? [path] : [RAW_BASE + path + "?v=" + Date.now(), path];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (err) { /* 다음 경로로 */ }
+    }
+    return null;
+  }
+
   async function load() {
-    try {
-      const res = await fetch("data/jobs.json", { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      state.data = await res.json();
-    } catch (err) {
+    const data = await fetchJSON("data/jobs.json");
+    if (!data) {
       $("#stampText").textContent = "공고를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.";
-      console.error("jobs.json 로드 실패", err);
       return;
     }
-    try {
-      const r2 = await fetch("data/institutions.json", { cache: "no-store" });
-      if (r2.ok) {
-        const d2 = await r2.json();
-        (d2.institutions || []).forEach((i) => { state.insts[i.id] = i; });
-      }
-    } catch (err) { /* 기관 메타가 없어도 공고는 그린다 */ }
+    state.data = data;
+    const d2 = await fetchJSON("data/institutions.json");
+    if (d2) (d2.institutions || []).forEach((i) => { state.insts[i.id] = i; });
 
     const now = new Date();
     state.calYear = now.getFullYear();

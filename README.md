@@ -79,6 +79,13 @@
 `data/institutions.json` — 기관 메타(이니셜 배지, 대표색, 업권, 그룹, 정렬 순서).
 증권사를 붙일 때는 `sector: "securities"`, 새 `group` 값과 기관 항목만 추가하면 됩니다.
 
+## 데이터 갱신 방식
+
+배포본은 `data/jobs.json` 을 **저장소의 최신 파일(raw.githubusercontent.com)** 에서 읽습니다.
+그래서 GitHub Actions 가 하루 한 번 커밋하는 것만으로 사이트가 재배포 없이 갱신되고,
+같은 폴더의 `data/jobs.json` 은 로컬 실행·검증용 폴백으로 남습니다.
+GitHub 저장소를 Vercel 프로젝트에 연결해 두면 푸시할 때마다 자동 배포도 함께 일어납니다.
+
 ## 구조
 
 ```
