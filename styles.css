@@ -185,6 +185,17 @@ main { padding-bottom: 56px; }
   background: var(--green);
   box-shadow: 0 0 0 3px var(--green-soft);
 }
+.hero-rule {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--muted-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-xs);
+  padding: 9px 11px;
+}
+.hero-rule b { color: var(--ink-3); font-weight: 700; }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -421,6 +432,35 @@ main { padding-bottom: 56px; }
   background: var(--slate);
   flex: none;
 }
+/* 기관 공식 로고(로컬 번들) — 흰 둥근 배지 위에 비율 유지 */
+.bank-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 1px rgba(17, 24, 39, .03);
+  overflow: hidden;
+}
+.bank-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.bank-logo.sm { width: 46px; height: 24px; padding: 2px 3px; border-radius: 7px; }
+.bank-logo.md { width: 62px; height: 38px; padding: 4px 5px; border-radius: 11px; }
+.bank-logo.fallback {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  border-color: transparent;
+  padding: 0;
+}
+.bank-logo.fallback img { display: none; }
 .bank-name { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 .tag {
   display: inline-flex;
@@ -544,13 +584,7 @@ main { padding-bottom: 56px; }
 .bank-card:hover { border-color: var(--blue-line); box-shadow: var(--sh-2); transform: translateY(-1px); }
 .bank-card.quiet { background: #fbfcfd; }
 .bank-card.quiet .bank-card-nums b { color: var(--muted-2); }
-.bank-card-top { display: flex; align-items: center; gap: 9px; }
-.bank-card-id {
-  width: 34px; height: 34px; border-radius: 10px;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-size: 11.5px; font-weight: 800; color: #fff; letter-spacing: -.02em;
-  flex: none;
-}
+.bank-card-top { display: flex; align-items: center; gap: 10px; }
 .bank-card-name { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
 .bank-card-sub { font-size: 11.5px; color: var(--muted-2); font-weight: 600; margin-left: auto; }
 .bank-card-nums { display: flex; align-items: baseline; gap: 6px; }
@@ -606,7 +640,8 @@ main { padding-bottom: 56px; }
   width: 30px; height: 30px; border-radius: 50%;
   background: var(--bg-soft); color: var(--ink-3); font-size: 17px; line-height: 1;
 }
-.modal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding-right: 34px; }
+.modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-right: 34px; }
+.modal-logo { display: inline-flex; flex: none; }
 .modal-inst { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 .modal-title { margin: 0 0 14px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
 .modal-meta {

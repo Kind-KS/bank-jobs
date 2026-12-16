@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>은행 채용모아 — 은행·상호금융 채용공고 한눈에</title>
-<meta name="description" content="KB국민·신한·하나·우리·NH농협·iM·케이뱅크·카카오뱅크·토스뱅크와 상호금융(농협·수협·신협·산림조합), 은행연합회 채용공고를 달력·목록·은행별로 모아 보는 비공식 오픈소스 뷰어입니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
+<meta name="description" content="KB국민·신한·하나·우리·NH농협·iM·케이뱅크·카카오뱅크·토스뱅크와 상호금융(농협·수협·신협·산림조합), 은행연합회의 정규직(공개채용) 채용공고를 달력·목록·기관별로 모아 보는 비공식 오픈소스 뷰어입니다. 계약직·기간제·파트타임 공고는 수집에서 제외합니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
 <meta name="application-name" content="은행 채용모아" />
 <meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="은행 채용모아 — 은행·상호금융 채용공고 한눈에" />
-<meta property="og:description" content="은행·인터넷은행·상호금융·은행연합회 채용공고를 마감일 달력과 목록, 은행별 카드로 모아 보는 비공식 오픈소스 뷰어." />
+<meta property="og:title" content="은행 채용모아 — 은행·상호금융 정규직 채용 한눈에" />
+<meta property="og:description" content="은행·인터넷은행·상호금융·은행연합회의 정규직(공개채용) 채용공고를 마감일 달력과 목록, 기관별 카드로 모아 보는 비공식 오픈소스 뷰어. 계약직·기간제·파트타임은 제외." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="styles.css" />
@@ -36,20 +36,24 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <h1>은행·상호금융 채용공고 한눈에</h1>
+      <h1>은행·상호금융 정규직 채용 한눈에</h1>
       <p class="hero-sub">
         KB국민 · 신한 · 하나 · 우리 · NH농협 · iM · 케이뱅크 · 카카오뱅크 · 토스뱅크,
-        그리고 농협·수협·신협·산림조합 상호금융과 은행연합회 공고를
+        그리고 농협·수협·신협·산림조합 상호금융과 은행연합회의 <b>정규직(공개채용)</b> 공고를
         <b>진행중인 것만</b> 모았습니다.
       </p>
       <p class="hero-stamp"><span class="dot"></span><span id="stampText">공고를 불러오는 중…</span></p>
+      <p class="hero-rule">
+        수집 기준 — 정규직 공개채용만 담고, <b>계약직·일반(전문)계약직·기간제·임시직·위촉직·
+        산전후(육아휴직)대체직·파트타임·시간제·사무(영업)보조·퇴직자 재채용·체험형 인턴</b>은
+        수집 단계에서 제외합니다. 정규직 전환을 전제로 한 채용연계형은 포함합니다.
+      </p>
     </div>
     <div class="stats" id="jobSummary" aria-label="요약">
       <div class="stat"><span class="sk">진행중</span><strong class="sv" id="statOpen">–</strong></div>
       <div class="stat"><span class="sk">오늘 마감</span><strong class="sv hot" id="statToday">–</strong></div>
       <div class="stat"><span class="sk">D-3 이내</span><strong class="sv soon" id="statD3">–</strong></div>
-      <div class="stat"><span class="sk">수집 공고</span><strong class="sv" id="statAll">–</strong></div>
-    </div>
+      <div class="stat"><span class="sk">수집 공고</span><strong class="sv" id="statAll">–</strong></div>    </div>
   </section>
 
   <div class="viewtabs-wrap">
@@ -152,7 +156,7 @@
       <h2 class="list-title">기관별로 보기</h2>
       <span class="count-pill" id="bankCount">0곳</span>
     </div>
-    <p class="banks-note">카드를 누르면 그 기관의 공고 목록으로 이동합니다. 지역 조합은 업권 카드로 묶었습니다.</p>
+    <p class="banks-note">카드를 누르면 그 기관의 공고 목록으로 이동합니다. 지역 조합은 업권 카드로 묶었습니다. 기관 로고는 각 기관 공식 홈페이지·CI 자료에서 받아 저장소에 직접 보관합니다.</p>
     <div class="bank-grid" id="bankGrid"></div>
   </section>
 
@@ -169,8 +173,8 @@
     </p>
     <p class="footer-sub">
       공고 데이터는 각 기관 공개 채용 페이지에서 하루 한 번 자동 수집합니다.
-      상시 인재풀 공고는 수집에서 제외합니다.
-      상표와 로고는 각 권리자에게 있습니다.
+      상시 인재풀 공고와 계약직·기간제·파트타임·체험형 인턴 공고는 수집에서 제외합니다.
+      기관 로고·상표는 각 권리자에게 있습니다.
     </p>
   </div>
 </footer>
@@ -181,7 +185,7 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
     <div class="modal-head">
-      <span class="bank-badge" id="modalBadge">은행</span>
+      <span class="modal-logo" id="modalBadge"></span>
       <span class="modal-inst" id="modalInst">기관</span>
     </div>
     <h3 class="modal-title" id="modalTitle">공고</h3>

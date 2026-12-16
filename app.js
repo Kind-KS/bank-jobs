@@ -129,8 +129,34 @@
   function instInfo(job) {
     return state.insts[job.institution_id] || {
       name: job.institution, badge: (job.institution || "?").slice(0, 1),
-      color: "#4e5968", group: job.group,
+      color: "#4e5968", group: job.group, logo: "",
     };
+  }
+
+  /* 기관 로고(저장소에 로컬 번들한 공식 CI) — 파일이 없으면 글자 배지로 대체한다. */
+  function logoNode(info, size) {
+    const box = el("span", "bank-logo " + size);
+    const name = info.name || "기관";
+    if (info.logo) {
+      const img = document.createElement("img");
+      img.src = info.logo;
+      img.alt = name + " 로고";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        box.classList.add("fallback");
+        box.textContent = info.badge || name.slice(0, 1);
+        box.style.background = info.color || "#4e5968";
+        box.style.color = info.color === "#fee500" ? "#191f28" : "#fff";
+      });
+      box.appendChild(img);
+    } else {
+      box.classList.add("fallback");
+      box.textContent = info.badge || name.slice(0, 1);
+      box.style.background = info.color || "#4e5968";
+      box.style.color = info.color === "#fee500" ? "#191f28" : "#fff";
+    }
+    return box;
   }
 
   function renderSummary() {
@@ -144,8 +170,12 @@
       ? state.data.generated_at.replace("T", " ").slice(0, 16)
       : "";
     const ok = st.sources_ok, tot = st.sources_total;
+    const excl = [];
+    if (st.excluded_contract) excl.push(`비정규(계약직 등) ${st.excluded_contract}건`);
+    if (st.excluded_pool) excl.push(`상시 인재풀 ${st.excluded_pool}건`);
     $("#stampText").textContent = when
-      ? `업데이트 ${when} · ${ok}/${tot}개 소스 수집 · 상시 인재풀 ${st.excluded_pool}건 제외`
+      ? `업데이트 ${when} · ${ok}/${tot}개 소스 · 정규직 공개채용만`
+        + (excl.length ? ` · ${excl.join(" · ")} 제외` : "")
       : "공고를 불러오는 중…";
   }
 
@@ -159,7 +189,8 @@
       o.textContent = i.name;
       instSel.appendChild(o);
     });
-    const cats = Array.from(new Set(jobs().map((j) => j.category).filter(Boolean))).sort();
+    const cats = Array.from(new Set(jobs().map((j) => j.category)
+      .filter((c) => c && c !== "계약직" && c !== "파트타임"))).sort();
     const catSel = $("#catSel");
     cats.forEach((c) => {
       const o = document.createElement("option");
@@ -275,10 +306,7 @@
 
     const top = el("div", "job-top");
     const info = instInfo(job);
-    const badge = el("span", "bank-badge", info.badge || "은행");
-    badge.style.background = info.color || "#4e5968";
-    badge.style.color = info.color === "#fee500" ? "#191f28" : "#fff";
-    top.appendChild(badge);
+    top.appendChild(logoNode(info, "sm"));
     top.appendChild(el("span", "bank-name", job.institution));
     top.appendChild(el("span", "tag group-" + (job.group || "association"),
       GROUP_LABEL[job.group] || "기타"));
@@ -408,10 +436,7 @@
       if (!openItems.length) card.classList.add("quiet");
 
       const top = el("div", "bank-card-top");
-      const idb = el("span", "bank-card-id", inst.badge || inst.name.slice(0, 1));
-      idb.style.background = inst.color || "#4e5968";
-      if (inst.color === "#fee500") idb.style.color = "#191f28";
-      top.appendChild(idb);
+      top.appendChild(logoNode(inst, "md"));
       top.appendChild(el("span", "bank-card-name", inst.name));
       top.appendChild(el("span", "bank-card-sub", GROUP_LABEL[inst.group] || ""));
       card.appendChild(top);
@@ -453,9 +478,10 @@
   function openModal(job) {
     lastFocused = document.activeElement;
     const info = instInfo(job);
-    $("#modalBadge").textContent = info.badge || "은행";
-    $("#modalBadge").style.background = info.color || "#4e5968";
-    $("#modalBadge").style.color = info.color === "#fee500" ? "#191f28" : "#fff";
+    const badgeBox = $("#modalBadge");
+    badgeBox.textContent = "";
+    badgeBox.className = "modal-logo";
+    badgeBox.appendChild(logoNode(info, "md"));
     $("#modalInst").textContent = job.institution;
     $("#modalTitle").textContent = job.title;
     const dl = $("#modalMeta");

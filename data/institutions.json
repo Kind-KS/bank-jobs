@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:42:16+09:00",
+ "generated_at": "2026-12-16T11:22:59+09:00",
  "institutions": [
   {
    "id": "kb",
@@ -8,7 +8,8 @@
    "group": "major5",
    "badge": "KB",
    "color": "#ffb800",
-   "order": 1
+   "order": 1,
+   "logo": "assets/logos/kb.svg"
   },
   {
    "id": "shinhan",
@@ -17,7 +18,8 @@
    "group": "major5",
    "badge": "신한",
    "color": "#0046ff",
-   "order": 2
+   "order": 2,
+   "logo": "assets/logos/shinhan.png"
   },
   {
    "id": "hana",
@@ -26,7 +28,8 @@
    "group": "major5",
    "badge": "하나",
    "color": "#008485",
-   "order": 3
+   "order": 3,
+   "logo": "assets/logos/hana.svg"
   },
   {
    "id": "woori",
@@ -35,7 +38,8 @@
    "group": "major5",
    "badge": "우리",
    "color": "#0067ac",
-   "order": 4
+   "order": 4,
+   "logo": "assets/logos/woori.png"
   },
   {
    "id": "nh",
@@ -44,7 +48,8 @@
    "group": "major5",
    "badge": "NH",
    "color": "#00a05b",
-   "order": 5
+   "order": 5,
+   "logo": "assets/logos/nh.png"
   },
   {
    "id": "im",
@@ -53,7 +58,8 @@
    "group": "regional",
    "badge": "iM",
    "color": "#0f4c9a",
-   "order": 6
+   "order": 6,
+   "logo": "assets/logos/im.png"
   },
   {
    "id": "kbank",
@@ -62,16 +68,18 @@
    "group": "internet",
    "badge": "K",
    "color": "#e6007e",
-   "order": 7
+   "order": 7,
+   "logo": "assets/logos/kbank.svg"
   },
   {
    "id": "kakao",
    "name": "카카오뱅크",
    "sector": "bank",
    "group": "internet",
-   "badge": " kakao",
+   "badge": "kakao",
    "color": "#fee500",
-   "order": 8
+   "order": 8,
+   "logo": "assets/logos/kakao.svg"
   },
   {
    "id": "toss",
@@ -80,7 +88,8 @@
    "group": "internet",
    "badge": "toss",
    "color": "#3182f6",
-   "order": 9
+   "order": 9,
+   "logo": "assets/logos/toss.png"
   },
   {
    "id": "nhhq",
@@ -89,7 +98,8 @@
    "group": "mutual_hq",
    "badge": "농협",
    "color": "#00a05b",
-   "order": 10
+   "order": 10,
+   "logo": "assets/logos/nhhq.png"
   },
   {
    "id": "suhyup",
@@ -98,7 +108,8 @@
    "group": "mutual_hq",
    "badge": "수협",
    "color": "#1c4fa1",
-   "order": 11
+   "order": 11,
+   "logo": "assets/logos/suhyup.svg"
   },
   {
    "id": "shinhyup",
@@ -107,7 +118,8 @@
    "group": "mutual_hq",
    "badge": "신협",
    "color": "#0073cf",
-   "order": 12
+   "order": 12,
+   "logo": "assets/logos/shinhyup.svg"
   },
   {
    "id": "nfcf",
@@ -116,7 +128,8 @@
    "group": "mutual_hq",
    "badge": "산림",
    "color": "#2e7d32",
-   "order": 13
+   "order": 13,
+   "logo": "assets/logos/nfcf.png"
   },
   {
    "id": "kfb",
@@ -125,7 +138,8 @@
    "group": "association",
    "badge": "은행",
    "color": "#4e5968",
-   "order": 14
+   "order": 14,
+   "logo": "assets/logos/kfb.png"
   },
   {
    "id": "coop_local",
@@ -134,7 +148,8 @@
    "group": "mutual_local",
    "badge": "농협",
    "color": "#00a05b",
-   "order": 15
+   "order": 15,
+   "logo": "assets/logos/coop_local.png"
   },
   {
    "id": "shinhyup_local",
@@ -143,7 +158,8 @@
    "group": "mutual_local",
    "badge": "신협",
    "color": "#0073cf",
-   "order": 16
+   "order": 16,
+   "logo": "assets/logos/shinhyup.svg"
   },
   {
    "id": "nfcf_local",
@@ -152,7 +168,8 @@
    "group": "mutual_local",
    "badge": "산림",
    "color": "#2e7d32",
-   "order": 17
+   "order": 17,
+   "logo": "assets/logos/nfcf.png"
   }
  ]
 }

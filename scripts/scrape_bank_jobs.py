@@ -13,6 +13,10 @@
   협회     : 은행연합회(Recruiter)
 
 규칙
+  - 정규직(공개채용·신입·경력 정규직) 채용만 남긴다. 계약직·일반/전문계약직·기간제·
+    임시직·위촉직·산전후(육아휴직)대체직·파트타임·시간제·아르바이트·사무(영업)보조·
+    퇴직자 재채용·체험형 인턴은 수집 단계에서 제외하고 소스별 제외 건수를 남긴다.
+    (정규직 전환을 전제로 한 '채용연계형' 인턴은 정규직 채용으로 보고 남긴다.)
   - 상시 인재풀(인재 Pool·상시 등록·상시 모집 등) 공고는 수집 단계에서 제외하고
     소스별 제외 건수만 meta 에 남긴다.
   - 한 소스가 실패해도 나머지 소스는 그대로 반영한다(부분 실패 허용).
@@ -145,64 +149,107 @@ def is_notice(title: str) -> bool:
     return bool(NOTICE_RE.search(title or ""))
 
 
+# ── 비정규(계약직) 제외 규칙 ──────────────────────────────────────────────────
+# 사용자 지시: "정규직채용(공개채용)만 하고 계약직은 필요없어."
+# 제목·고용형태(원문 표기)·정규화 구분을 모두 보고, 정규직이 아닌 고용형태를 걸러 낸다.
+# '영업지원직'·'일반관리직'·'기능직'은 농협·축협·산림조합의 정규직 직렬이므로 제외하지 않는다.
+CONTRACT_RULES = [
+    ("계약·기간제", [r"계약직", r"계약\s*인력", r"계약제", r"일반\s*계약", r"전문\s*계약",
+                 r"업무\s*지원\s*계약", r"계약\s*사원", r"계약\s*근로", r"기간제", r"기간직",
+                 r"임시직", r"임시\s*근로", r"단기\s*(계약|근로|직)", r"촉탁", r"위촉직",
+                 r"무기\s*계약"]),
+    ("대체직", [r"산전\s*후", r"출산\s*대체", r"육아\s*휴직\s*대체", r"대체직"]),
+    ("파트타임·시간제", [r"파트\s*타임", r"파트\s*타이머", r"시간제", r"단시간", r"아르바이트",
+                    r"\balba\b", r"\bPT\b", r"주말\s*및\s*휴일\s*근무"]),
+    ("보조·지원직", [r"사무\s*지원직", r"사무\s*보조", r"업무\s*보조", r"영업\s*보조",
+                 r"단순\s*보조", r"보조\s*인력", r"지원\s*인력"]),
+    ("퇴직자 재채용", [r"퇴직\s*직원\s*재채용", r"퇴직자\s*재채용"]),
+    ("비정규 인턴", [r"체험형\s*인턴", r"인턴십", r"인턴\s*근로"]),
+]
+CONTRACT_RULES = [(label, re.compile("|".join(pats), re.I)) for label, pats in CONTRACT_RULES]
+KEEP_OVERRIDE_RE = re.compile(r"채용\s*연계형|정규직\s*전환", re.I)
+NONJOB_RE = re.compile(r"홍보\s*대사|서포터즈|기자단|모니터\s*단|명예\s*시민", re.I)
+
+
+def contract_reason(*texts: str) -> str | None:
+    """비정규 계약직이면 사유 라벨, 정규직이면 None."""
+    text = " ".join(t for t in texts if t)
+    if not text:
+        return None
+    if KEEP_OVERRIDE_RE.search(text):
+        return None
+    for label, rx in CONTRACT_RULES:
+        if rx.search(text):
+            return label
+    return None
+
+
+def is_nonjob(title: str) -> bool:
+    """채용이 아닌 모집(홍보대사·서포터즈 등)인지."""
+    return bool(NONJOB_RE.search(title or ""))
+
+
 # ── 채용구분 정규화 ──────────────────────────────────────────────────────────
 def norm_category(*raws: str) -> str:
-    """여러 표기(태그·구분·제목)에서 채용구분 하나를 골라 정규화한다."""
+    """여러 표기(태그·구분·제목)에서 채용구분 하나를 골라 정규화한다.
+
+    남는 공고는 정규직 채용뿐이므로 구분도 정규직 기준으로만 나눈다.
+    (계약직·파트타임·인턴은 수집 단계에서 걸러져 화면에 오지 않는다.)
+    """
     text = " ".join(r for r in raws if r).lower()
     rules = [
-        (("인턴", "intern"), "인턴"),
+        (("채용연계형",), "채용연계형"),
         (("공개채용", "공채"), "공채"),
         (("신입",), "신입"),
-        (("계약", "기간제", "contract", "비정규"), "계약직"),
-        (("파트", "파트타임", "시간제"), "파트타임"),
-        (("경력", "career", "퇴직직원", "전문직무", "전문계약", "전문"), "경력"),
-        (("수시",), "수시"),
+        (("경력", "career", "전문직무", "전문인력"), "경력"),
+        (("정규직",), "정규직"),
+        (("무관",), "무관"),
     ]
     for keys, label in rules:
         if any(k in text for k in keys):
             return label
-    if re.search(r"\bpt\b", text):
-        return "파트타임"
     return "기타"
 
 
 # ── 소스 정의 ────────────────────────────────────────────────────────────────
 INSTITUTIONS = [
-    # id, 기관명, 업권, 그룹, 배지, 대표색
+    # id, 기관명, 업권, 그룹, 배지, 대표색, 로고(저장소 로컬 번들)
     {"id": "kb", "name": "KB국민은행", "sector": "bank", "group": "major5",
-     "badge": "KB", "color": "#ffb800", "order": 1},
+     "badge": "KB", "color": "#ffb800", "order": 1, "logo": "assets/logos/kb.svg"},
     {"id": "shinhan", "name": "신한은행", "sector": "bank", "group": "major5",
-     "badge": "신한", "color": "#0046ff", "order": 2},
+     "badge": "신한", "color": "#0046ff", "order": 2, "logo": "assets/logos/shinhan.png"},
     {"id": "hana", "name": "하나은행", "sector": "bank", "group": "major5",
-     "badge": "하나", "color": "#008485", "order": 3},
+     "badge": "하나", "color": "#008485", "order": 3, "logo": "assets/logos/hana.svg"},
     {"id": "woori", "name": "우리은행", "sector": "bank", "group": "major5",
-     "badge": "우리", "color": "#0067ac", "order": 4},
+     "badge": "우리", "color": "#0067ac", "order": 4, "logo": "assets/logos/woori.png"},
     {"id": "nh", "name": "NH농협은행", "sector": "bank", "group": "major5",
-     "badge": "NH", "color": "#00a05b", "order": 5},
+     "badge": "NH", "color": "#00a05b", "order": 5, "logo": "assets/logos/nh.png"},
     {"id": "im", "name": "iM뱅크", "sector": "bank", "group": "regional",
-     "badge": "iM", "color": "#0f4c9a", "order": 6},
+     "badge": "iM", "color": "#0f4c9a", "order": 6, "logo": "assets/logos/im.png"},
     {"id": "kbank", "name": "케이뱅크", "sector": "bank", "group": "internet",
-     "badge": "K", "color": "#e6007e", "order": 7},
+     "badge": "K", "color": "#e6007e", "order": 7, "logo": "assets/logos/kbank.svg"},
     {"id": "kakao", "name": "카카오뱅크", "sector": "bank", "group": "internet",
-     "badge": " kakao", "color": "#fee500", "order": 8},
+     "badge": "kakao", "color": "#fee500", "order": 8, "logo": "assets/logos/kakao.svg"},
     {"id": "toss", "name": "토스뱅크", "sector": "bank", "group": "internet",
-     "badge": "toss", "color": "#3182f6", "order": 9},
+     "badge": "toss", "color": "#3182f6", "order": 9, "logo": "assets/logos/toss.png"},
     {"id": "nhhq", "name": "농협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "농협", "color": "#00a05b", "order": 10},
+     "badge": "농협", "color": "#00a05b", "order": 10, "logo": "assets/logos/nhhq.png"},
     {"id": "suhyup", "name": "수협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "수협", "color": "#1c4fa1", "order": 11},
+     "badge": "수협", "color": "#1c4fa1", "order": 11, "logo": "assets/logos/suhyup.svg"},
     {"id": "shinhyup", "name": "신협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "신협", "color": "#0073cf", "order": 12},
+     "badge": "신협", "color": "#0073cf", "order": 12, "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf", "name": "산림조합중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "산림", "color": "#2e7d32", "order": 13},
+     "badge": "산림", "color": "#2e7d32", "order": 13, "logo": "assets/logos/nfcf.png"},
     {"id": "kfb", "name": "은행연합회", "sector": "association", "group": "association",
-     "badge": "은행", "color": "#4e5968", "order": 14},
+     "badge": "은행", "color": "#4e5968", "order": 14, "logo": "assets/logos/kfb.png"},
     {"id": "coop_local", "name": "지역 농·축협", "sector": "mutual", "group": "mutual_local",
-     "badge": "농협", "color": "#00a05b", "order": 15},
+     "badge": "농협", "color": "#00a05b", "order": 15, "logo": "assets/logos/coop_local.png"},
     {"id": "shinhyup_local", "name": "지역 신협(공동채용)", "sector": "mutual",
-     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 16},
+     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 16,
+     "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf_local", "name": "지역 산림조합", "sector": "mutual",
-     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 17},
+     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 17,
+     "logo": "assets/logos/nfcf.png"},
 ]
 INST_BY_ID = {i["id"]: i for i in INSTITUTIONS}
 
@@ -810,8 +857,28 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
             res = collect_nh(max_pages=max_pages, budget=args_budget)
         else:
             res = fn()
-        jobs = [j for j in res["jobs"] if not is_pool(j["title"]) and not is_notice(j["title"])]
-        notice_n = sum(1 for j in res["jobs"] if is_notice(j["title"]))
+        jobs_raw = res["jobs"]
+        jobs, contract_n, nonjob_n = [], 0, 0
+        reasons: dict[str, int] = {}
+        samples: list[str] = []
+        for j in jobs_raw:
+            title = j["title"]
+            if is_pool(title):
+                continue
+            if is_notice(title):
+                continue
+            if is_nonjob(title):
+                nonjob_n += 1
+                continue
+            reason = contract_reason(title, j.get("category_raw", ""), j.get("category", ""))
+            if reason:
+                contract_n += 1
+                reasons[reason] = reasons.get(reason, 0) + 1
+                if len(samples) < 3:
+                    samples.append(title[:60])
+                continue
+            jobs.append(j)
+        notice_n = sum(1 for j in jobs_raw if is_notice(j["title"]))
         meta = {
             "id": key,
             "name": name,
@@ -819,6 +886,10 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
             "count": len(jobs),
             "scanned": res.get("scanned", 0),
             "excluded_pool": res.get("excluded_pool", 0),
+            "excluded_contract": contract_n,
+            "excluded_contract_reasons": reasons,
+            "excluded_contract_samples": samples,
+            "excluded_nonjob": nonjob_n,
             "closed": res.get("closed", 0),
             "excluded_notice": notice_n,
             "skipped_other": res.get("skipped_other", 0),
@@ -829,15 +900,17 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
             "seconds": round(time.time() - t0, 1),
         }
         print(f"    → {len(jobs)}건 (스캔 {meta['scanned']}, 인재풀 제외 "
-              f"{meta['excluded_pool']}, 마감 {meta['closed']}, "
+              f"{meta['excluded_pool']}, 계약직 제외 {contract_n}, 마감 {meta['closed']}, "
               f"{meta['seconds']}초)", flush=True)
         return {"meta": meta, "jobs": jobs}
     except Exception as e:  # noqa: BLE001
         msg = f"{type(e).__name__}: {e}"
         print(f"    ✗ 실패 — {msg}", flush=True)
         return {"meta": {"id": key, "name": name, "ok": False, "count": 0,
-                         "scanned": 0, "excluded_pool": 0, "closed": 0,
-                         "error": msg, "seconds": round(time.time() - t0, 1)},
+                         "scanned": 0, "excluded_pool": 0, "excluded_contract": 0,
+                         "excluded_contract_reasons": {}, "excluded_nonjob": 0,
+                         "closed": 0, "error": msg,
+                         "seconds": round(time.time() - t0, 1)},
                 "jobs": []}
 
 
@@ -885,6 +958,12 @@ def main() -> int:
     today_n = sum(1 for j in deadline_jobs if j["end_date"] == TODAY.isoformat())
     excluded_total = sum(s.get("excluded_pool", 0) for s in sources)
     notice_total = sum(s.get("excluded_notice", 0) for s in sources)
+    contract_total = sum(s.get("excluded_contract", 0) for s in sources)
+    nonjob_total = sum(s.get("excluded_nonjob", 0) for s in sources)
+    contract_reasons: dict[str, int] = {}
+    for s in sources:
+        for k, v in (s.get("excluded_contract_reasons") or {}).items():
+            contract_reasons[k] = contract_reasons.get(k, 0) + v
 
     payload = {
         "generated_at": NOW.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
@@ -897,6 +976,9 @@ def main() -> int:
             "undated": len(jobs) - open_count,
             "excluded_pool": excluded_total,
             "excluded_notice": notice_total,
+            "excluded_contract": contract_total,
+            "excluded_contract_reasons": contract_reasons,
+            "excluded_nonjob": nonjob_total,
             "sources_ok": sum(1 for s in sources if s["ok"]),
             "sources_total": len(sources),
         },
@@ -913,11 +995,13 @@ def main() -> int:
                   f, ensure_ascii=False, indent=1)
 
     print(f"\n완료 — 전체 {len(jobs)}건 · 마감일 있음 {open_count}건 · 오늘 마감 {today_n}건 "
-          f"· D-3 {d3}건 · 인재풀 제외 {excluded_total}건 · 결과공고 제외 {notice_total}건")
+          f"· D-3 {d3}건 · 인재풀 제외 {excluded_total}건 · 계약직 제외 {contract_total}건 "
+          f"· 결과공고 제외 {notice_total}건 · 비채용 {nonjob_total}건")
     for s in sources:
         flag = "✅" if s["ok"] else "❌"
         print(f"  {flag} {s['name']}: {s['count']}건 (스캔 {s['scanned']}, "
-              f"인재풀 {s['excluded_pool']}, 마감 {s['closed']})"
+              f"인재풀 {s['excluded_pool']}, 계약직 {s.get('excluded_contract', 0)}, "
+              f"마감 {s['closed']})"
               + (f" — {s['error']}" if s["error"] else ""))
     print(f"저장: {JOBS_PATH}")
     return 0

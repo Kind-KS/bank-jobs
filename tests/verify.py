@@ -3,8 +3,10 @@
 """은행 채용모아 — 로컬 HTTP 서버 + Playwright 검증.
 
 확인 항목
-  · 달력 / 목록 / 은행별 3탭 전환과 #calendar · #list · #banks 해시 딥링크
+  · 달력 / 목록 / 기관별 3탭 전환과 #calendar · #list · #banks 해시 딥링크
+  · 정규직만 유지 — 계약직·기간제·파트타임·대체직·보조직·퇴직자 재채용·체험형 인턴 0건
   · 상시 인재풀 공고 미포함(데이터 + 화면)
+  · 기관 로고 17곳 전부 로드(naturalWidth > 0) — 목록·기관별·상세·달력 상세
   · 업권·기관·채용구분 필터, D-3 마감임박, 검색
   · 날짜 클릭 → 그날 마감 목록 → 공고 상세 모달(원문 링크)
   · 마감일 미정 섹션
@@ -30,6 +32,13 @@ BASE = f"http://127.0.0.1:{PORT}/"
 results = []
 POOL_RE = re.compile(r"인재\s*pool|인력\s*pool|talent\s*pool|인재풀|인력풀|상시\s*pool|"
                      r"상시\s*등록|상시\s*모집|상시\s*채용", re.I)
+# 수집에서 빠져 있어야 하는 비정규 고용형태
+CONTRACT_RE = re.compile(
+    r"계약직|계약\s*인력|계약제|일반\s*계약|전문\s*계약|업무\s*지원\s*계약|기간제|기간직|"
+    r"임시직|단기\s*(계약|근로|직)|촉탁|위촉직|산전\s*후|대체직|파트\s*타임|파트\s*타이머|"
+    r"시간제|단시간|아르바이트|사무\s*지원직|사무\s*보조|업무\s*보조|영업\s*보조|"
+    r"퇴직\s*직원\s*재채용|체험형\s*인턴", re.I)
+BAD_CATEGORIES = {"계약직", "파트타임", "인턴", "수시"}
 
 
 def num(text):
@@ -71,6 +80,15 @@ def serve():
     return httpd
 
 
+def images(page, selector):
+    """선택자에 걸린 img 들의 로드 상태를 돌려준다."""
+    return page.eval_on_selector_all(
+        selector,
+        "els => els.map(e => ({src: e.getAttribute('src') || '', "
+        "alt: e.getAttribute('alt') || '', "
+        "ok: e.complete && e.naturalWidth > 0, w: e.naturalWidth}))")
+
+
 def main():
     env = dict(os.environ)
     deps = ":".join([
@@ -99,6 +117,9 @@ def main():
 
     print(f"데이터: 전체 {len(jobs)}건 · 마감일 있음 {len(deadline_jobs)}건 · "
           f"마감일 미정 {len(undated)}건 · 시험 날짜 {busy_day[0]} ({len(busy_day[1])}건)")
+
+    insts = json.load(open(os.path.join(ROOT, "data", "institutions.json"),
+                           encoding="utf-8"))["institutions"]
 
     httpd = serve()
     errors = []
@@ -158,7 +179,35 @@ def main():
                 check(f"딥링크 {h} 로 바로 열림", p2.locator(sel).is_visible())
                 p2.close()
 
-            # ── 4. 상시 인재풀 미포함
+            # ── 4. 정규직만 — 비정규 계약직 미포함
+            contract_titles = [j["title"] for j in jobs
+                               if CONTRACT_RE.search(j["title"])
+                               or CONTRACT_RE.search(j.get("category_raw") or "")]
+            check("데이터에 비정규(계약직·기간제·파트타임 등) 공고 0건",
+                  not contract_titles, str(contract_titles[:3]))
+            bad_cat = [j["title"] for j in jobs if j.get("category") in BAD_CATEGORIES]
+            check("채용구분에 계약직·파트타임·인턴 항목 0건", not bad_cat, str(bad_cat[:3]))
+            check("메타에 계약직 제외 건수 기록",
+                  isinstance(data["stats"].get("excluded_contract"), int)
+                  and data["stats"]["excluded_contract"] > 0,
+                  str(data["stats"].get("excluded_contract")))
+            check("메타에 제외 사유별 집계",
+                  bool(data["stats"].get("excluded_contract_reasons")),
+                  str(data["stats"].get("excluded_contract_reasons"))[:70])
+            cat_options = page.eval_on_selector_all(
+                "#catSel option", "els => els.map(e => e.textContent.trim())")
+            check("채용구분 선택지에 계약직 없음",
+                  not any(c in BAD_CATEGORIES for c in cat_options), str(cat_options))
+
+            # ── 4b. 기관 로고 — 파일·경로 먼저
+            check(f"기관 {len(insts)}곳 모두 로고 경로 보유",
+                  all(i.get("logo") for i in insts),
+                  str([i["id"] for i in insts if not i.get("logo")]))
+            missing = [i["logo"] for i in insts
+                       if i.get("logo") and not os.path.exists(os.path.join(ROOT, i["logo"]))]
+            check("로고 파일이 저장소에 실제 존재", not missing, str(missing))
+
+            # ── 5. 상시 인재풀 미포함
             pool_titles = [j["title"] for j in jobs if POOL_RE.search(j["title"])]
             check("데이터에 상시 인재풀 공고 0건", not pool_titles, str(pool_titles[:2]))
             check("메타에 인재풀 제외 건수 기록",
@@ -178,6 +227,15 @@ def main():
             check("목록 카드 수 = 전체 건수",
                   page.locator("#jobList .job").count() == total_n,
                   str(page.locator("#jobList .job").count()))
+            list_logos = images(page, "#jobList .job .bank-logo img")
+            check("목록 카드 로고 수 = 공고 수", len(list_logos) == total_n,
+                  f"{len(list_logos)} / 기대 {total_n}")
+            check("목록 카드 로고 전부 로드(naturalWidth>0)",
+                  list_logos and all(i["ok"] for i in list_logos),
+                  str([i["src"] for i in list_logos if not i["ok"]][:3]))
+            check("목록 카드 로고 alt 에 기관명",
+                  list_logos and all("로고" in i["alt"] for i in list_logos),
+                  str(list_logos[0]["alt"] if list_logos else ""))
 
             page.click('#sectorSeg button[data-sector="internet"]')
             page.wait_for_timeout(200)
@@ -270,6 +328,10 @@ def main():
             check("날짜 목록 카드 수 일치",
                   page.locator("#dayList .job").count() == len(day_jobs),
                   str(page.locator("#dayList .job").count()))
+            day_logos = images(page, "#dayList .job .bank-logo img")
+            check("달력 상세 로고 전부 로드",
+                  day_logos and all(i["ok"] for i in day_logos),
+                  f"{len(day_logos)}장 / 실패 {[i['src'] for i in day_logos if not i['ok']][:2]}")
 
             page.locator("#dayList .job").first.click()
             page.wait_for_timeout(300)
@@ -278,6 +340,10 @@ def main():
             meta_text = page.inner_text("#modalMeta")
             check("모달에 업권·채용구분·접수기간",
                   all(k in meta_text for k in ("업권", "채용구분", "접수기간")), meta_text[:80])
+            modal_logo = images(page, "#modalBadge img")
+            check("모달에 기관 로고 표시(로드됨)",
+                  len(modal_logo) == 1 and modal_logo[0]["ok"],
+                  str(modal_logo))
             href = page.get_attribute("#modalLink", "href")
             check("모달 원문 링크", bool(href) and href.startswith("http"), str(href)[:60])
             check("모달 링크 새 창", page.get_attribute("#modalLink", "target") == "_blank")
@@ -303,6 +369,20 @@ def main():
             page.wait_for_timeout(300)
             cards = page.locator("#bankGrid .bank-card")
             check("은행별 카드 수", cards.count() >= 14, str(cards.count()))
+            check("은행별 카드 수 = 등록 기관 수", cards.count() == len(insts),
+                  f"{cards.count()} / 기대 {len(insts)}")
+            bank_logos = images(page, "#bankGrid .bank-card .bank-logo img")
+            check("은행별 카드 로고 수 = 기관 수", len(bank_logos) == len(insts),
+                  f"{len(bank_logos)} / 기대 {len(insts)}")
+            check("은행별 카드 로고 전부 로드(naturalWidth>0) · 기관별 다른 파일",
+                  bank_logos and all(i["ok"] for i in bank_logos)
+                  and len({i["src"] for i in bank_logos}) >= 14,
+                  f"실패 {[i['src'] for i in bank_logos if not i['ok']][:3]} / "
+                  f"종류 {len({i['src'] for i in bank_logos})}")
+            bank_logo_box = page.locator('#bankGrid .bank-card .bank-logo').first.bounding_box() or {}
+            check("카드 로고가 배지 안에 비율 유지로 들어감",
+                  bank_logo_box.get("width", 0) >= 40 and bank_logo_box.get("height", 0) >= 30,
+                  str(bank_logo_box))
             check("은행별 카드에 진행중 건수·대표 공고",
                   "진행중" in cards.first.inner_text() and cards.first.locator("li").count() >= 1)
             card = page.locator('#bankGrid .bank-card[data-inst="kb"]')
@@ -333,6 +413,9 @@ def main():
             check("모바일 — 은행별 탭 가로 스크롤 0",
                   mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"),
                   mob.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
+            mob_logos = images(mob, "#bankGrid .bank-card .bank-logo img")
+            check("모바일 — 은행별 카드 로고 전부 로드",
+                  mob_logos and all(i["ok"] for i in mob_logos), str(len(mob_logos)))
             mob.locator("#bankGrid .bank-card").first.click()
             mob.wait_for_timeout(300)
             mob.locator("#jobList .job").first.click()

@@ -1,0 +1,126 @@
+{
+  "_note": "기관 공식 CI/로고를 저장소에 직접 보관(로컬 번들)해 외부 핫링크로 깨지지 않게 한다. 로고·상표의 권리는 각 기관에 있으며, 이 사이트는 비공식 뷰어다.",
+  "collected_at": "2026-12-16",
+  "logos": [
+    {
+      "file": "kb.svg",
+      "institutions": ["kb"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:KB_logo.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로"
+    },
+    {
+      "file": "shinhan.png",
+      "institutions": ["shinhan"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:Shinhan_Bank_logo.png",
+      "license": "로고(단순 문자·도형) — 권리자 표시",
+      "recipe": "578x168 → 여백 제거 후 520px"
+    },
+    {
+      "file": "hana.svg",
+      "institutions": ["hana"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:Hana_Bank_Logo_(kor).svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로(국문 로고타입)"
+    },
+    {
+      "file": "woori.png",
+      "institutions": ["woori"],
+      "type": "공식 홈페이지",
+      "source": "https://www.wooribank.com/ (https://simg.wooribank.com/img/intro/header/h1_01.png)",
+      "license": "권리자 표시",
+      "recipe": "122x31 원본, 여백만 정리"
+    },
+    {
+      "file": "nh.png",
+      "institutions": ["nh"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:NH농협은행_로고.jpg",
+      "license": "Public domain",
+      "recipe": "685x102 → 흰 배경 투명 처리, 520px"
+    },
+    {
+      "file": "im.png",
+      "institutions": ["im"],
+      "type": "공식 CI 페이지",
+      "source": "https://www.imbank.co.kr/cms/dgi/sdd_4/sdd_41/1187587_1663.html (ci_signature1.jpg)",
+      "license": "권리자 표시",
+      "recipe": "340x100 회색 배경 제거·여백 크롭 → 199x34"
+    },
+    {
+      "file": "kbank.svg",
+      "institutions": ["kbank"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:Kbank_logo.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로(공식 사이트 헤더 워드마크와 동일)"
+    },
+    {
+      "file": "kakao.svg",
+      "institutions": ["kakao"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:KakaoBank_logo.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로"
+    },
+    {
+      "file": "toss.png",
+      "institutions": ["toss"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:TossBank_Logo_Primary.png",
+      "license": "Public domain",
+      "recipe": "6000x2500 → 여백 크롭·900px"
+    },
+    {
+      "file": "nhhq.png",
+      "institutions": ["nhhq"],
+      "type": "공식 홈페이지",
+      "source": "https://www.nonghyup.com/ (https://www.nonghyup.com/images/common/logo_nh_main.png)",
+      "license": "권리자 표시",
+      "recipe": "164x30 원본, 여백만 정리"
+    },
+    {
+      "file": "suhyup.svg",
+      "institutions": ["suhyup"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:NFFC_(SuHyup)_Logo.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로"
+    },
+    {
+      "file": "shinhyup.svg",
+      "institutions": ["shinhyup", "shinhyup_local"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:신협_로고.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로"
+    },
+    {
+      "file": "nfcf.png",
+      "institutions": ["nfcf", "nfcf_local"],
+      "type": "공식 홈페이지",
+      "source": "https://www.nfcf.or.kr/images/common/logo.png",
+      "license": "권리자 표시",
+      "recipe": "250x47 → 흰 배경 투명 처리"
+    },
+    {
+      "file": "kfb.png",
+      "institutions": ["kfb"],
+      "type": "공식 홈페이지",
+      "source": "https://www.kfb.or.kr/ (https://www.kfb.or.kr/images/common/header_logo.png)",
+      "license": "권리자 표시",
+      "recipe": "133x58 원본, 여백만 정리"
+    },
+    {
+      "file": "coop_local.png",
+      "institutions": ["coop_local"],
+      "type": "공식 홈페이지",
+      "source": "https://www.nonghyup.com/ (https://www.nonghyup.com/images/common/logo_nh.png)",
+      "license": "권리자 표시",
+      "recipe": "133x25 원본, 여백만 정리 — 지역 농·축협 공통 농협 CI"
+    }
+  ]
+}
