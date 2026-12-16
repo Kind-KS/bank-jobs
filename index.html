@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>은행 채용모아 — 은행·상호금융 채용공고 한눈에</title>
+<meta name="description" content="KB국민·신한·하나·우리·NH농협·iM·케이뱅크·카카오뱅크·토스뱅크와 상호금융(농협·수협·신협·산림조합), 은행연합회 채용공고를 달력·목록·은행별로 모아 보는 비공식 오픈소스 뷰어입니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
+<meta name="application-name" content="은행 채용모아" />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:title" content="은행 채용모아 — 은행·상호금융 채용공고 한눈에" />
+<meta property="og:description" content="은행·인터넷은행·상호금융·은행연합회 채용공고를 마감일 달력과 목록, 은행별 카드로 모아 보는 비공식 오픈소스 뷰어." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="은행 채용모아 처음으로">
+      <span class="brand-mark" aria-hidden="true">🏦</span>
+      <span class="brand-txt">은행 채용모아</span>
+      <span class="brand-tag">JOBS</span>
+    </a>
+    <div class="topbar-tools">
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="공고명·기관·직무 검색" autocomplete="off" aria-label="채용공고 검색" />
+        <button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>은행·상호금융 채용공고 한눈에</h1>
+      <p class="hero-sub">
+        KB국민 · 신한 · 하나 · 우리 · NH농협 · iM · 케이뱅크 · 카카오뱅크 · 토스뱅크,
+        그리고 농협·수협·신협·산림조합 상호금융과 은행연합회 공고를
+        <b>진행중인 것만</b> 모았습니다.
+      </p>
+      <p class="hero-stamp"><span class="dot"></span><span id="stampText">공고를 불러오는 중…</span></p>
+    </div>
+    <div class="stats" id="jobSummary" aria-label="요약">
+      <div class="stat"><span class="sk">진행중</span><strong class="sv" id="statOpen">–</strong></div>
+      <div class="stat"><span class="sk">오늘 마감</span><strong class="sv hot" id="statToday">–</strong></div>
+      <div class="stat"><span class="sk">D-3 이내</span><strong class="sv soon" id="statD3">–</strong></div>
+      <div class="stat"><span class="sk">수집 공고</span><strong class="sv" id="statAll">–</strong></div>
+    </div>
+  </section>
+
+  <div class="viewtabs-wrap">
+    <nav class="viewtabs" id="viewTabs" role="tablist" aria-label="화면">
+      <button type="button" role="tab" data-view="calendar" aria-selected="true" aria-controls="viewCalendar">달력</button>
+      <button type="button" role="tab" data-view="list" aria-selected="false" aria-controls="viewList">목록</button>
+      <button type="button" role="tab" data-view="banks" aria-selected="false" aria-controls="viewBanks">은행별</button>
+    </nav>
+  </div>
+
+  <!-- ── 탭 1 : 달력 ─────────────────────────────────────────── -->
+  <section class="view" id="viewCalendar" role="tabpanel" aria-label="달력">
+    <div class="panel cal-panel">
+      <div class="cal-head">
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev" type="button" aria-label="이전 달">‹</button>
+          <h2 class="cal-title" id="calTitle">–</h2>
+          <button class="icon-btn" id="calNext" type="button" aria-label="다음 달">›</button>
+        </div>
+        <button class="ghost-btn" id="calToday" type="button">오늘</button>
+      </div>
+      <div class="cal-legend">
+        <span class="lg"><i class="dot-major"></i>5대·iM</span>
+        <span class="lg"><i class="dot-internet"></i>인터넷은행</span>
+        <span class="lg"><i class="dot-mutual"></i>상호금융 중앙회</span>
+        <span class="lg"><i class="dot-local"></i>개별 상호금융</span>
+        <span class="lg"><i class="dot-assoc"></i>은행연합회</span>
+      </div>
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="마감일 달력"></div>
+      <p class="cal-note">숫자는 그날 <b>마감</b>하는 공고 수입니다. 날짜를 누르면 아래에 목록이 열립니다.</p>
+    </div>
+
+    <div class="panel day-panel" id="dayPanel" hidden>
+      <div class="panel-head">
+        <h3 id="dayTitle">–</h3>
+        <span class="count-pill" id="dayCount">0건</span>
+      </div>
+      <ul class="job-list" id="dayList"></ul>
+    </div>
+
+    <section class="undated" id="undatedSection">
+      <div class="panel-head undated-head">
+        <h3>마감일 미정 · 게시일 기준 공고</h3>
+        <span class="count-pill soft" id="undatedCount">0건</span>
+      </div>
+      <p class="undated-note">
+        토스뱅크 일부·수협·신협·산림조합처럼 목록에 마감일이 구조화되어 있지 않은 공고입니다.
+        게시일과 원문 링크만 보여 주니 지원 전에 원문에서 접수기간을 확인하세요.
+      </p>
+      <ul class="job-list" id="undatedList"></ul>
+    </section>
+  </section>
+
+  <!-- ── 탭 2 : 목록 ─────────────────────────────────────────── -->
+  <section class="view" id="viewList" role="tabpanel" aria-label="목록" hidden>
+    <div class="panel" id="filterPanel">
+      <div class="seg seg-lg" id="sectorSeg" role="tablist" aria-label="업권">
+        <button type="button" role="tab" data-sector="all" aria-selected="true">전체</button>
+        <button type="button" role="tab" data-sector="major" aria-selected="false">5대·iM은행</button>
+        <button type="button" role="tab" data-sector="internet" aria-selected="false">인터넷은행</button>
+        <button type="button" role="tab" data-sector="mutual_hq" aria-selected="false">상호금융 중앙회</button>
+        <button type="button" role="tab" data-sector="mutual_local" aria-selected="false">개별 상호금융</button>
+        <button type="button" role="tab" data-sector="association" aria-selected="false">은행연합회</button>
+      </div>
+      <div class="filter-row">
+        <label class="field">
+          <span class="field-label">기관</span>
+          <select id="instSel"><option value="all">전체 기관</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">채용구분</span>
+          <select id="catSel"><option value="all">전체</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">정렬</span>
+          <select id="sortSel">
+            <option value="deadline">마감임박순</option>
+            <option value="latest">게시일 최신순</option>
+            <option value="name">기관명순</option>
+          </select>
+        </label>
+        <button class="toggle" id="d3Only" type="button" aria-pressed="false">
+          <span class="toggle-knob" aria-hidden="true"></span>D-3 마감임박만
+        </button>
+      </div>
+    </div>
+
+    <div class="list-head">
+      <h2 class="list-title" id="listTitle">전체 공고</h2>
+      <span class="count-pill" id="listCount">0건</span>
+      <button class="ghost-btn" id="listReset" type="button" hidden>필터 초기화</button>
+    </div>
+    <ul class="job-list" id="jobList"></ul>
+    <p class="empty" id="listEmpty" hidden>조건에 맞는 공고가 없습니다. 필터를 바꿔 보세요.</p>
+  </section>
+
+  <!-- ── 탭 3 : 은행별 ───────────────────────────────────────── -->
+  <section class="view" id="viewBanks" role="tabpanel" aria-label="은행별" hidden>
+    <div class="panel-head banks-head">
+      <h2 class="list-title">기관별로 보기</h2>
+      <span class="count-pill" id="bankCount">0곳</span>
+    </div>
+    <p class="banks-note">카드를 누르면 그 기관의 공고 목록으로 이동합니다. 지역 조합은 업권 카드로 묶었습니다.</p>
+    <div class="bank-grid" id="bankGrid"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-strong">비공식 오픈소스 프로젝트</p>
+    <p>
+      이 사이트는 KB국민은행·신한은행·하나은행·우리은행·NH농협은행·iM뱅크·케이뱅크·카카오뱅크·토스뱅크,
+      농협중앙회·수협중앙회·신협중앙회·산림조합중앙회, 은행연합회와 <b>아무런 관련이 없는</b> 개인 프로젝트입니다.
+      공고의 원문 확인과 입사지원은 각 기관의 공식 채용 사이트에서만 진행됩니다.
+      이 사이트는 지원서를 받지 않으며, 어떤 대리 접수·수정도 하지 않습니다.
+    </p>
+    <p class="footer-sub">
+      공고 데이터는 각 기관 공개 채용 페이지에서 하루 한 번 자동 수집합니다.
+      상시 인재풀 공고는 수집에서 제외합니다.
+      상표와 로고는 각 권리자에게 있습니다.
+    </p>
+  </div>
+</footer>
+
+<!-- 공고 상세 모달/바텀시트 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
+    <div class="modal-head">
+      <span class="bank-badge" id="modalBadge">은행</span>
+      <span class="modal-inst" id="modalInst">기관</span>
+    </div>
+    <h3 class="modal-title" id="modalTitle">공고</h3>
+    <dl class="modal-meta" id="modalMeta"></dl>
+    <div class="modal-actions">
+      <a class="primary-btn" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">원문 공고 보기</a>
+      <button class="ghost-btn" id="modalDismiss" type="button">닫기</button>
+    </div>
+    <p class="modal-note">접수와 지원은 원문 페이지에서 진행됩니다. 마감 시각은 기관 사정에 따라 바뀔 수 있습니다.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

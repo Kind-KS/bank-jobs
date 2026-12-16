@@ -1,0 +1,158 @@
+{
+ "generated_at": "2026-12-16T10:38:20+09:00",
+ "institutions": [
+  {
+   "id": "kb",
+   "name": "KB국민은행",
+   "sector": "bank",
+   "group": "major5",
+   "badge": "KB",
+   "color": "#ffb800",
+   "order": 1
+  },
+  {
+   "id": "shinhan",
+   "name": "신한은행",
+   "sector": "bank",
+   "group": "major5",
+   "badge": "신한",
+   "color": "#0046ff",
+   "order": 2
+  },
+  {
+   "id": "hana",
+   "name": "하나은행",
+   "sector": "bank",
+   "group": "major5",
+   "badge": "하나",
+   "color": "#008485",
+   "order": 3
+  },
+  {
+   "id": "woori",
+   "name": "우리은행",
+   "sector": "bank",
+   "group": "major5",
+   "badge": "우리",
+   "color": "#0067ac",
+   "order": 4
+  },
+  {
+   "id": "nh",
+   "name": "NH농협은행",
+   "sector": "bank",
+   "group": "major5",
+   "badge": "NH",
+   "color": "#00a05b",
+   "order": 5
+  },
+  {
+   "id": "im",
+   "name": "iM뱅크",
+   "sector": "bank",
+   "group": "regional",
+   "badge": "iM",
+   "color": "#0f4c9a",
+   "order": 6
+  },
+  {
+   "id": "kbank",
+   "name": "케이뱅크",
+   "sector": "bank",
+   "group": "internet",
+   "badge": "K",
+   "color": "#e6007e",
+   "order": 7
+  },
+  {
+   "id": "kakao",
+   "name": "카카오뱅크",
+   "sector": "bank",
+   "group": "internet",
+   "badge": " kakao",
+   "color": "#fee500",
+   "order": 8
+  },
+  {
+   "id": "toss",
+   "name": "토스뱅크",
+   "sector": "bank",
+   "group": "internet",
+   "badge": "toss",
+   "color": "#3182f6",
+   "order": 9
+  },
+  {
+   "id": "nhhq",
+   "name": "농협중앙회",
+   "sector": "mutual",
+   "group": "mutual_hq",
+   "badge": "농협",
+   "color": "#00a05b",
+   "order": 10
+  },
+  {
+   "id": "suhyup",
+   "name": "수협중앙회",
+   "sector": "mutual",
+   "group": "mutual_hq",
+   "badge": "수협",
+   "color": "#1c4fa1",
+   "order": 11
+  },
+  {
+   "id": "shinhyup",
+   "name": "신협중앙회",
+   "sector": "mutual",
+   "group": "mutual_hq",
+   "badge": "신협",
+   "color": "#0073cf",
+   "order": 12
+  },
+  {
+   "id": "nfcf",
+   "name": "산림조합중앙회",
+   "sector": "mutual",
+   "group": "mutual_hq",
+   "badge": "산림",
+   "color": "#2e7d32",
+   "order": 13
+  },
+  {
+   "id": "kfb",
+   "name": "은행연합회",
+   "sector": "association",
+   "group": "association",
+   "badge": "은행",
+   "color": "#4e5968",
+   "order": 14
+  },
+  {
+   "id": "coop_local",
+   "name": "지역 농·축협",
+   "sector": "mutual",
+   "group": "mutual_local",
+   "badge": "농협",
+   "color": "#00a05b",
+   "order": 15
+  },
+  {
+   "id": "shinhyup_local",
+   "name": "지역 신협(공동채용)",
+   "sector": "mutual",
+   "group": "mutual_local",
+   "badge": "신협",
+   "color": "#0073cf",
+   "order": 16
+  },
+  {
+   "id": "nfcf_local",
+   "name": "지역 산림조합",
+   "sector": "mutual",
+   "group": "mutual_local",
+   "badge": "산림",
+   "color": "#2e7d32",
+   "order": 17
+  }
+ ]
+}

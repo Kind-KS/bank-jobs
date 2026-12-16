@@ -1,0 +1,927 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+은행 채용모아 — 은행·상호금융 채용공고 무인 수집기
+
+소스 13곳
+  5대 은행 : KB국민은행(인크루트) · 신한은행(Recruiter) · 하나은행(career.co.kr)
+             · 우리은행(인크루트) · NH농협은행(범농협 채용시스템)
+  지방은행 : iM뱅크(Recruiter)
+  인터넷은행: 케이뱅크(Recruiter) · 카카오뱅크(자체 API) · 토스뱅크(toss.im)
+  상호금융 : 농협중앙회·지역 농·축협(범농협) · 수협중앙회 · 신협중앙회/공동채용
+             · 산림조합중앙회/지역조합
+  협회     : 은행연합회(Recruiter)
+
+규칙
+  - 상시 인재풀(인재 Pool·상시 등록·상시 모집 등) 공고는 수집 단계에서 제외하고
+    소스별 제외 건수만 meta 에 남긴다.
+  - 한 소스가 실패해도 나머지 소스는 그대로 반영한다(부분 실패 허용).
+  - 마감일이 구조화되지 않은 소스는 date_kind="posted"(게시일) 로 남긴다.
+
+사용:
+    python3 scripts/scrape_bank_jobs.py                 # 전체 수집
+    python3 scripts/scrape_bank_jobs.py --only kb,shinhan --max-pages 2   # 점검용
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import gzip
+import html as htmllib
+import http.cookiejar
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+JOBS_PATH = os.path.join(DATA, "jobs.json")
+INST_PATH = os.path.join(DATA, "institutions.json")
+KST = dt.timezone(dt.timedelta(hours=9))
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+NOW = dt.datetime.now(KST)
+TODAY = NOW.date()
+
+
+# ── 공통 유틸 ────────────────────────────────────────────────────────────────
+def clean(s: str) -> str:
+    """태그를 지우고 공백을 정리한다."""
+    if not s:
+        return ""
+    s = re.sub(r"<script.*?</script>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<style.*?</style>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = htmllib.unescape(s)
+    s = " ".join(s.replace("\xa0", " ").split())
+    # 하나은행 목록이 숨김 span 으로 붙이는 "(1)" 같은 표기를 떼어 낸다
+    return re.sub(r"\s*\(\d{1,2}\)\s*$", "", s).strip()
+
+
+def http_get(url: str, cs: str | None = None, headers: dict | None = None,
+             tries: int = 3, timeout: int = 45) -> str:
+    hdr = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9",
+           "Accept-Encoding": "gzip"}
+    if headers:
+        hdr.update(headers)
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=hdr)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                ct = r.headers.get("Content-Type", "")
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            enc = cs or ("euc-kr" if "euc-kr" in ct.lower() else "utf-8")
+            return raw.decode(enc, "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"GET 실패: {url} ({last})")
+
+
+def http_post_json(url: str, payload: dict, headers: dict | None = None,
+                   tries: int = 3, timeout: int = 45) -> dict:
+    hdr = {"User-Agent": UA, "Accept": "application/json",
+           "Accept-Encoding": "gzip", "Content-Type": "application/json"}
+    if headers:
+        hdr.update(headers)
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                         headers=hdr, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            return json.loads(raw)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"POST 실패: {url} ({last})")
+
+
+def iso(d: dt.date | None) -> str | None:
+    return d.isoformat() if d else None
+
+
+def parse_dot_date(s: str) -> dt.date | None:
+    m = re.search(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})", s or "")
+    if not m:
+        return None
+    try:
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+# ── 상시 인재풀 제외 규칙 ────────────────────────────────────────────────────
+POOL_PATTERNS = [
+    r"인재\s*pool", r"인력\s*pool", r"talent\s*pool", r"인재풀", r"인력풀",
+    r"상시\s*pool", r"상시\s*등록", r"상시\s*모집", r"상시\s*채용",
+    r"수시\s*pool", r"상시\s*채용\s*중",
+]
+POOL_RE = re.compile("|".join(POOL_PATTERNS), re.I)
+
+
+def is_pool(title: str) -> bool:
+    """상시 인재풀 성격의 공고인지."""
+    return bool(POOL_RE.search(title or ""))
+
+
+# 채용 '결과·발표' 게시글은 모집 공고가 아니므로 뺀다(합격자 발표·전형 결과·결격사유 안내).
+NOTICE_RE = re.compile(r"합격자|합격\s*발표|전형\s*결과|결과\s*발표|채용\s*결격|최종\s*합격", re.I)
+
+
+def is_notice(title: str) -> bool:
+    return bool(NOTICE_RE.search(title or ""))
+
+
+# ── 채용구분 정규화 ──────────────────────────────────────────────────────────
+def norm_category(*raws: str) -> str:
+    """여러 표기(태그·구분·제목)에서 채용구분 하나를 골라 정규화한다."""
+    text = " ".join(r for r in raws if r).lower()
+    rules = [
+        (("인턴", "intern"), "인턴"),
+        (("공개채용", "공채"), "공채"),
+        (("신입",), "신입"),
+        (("계약", "기간제", "contract", "비정규"), "계약직"),
+        (("파트", "파트타임", "시간제"), "파트타임"),
+        (("경력", "career", "퇴직직원", "전문직무", "전문계약", "전문"), "경력"),
+        (("수시",), "수시"),
+    ]
+    for keys, label in rules:
+        if any(k in text for k in keys):
+            return label
+    if re.search(r"\bpt\b", text):
+        return "파트타임"
+    return "기타"
+
+
+# ── 소스 정의 ────────────────────────────────────────────────────────────────
+INSTITUTIONS = [
+    # id, 기관명, 업권, 그룹, 배지, 대표색
+    {"id": "kb", "name": "KB국민은행", "sector": "bank", "group": "major5",
+     "badge": "KB", "color": "#ffb800", "order": 1},
+    {"id": "shinhan", "name": "신한은행", "sector": "bank", "group": "major5",
+     "badge": "신한", "color": "#0046ff", "order": 2},
+    {"id": "hana", "name": "하나은행", "sector": "bank", "group": "major5",
+     "badge": "하나", "color": "#008485", "order": 3},
+    {"id": "woori", "name": "우리은행", "sector": "bank", "group": "major5",
+     "badge": "우리", "color": "#0067ac", "order": 4},
+    {"id": "nh", "name": "NH농협은행", "sector": "bank", "group": "major5",
+     "badge": "NH", "color": "#00a05b", "order": 5},
+    {"id": "im", "name": "iM뱅크", "sector": "bank", "group": "regional",
+     "badge": "iM", "color": "#0f4c9a", "order": 6},
+    {"id": "kbank", "name": "케이뱅크", "sector": "bank", "group": "internet",
+     "badge": "K", "color": "#e6007e", "order": 7},
+    {"id": "kakao", "name": "카카오뱅크", "sector": "bank", "group": "internet",
+     "badge": " kakao", "color": "#fee500", "order": 8},
+    {"id": "toss", "name": "토스뱅크", "sector": "bank", "group": "internet",
+     "badge": "toss", "color": "#3182f6", "order": 9},
+    {"id": "nhhq", "name": "농협중앙회", "sector": "mutual", "group": "mutual_hq",
+     "badge": "농협", "color": "#00a05b", "order": 10},
+    {"id": "suhyup", "name": "수협중앙회", "sector": "mutual", "group": "mutual_hq",
+     "badge": "수협", "color": "#1c4fa1", "order": 11},
+    {"id": "shinhyup", "name": "신협중앙회", "sector": "mutual", "group": "mutual_hq",
+     "badge": "신협", "color": "#0073cf", "order": 12},
+    {"id": "nfcf", "name": "산림조합중앙회", "sector": "mutual", "group": "mutual_hq",
+     "badge": "산림", "color": "#2e7d32", "order": 13},
+    {"id": "kfb", "name": "은행연합회", "sector": "association", "group": "association",
+     "badge": "은행", "color": "#4e5968", "order": 14},
+    {"id": "coop_local", "name": "지역 농·축협", "sector": "mutual", "group": "mutual_local",
+     "badge": "농협", "color": "#00a05b", "order": 15},
+    {"id": "shinhyup_local", "name": "지역 신협(공동채용)", "sector": "mutual",
+     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 16},
+    {"id": "nfcf_local", "name": "지역 산림조합", "sector": "mutual",
+     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 17},
+]
+INST_BY_ID = {i["id"]: i for i in INSTITUTIONS}
+
+
+def inst_meta(inst_id: str) -> dict:
+    i = INST_BY_ID[inst_id]
+    return {"institution": i["name"], "sector": i["sector"], "group": i["group"],
+            "institution_id": inst_id}
+
+
+def make_job(source_id: str, inst_id: str, jid: str, title: str, *,
+             category: str = "", region: str = "", start: dt.date | None = None,
+             end: dt.date | None = None, posted: dt.date | None = None,
+             url: str = "", extra: dict | None = None) -> dict:
+    """공고 하나를 공통 스키마로 만든다."""
+    if end and end >= TODAY:
+        kind = "deadline"
+    elif posted or start:
+        kind = "posted"
+    else:
+        kind = "rolling"
+    job = {
+        "id": f"{source_id}-{jid}",
+        "title": clean(title),
+        "category": category or "기타",
+        "region": clean(region),
+        "start_date": iso(start),
+        "end_date": iso(end),
+        "posted_date": iso(posted or start),
+        "date_kind": kind,
+        "url": url,
+        "source_id": source_id,
+        "updated_at": NOW.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        **inst_meta(inst_id),
+    }
+    if extra:
+        job.update(extra)
+    return job
+
+
+# ── 1) 인크루트 (KB국민은행 · 우리은행) ───────────────────────────────────────
+INC_RE = re.compile(
+    r'<a href="(//recruit\.incruit\.com/[^"]+/job/(\d+))">\s*'
+    r'<strong class="title">(.*?)</strong>\s*'
+    r'<span class="day"><strong>접수시간</strong> <em>(.*?)</em>', re.S)
+
+
+def collect_incruit(source_id: str, inst_id: str, path: str) -> dict:
+    html = http_get(f"https://recruit.incruit.com/{path}/job/")
+    items = INC_RE.findall(html)
+    jobs, excluded, closed = [], 0, 0
+    for _href, jid, title, period in items:
+        title = clean(title)
+        period = clean(period)
+        if is_pool(title):
+            excluded += 1
+            continue
+        start = parse_dot_date(period.split("~")[0])
+        end = parse_dot_date(period.split("~")[1]) if "~" in period else None
+        if "접수마감" in period or (end and end < TODAY):
+            closed += 1
+            continue
+        url = f"https://recruit.incruit.com/{path}/job/{jid}"
+        jobs.append(make_job(source_id, inst_id, jid, title,
+                             category=norm_category(title), start=start, end=end,
+                             url=url))
+    return {"jobs": jobs, "scanned": len(items), "excluded_pool": excluded,
+            "closed": closed}
+
+
+# ── 2) 하나은행 (hanabankhr.career.co.kr) ────────────────────────────────────
+HANA_RE = re.compile(
+    r"<td class=\"sub\"><a href='\./jobs_view_m\.asp\?ID=(\d+)'>(.*?)</a></td>\s*"
+    r"<td>([\d/]+)</td>\s*<td>([\d/]+)</td>\s*"
+    r"<td>\s*<span class=(\w+)>([^<]+)</span>", re.S)
+
+
+def collect_hana(source_id: str, inst_id: str, max_pages: int = 20) -> dict:
+    jobs, excluded, closed, scanned = [], 0, 0, 0
+    for page in range(1, max_pages + 1):
+        try:
+            html = http_get(f"http://hanabankhr.career.co.kr/jobs/Default.asp?page={page}",
+                            cs="euc-kr", tries=2)
+        except Exception:  # noqa: BLE001  (마지막 페이지를 넘기면 500)
+            break
+        rows = HANA_RE.findall(html)
+        if not rows:
+            break
+        scanned += len(rows)
+        for jid, title, start_s, end_s, _cls, status in rows:
+            title = clean(title)
+            if is_pool(title):
+                excluded += 1
+                continue
+            start, end = parse_dot_date(start_s), parse_dot_date(end_s)
+            if status.strip() == "접수마감" or (end and end < TODAY):
+                closed += 1
+                continue
+            url = f"http://hanabankhr.career.co.kr/jobs/jobs_view_m.asp?ID={jid}"
+            jobs.append(make_job(source_id, inst_id, jid, title,
+                                 category=norm_category(title), start=start, end=end,
+                                 url=url))
+        time.sleep(0.4)
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
+            "closed": closed}
+
+
+# ── 3) Recruiter API (신한 · iM · 케이뱅크 · 은행연합회) ───────────────────────
+RECRUITER_API = "https://api-recruiter.recruiter.co.kr"
+RECRUITER_SITES = {
+    "shinhan": "shinhan.recruiter.co.kr",
+    "im": "im.recruiter.co.kr",
+    "kbank": "kbank.recruiter.co.kr",
+    "kfb": "kfbrecruit.recruiter.co.kr",
+}
+CAREER_TYPE = {"NEW": "신입", "CAREER": "경력", "ANY": "무관"}
+
+
+def collect_recruiter(source_id: str, inst_id: str, prefix: str,
+                      max_pages: int = 10) -> dict:
+    headers = {"prefix": prefix, "Origin": f"https://{prefix}",
+               "Referer": f"https://{prefix}/"}
+    jobs, excluded, closed, scanned = [], 0, 0, 0
+    page = 1
+    while page <= max_pages:
+        data = http_post_json(RECRUITER_API + "/position/v1/jobflex",
+                              {"pageableRq": {"page": page, "size": 100},
+                               "filter": {}}, headers=headers)
+        items = data.get("list", [])
+        scanned += len(items)
+        for it in items:
+            title = it.get("title", "")
+            if is_pool(title):
+                excluded += 1
+                continue
+            start = parse_dot_date(it.get("startDateTime") or "")
+            end = parse_dot_date(it.get("endDateTime") or "")
+            if it.get("submissionStatus") != "IN_SUBMISSION" or (end and end < TODAY):
+                closed += 1
+                continue
+            tags = " ".join(t.get("tagName", "") for t in it.get("tagList", []) or [])
+            cat_raw = it.get("classificationCode") or ""
+            career = CAREER_TYPE.get(it.get("careerType") or "", "")
+            category_candidates = [cat_raw]
+            if career:
+                category_candidates.append(career)
+            category_candidates.append(tags)
+            category = norm_category(*category_candidates)
+            sn = it.get("positionSn")
+            jobs.append(make_job(source_id, inst_id, str(sn), title,
+                                 category=category, start=start, end=end,
+                                 url=f"https://{prefix}/career/jobs/{sn}"))
+        pg = data.get("pagination") or {}
+        if page >= int(pg.get("totalPages") or 1):
+            break
+        page += 1
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
+            "closed": closed}
+
+
+# ── 4) 카카오뱅크 (recruit.kakaobank.com) ───────────────────────────────────
+def collect_kakao(source_id: str, inst_id: str, max_pages: int = 20) -> dict:
+    jobs, excluded, closed, scanned = [], 0, 0, 0
+    page = 1
+    while page <= max_pages:
+        data = http_post_json("https://recruit.kakaobank.com/api/notices/search",
+                              {"pageNumber": page, "pageSize": 20},
+                              headers={"Origin": "https://recruit.kakaobank.com",
+                                       "Referer": "https://recruit.kakaobank.com/jobs"})
+        items = data.get("list", [])
+        scanned += len(items)
+        for it in items:
+            title = it.get("recruitNoticeName", "")
+            if is_pool(title):
+                excluded += 1
+                continue
+            start = parse_dot_date(it.get("receiveStartDatetime") or "")
+            end = parse_dot_date(it.get("receiveEndDatetime") or "")
+            if end and end < TODAY:
+                closed += 1
+                continue
+            sn = it.get("recruitNoticeSn")
+            url = it.get("recruitNoticeUrl") or ""
+            if url and not url.startswith("http"):
+                url = "https://" + url
+            cat = norm_category(it.get("recruitClassName") or "",
+                                it.get("recruitTypeName") or "", title)
+            jobs.append(make_job(source_id, inst_id, str(sn),
+                                 title, category=cat, start=start, end=end, url=url))
+        pg = data.get("paging") or {}
+        if page >= int(pg.get("totalPages") or 1):
+            break
+        page += 1
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
+            "closed": closed}
+
+
+# ── 5) 토스뱅크 (toss.im/career) ────────────────────────────────────────────
+TOSS_CATEGORIES = ["engineering", "data", "security", "product", "design",
+                   "marketing", "customer", "people", "business", "domain", "legal"]
+TOSS_ROW_RE = re.compile(
+    r'<a [^>]*href="(/career/job-detail\?job_id=(\d+)[^"]*)"[^>]*>(.*?)</a>', re.S)
+TOSS_MONTH_DAY = re.compile(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일")
+TOSS_MONTH_DAY2 = re.compile(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일\s*\(?[월화수목금토일]?\)?\s*(?:에|까지)?\s*마감")
+
+
+def toss_deadline(job_id: str) -> dt.date | None:
+    """상세 페이지 산문에서 마감일을 찾는다(없으면 None)."""
+    try:
+        html = http_get(f"https://toss.im/career/job-detail?job_id={job_id}",
+                        tries=2, timeout=30)
+    except Exception:  # noqa: BLE001
+        return None
+    text = clean(html)
+    m = TOSS_MONTH_DAY.search(text)
+    if m:
+        try:
+            return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    m = TOSS_MONTH_DAY2.search(text)
+    if m:
+        month, day = int(m.group(1)), int(m.group(2))
+        year = TODAY.year
+        try:
+            d = dt.date(year, month, day)
+        except ValueError:
+            return None
+        if d < TODAY - dt.timedelta(days=30):
+            d = dt.date(year + 1, month, day)
+        return d
+    return None
+
+
+def collect_toss(source_id: str, inst_id: str) -> dict:
+    seen: dict[str, dict] = {}
+    for cat in TOSS_CATEGORIES:
+        try:
+            html = http_get(f"https://toss.im/career/jobs?job_category={cat}")
+        except Exception:  # noqa: BLE001
+            continue
+        for href, jid, inner in TOSS_ROW_RE.findall(html):
+            href = htmllib.unescape(href)
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
+            company = (q.get("company") or [""])[0]
+            if company != "토스뱅크":
+                continue
+            title = re.split(r"<", inner)[0].strip()
+            if not title:
+                pm = re.search(r"<p[^>]*>(.*?)</p>", inner, re.S)
+                title = clean(pm.group(1)) if pm else ""
+            # 카드 오른쪽에 붙는 배지 글자(이벤트)는 제목이 아니다
+            title = re.sub(r"\s*이벤트$", "", title).strip()
+            if not title or jid in seen:
+                continue
+            seen[jid] = {"title": title, "href": href, "category": cat}
+        time.sleep(0.3)
+
+    jobs, excluded = [], 0
+    cat_label = {"engineering": "엔지니어링", "data": "AI·데이터", "security": "보안",
+                 "product": "프로덕트", "design": "디자인", "marketing": "마케팅",
+                 "customer": "고객서비스", "people": "경영지원", "business": "사업",
+                 "domain": "도메인", "legal": "법무"}
+    for jid, info in seen.items():
+        if is_pool(info["title"]):
+            excluded += 1
+            continue
+        end = toss_deadline(jid)
+        jobs.append(make_job(
+            source_id, inst_id, jid, info["title"],
+            category=norm_category(info["title"]),
+            end=end, posted=None if end else None,
+            url=f"https://toss.im/career/job-detail?job_id={jid}",
+            extra={"role": cat_label.get(info["category"], info["category"])}))
+    return {"jobs": jobs, "scanned": len(seen), "excluded_pool": excluded,
+            "closed": 0}
+
+
+# ── 6) 범농협 (with.nonghyup.com) — NH농협은행 · 농협중앙회 · 지역 농·축협 ────
+NH_LIST = "https://with.nonghyup.com/jbnf/jbnfLst.do"
+NH_DETAIL = "https://with.nonghyup.com/jbnf/jbnfDtl.do"
+NH_ROW_RE = re.compile(r"<tr>(.*?)</tr>", re.S)
+NH_SEQ_RE = re.compile(r"fn_jbnfDtl\('(\d+)'\)\">(.*?)</a>", re.S)
+NH_DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})")
+NH_ASSOC = ("농협중앙회",)
+
+
+class NHSession:
+    def __init__(self) -> None:
+        cj = http.cookiejar.CookieJar()
+        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        self.op.addheaders = [("User-Agent", UA),
+                              ("Accept-Language", "ko-KR,ko;q=0.9")]
+
+    def post(self, data: dict) -> str:
+        body = urllib.parse.urlencode(data).encode()
+        last = None
+        for i in range(3):
+            try:
+                req = urllib.request.Request(NH_LIST, data=body,
+                                             headers={"Referer": NH_LIST})
+                with self.op.open(req, timeout=60) as r:
+                    return r.read().decode("utf-8", "replace")
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2 * (i + 1))
+        raise RuntimeError(f"범농협 목록 실패 ({last})")
+
+    def detail(self, seq: str) -> str:
+        url = NH_DETAIL + "?jbnfSqno=" + urllib.parse.quote(seq)
+        req = urllib.request.Request(url, headers={"Referer": NH_LIST})
+        with self.op.open(req, timeout=60) as r:
+            return r.read().decode("utf-8", "replace")
+
+
+def nh_parse_list(html: str) -> list[dict]:
+    try:
+        tbody = html.split("<tbody>")[1].split("</tbody>")[0]
+    except IndexError:
+        return []
+    out = []
+    for tr in NH_ROW_RE.findall(tbody):
+        m = NH_SEQ_RE.search(tr)
+        if not m:
+            continue
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        cat = ""
+        cm = re.search(r'<i class="icon_txt[^"]*"[^>]*>(.*?)</i>', tr, re.S)
+        if cm:
+            cat = clean(cm.group(1))
+        period = clean(tds[-1]) if tds else ""
+        dm = NH_DATE_RE.search(period)
+        out.append({
+            "id": m.group(1),
+            "title": clean(m.group(2)),
+            "corp": clean(tds[2]) if len(tds) > 2 else "",
+            "category": cat,
+            "region": clean(tds[3]) if len(tds) > 3 else "",
+            "office": clean(tds[4]) if len(tds) > 4 else "",
+            "start": dm.group(1) if dm else "",
+            "end": dm.group(2) if dm else "",
+        })
+    return out
+
+
+def nh_total_pages(html: str) -> int:
+    m = re.search(r"fn_egov_link_page\((\d+)\); return false;\"><span>마지막 페이지로",
+                  html)
+    return int(m.group(1)) if m else 1
+
+
+NH_CACHE = os.path.join(DATA, ".nh_cache")
+
+
+def nh_cache_day() -> str:
+    """오늘 자 캐시만 쓴다(하루 지난 목록은 버린다)."""
+    stamp = os.path.join(NH_CACHE, "day.txt")
+    try:
+        with open(stamp, encoding="utf-8") as f:
+            day = f.read().strip()
+    except OSError:
+        day = ""
+    if day != TODAY.isoformat():
+        if os.path.isdir(NH_CACHE):
+            for name in os.listdir(NH_CACHE):
+                try:
+                    os.remove(os.path.join(NH_CACHE, name))
+                except OSError:
+                    pass
+        os.makedirs(NH_CACHE, exist_ok=True)
+        with open(stamp, "w", encoding="utf-8") as f:
+            f.write(TODAY.isoformat())
+    return NH_CACHE
+
+
+def nh_cached_page(page: int) -> str | None:
+    path = os.path.join(nh_cache_day(), f"p{page:03d}.html")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    return None
+
+
+def nh_store_page(page: int, html: str) -> None:
+    with open(os.path.join(nh_cache_day(), f"p{page:03d}.html"), "w",
+              encoding="utf-8") as f:
+        f.write(html)
+
+
+def collect_nh(max_pages: int = 200, budget: float = 1200.0) -> dict:
+    """범농협 목록을 페이지 단위로 훑는다.
+
+    범농협은 10건/페이지에 160여 페이지라 전부 받으면 8분 넘게 걸린다.
+    그래서 페이지를 오늘 자 캐시(data/.nh_cache)에 쌓고, budget(초) 안에서 받을 수 있는
+    만큼만 받는다. 다 못 받으면 partial=True 로 알리고 다음 실행이 이어받는다.
+    """
+    started = time.time()
+    cached_first = nh_cached_page(1)
+    jobs, scanned, excluded, closed, skipped = [], 0, 0, 0, 0
+    buckets = {"nh": [], "nhhq": [], "coop_local": []}
+    ses = NHSession()
+    pages_done, pages, partial = 0, 0, False
+    page = 1
+    while page <= max_pages:
+        html = nh_cached_page(page)
+        if html is None:
+            if time.time() - started > budget:
+                partial = True
+                break
+            html = ses.post({"pageIndex": str(page)})
+            nh_store_page(page, html)
+        if page == 1:
+            pages = min(nh_total_pages(html), max_pages)
+        pages_done += 1
+        for r in nh_parse_list(html):
+            scanned += 1
+            corp = r["corp"]
+            if corp == "NH농협은행":
+                buckets["nh"].append(r)
+            elif corp in NH_ASSOC:
+                buckets["nhhq"].append(r)
+            elif corp in ("농·축협", "농협", "축협"):
+                buckets["coop_local"].append(r)
+            else:
+                skipped += 1
+        if page % 10 == 0:
+            print(f"    범농협 {page}/{pages or '?'} 페이지 … ({round(time.time() - started)}초)",
+                  flush=True)
+        page += 1
+        if pages and page > pages:
+            break
+    if pages and pages_done < pages:
+        partial = True
+        print(f"    범농협 {pages_done}/{pages} 페이지 수집 — 남은 페이지는 다음 실행이 이어받습니다",
+              flush=True)
+
+    for inst_id, rows in buckets.items():
+        for r in rows:
+            if is_pool(r["title"]):
+                excluded += 1
+                continue
+            end = parse_dot_date(r["end"])
+            start = parse_dot_date(r["start"])
+            if end and end < TODAY:
+                closed += 1
+                continue
+            src = {"nh": "nh", "nhhq": "nhhq", "coop_local": "nh_coop"}[inst_id]
+            jobs.append(make_job(
+                src, inst_id, r["id"], r["title"],
+                category=norm_category(r["category"], r["title"]),
+                region=r["region"], start=start, end=end,
+                url=f"{NH_DETAIL}?jbnfSqno={r['id']}",
+                extra={"office": r["office"], "category_raw": r["category"]}))
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
+            "closed": closed, "skipped_other": skipped, "pages": pages,
+            "pages_done": pages_done, "partial": partial}
+
+
+# ── 7) 게시판형 (수협중앙회 · 신협중앙회/공동채용 · 산림조합) ─────────────────
+def board_item(source_id: str, inst_id: str, jid: str, title: str, posted: dt.date | None,
+               url: str, region: str = "", office: str = "") -> dict:
+    return make_job(source_id, inst_id, jid, title,
+                    category=norm_category(title), region=region, posted=posted,
+                    start=posted, url=url, extra={"office": office})
+
+
+def collect_suhyup(source_id: str = "suhyup", inst_id: str = "suhyup",
+                   max_pages: int = 2) -> dict:
+    jobs, excluded, scanned = [], 0, 0
+    for page in range(1, max_pages + 1):
+        url = "https://www.suhyup.co.kr/suhyup/221/subview.do"
+        if page > 1:
+            url += f"?page={page}"
+        html = http_get(url)
+        rows = re.findall(r'<tr id="artclRows_\d+_(\d+)"[^>]*>(.*?)</tr>', html, re.S)
+        if not rows:
+            break
+        scanned += len(rows)
+        for aid, inner in rows:
+            tds = [clean(t) for t in re.findall(r"<td[^>]*>(.*?)</td>", inner, re.S)]
+            title = tds[1] if len(tds) > 1 else ""
+            if not title:
+                continue
+            if is_pool(title):
+                excluded += 1
+                continue
+            posted = parse_dot_date(tds[2]) if len(tds) > 2 else None
+            if posted and posted < TODAY - dt.timedelta(days=180):
+                continue
+            jobs.append(board_item(source_id, inst_id, aid, title, posted,
+                                   f"https://www.suhyup.co.kr/bbs/suhyup/70/{aid}/artclView.do"))
+        time.sleep(0.4)
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded, "closed": 0}
+
+
+CU_BOARDS = [
+    ("shinhyup", "shinhyup", "1012", "100072"),
+    ("shinhyup_local", "shinhyup_local", "1070", "100074"),
+]
+
+
+def collect_cu(source_id: str, inst_id: str, bbs: str, mi: str) -> dict:
+    html = http_get(f"https://cu.co.kr/cu/na/ntt/selectNttList.do?bbsId={bbs}&mi={mi}")
+    rows = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
+    jobs, excluded, scanned = [], 0, 0
+    for tr in rows:
+        m = re.search(r'selectNttInfo\.do\?[^"\']*?nttSn=(\d+)', tr)
+        if not m:
+            continue
+        link = re.search(r'>([^<>]{2,200})</a>', tr)
+        title = clean(link.group(1)) if link else ""
+        if not title:
+            continue
+        scanned += 1
+        if is_pool(title):
+            excluded += 1
+            continue
+        posted = None
+        for d in re.findall(r"\d{4}[.\-/]\d{2}[.\-/]\d{2}", tr):
+            posted = parse_dot_date(d)
+            if posted:
+                break
+        if posted and posted < TODAY - dt.timedelta(days=400):
+            continue
+        jobs.append(board_item(source_id, inst_id, m.group(1), title, posted,
+                               f"https://cu.co.kr/cu/na/ntt/selectNttInfo.do?nttSn={m.group(1)}&mi={mi}"))
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded, "closed": 0}
+
+
+def collect_nfcf(source_id: str = "nfcf", max_pages: int = 2) -> dict:
+    jobs, excluded, scanned = [], 0, 0
+    for page in range(1, max_pages + 1):
+        html = http_get("https://www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp"
+                        f"&c=2001&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC&pg={page}",
+                        cs="euc-kr", tries=4)
+        rows = re.findall(r"<tr>(.*?)</tr>", html, re.S)
+        if not rows:
+            break
+        for tr in rows:
+            m = re.search(r"seq=(\d+)", tr)
+            if not m:
+                continue
+            link = re.search(r'>([^<>]{2,200})</a>', tr)
+            title = clean(link.group(1)) if link else ""
+            if not title:
+                continue
+            scanned += 1
+            tds = [clean(t) for t in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            office = tds[2] if len(tds) > 2 else ""
+            posted = parse_dot_date(tds[3]) if len(tds) > 3 else None
+            if is_pool(title):
+                excluded += 1
+                continue
+            if posted and posted < TODAY - dt.timedelta(days=180):
+                continue
+            inst_id = "nfcf" if "산림조합중앙회" in title else "nfcf_local"
+            jobs.append(board_item(source_id if inst_id == "nfcf" else "nfcf_local",
+                                   inst_id, m.group(1), title, posted,
+                                   "https://www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp"
+                                   f"&c=2002&d=&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC"
+                                   f"&ctx=&skin=&seq={m.group(1)}&search_cons_with_keyword="
+                                   "&search_cons_without_keyword=&clobs=&sel_basic=&searchVal="
+                                   "&cp=1&pg=1&basic=&isSearch=",
+                                   office=office))
+        time.sleep(0.4)
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded, "closed": 0}
+
+
+# ── 실행 ────────────────────────────────────────────────────────────────────
+COLLECTORS = {
+    "kb": ("KB국민은행", "kb", lambda: collect_incruit("kb", "kb", "kbstar")),
+    "woori": ("우리은행", "woori", lambda: collect_incruit("woori", "woori", "wooribank")),
+    "shinhan": ("신한은행", "shinhan",
+                lambda: collect_recruiter("shinhan", "shinhan", "shinhan.recruiter.co.kr")),
+    "hana": ("하나은행", "hana", lambda: collect_hana("hana", "hana")),
+    "nh": ("범농협(NH농협은행·농협중앙회·농·축협)", "nh", lambda: collect_nh()),
+    "im": ("iM뱅크", "im", lambda: collect_recruiter("im", "im", "im.recruiter.co.kr")),
+    "kbank": ("케이뱅크", "kbank",
+              lambda: collect_recruiter("kbank", "kbank", "kbank.recruiter.co.kr")),
+    "kakao": ("카카오뱅크", "kakao", lambda: collect_kakao("kakao", "kakao")),
+    "toss": ("토스뱅크", "toss", lambda: collect_toss("toss", "toss")),
+    "suhyup": ("수협중앙회", "suhyup", lambda: collect_suhyup()),
+    "shinhyup": ("신협중앙회·공동채용", "shinhyup", None),
+    "nfcf": ("산림조합중앙회·지역조합", "nfcf", lambda: collect_nfcf()),
+    "kfb": ("은행연합회", "kfb",
+            lambda: collect_recruiter("kfb", "kfb", "kfbrecruit.recruiter.co.kr")),
+}
+
+
+def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
+    """소스 하나를 수집한다. 실패해도 예외를 밖으로 던지지 않는다."""
+    name, inst_id, fn = COLLECTORS[key]
+    t0 = time.time()
+    print(f"  · {name} 수집 …", flush=True)
+    try:
+        if key == "shinhyup":
+            res = {"jobs": [], "scanned": 0, "excluded_pool": 0, "closed": 0}
+            for source_id, iid, bbs, mi in CU_BOARDS:
+                part = collect_cu(source_id, iid, bbs, mi)
+                res["jobs"] += part["jobs"]
+                for k in ("scanned", "excluded_pool", "closed"):
+                    res[k] += part[k]
+            res["jobs"] = [j for j in res["jobs"]]
+        elif key == "nh":
+            res = collect_nh(max_pages=max_pages, budget=args_budget)
+        else:
+            res = fn()
+        jobs = [j for j in res["jobs"] if not is_pool(j["title"]) and not is_notice(j["title"])]
+        notice_n = sum(1 for j in res["jobs"] if is_notice(j["title"]))
+        meta = {
+            "id": key,
+            "name": name,
+            "ok": True,
+            "count": len(jobs),
+            "scanned": res.get("scanned", 0),
+            "excluded_pool": res.get("excluded_pool", 0),
+            "closed": res.get("closed", 0),
+            "excluded_notice": notice_n,
+            "skipped_other": res.get("skipped_other", 0),
+            "pages": res.get("pages"),
+            "pages_done": res.get("pages_done"),
+            "partial": res.get("partial", False),
+            "error": None,
+            "seconds": round(time.time() - t0, 1),
+        }
+        print(f"    → {len(jobs)}건 (스캔 {meta['scanned']}, 인재풀 제외 "
+              f"{meta['excluded_pool']}, 마감 {meta['closed']}, "
+              f"{meta['seconds']}초)", flush=True)
+        return {"meta": meta, "jobs": jobs}
+    except Exception as e:  # noqa: BLE001
+        msg = f"{type(e).__name__}: {e}"
+        print(f"    ✗ 실패 — {msg}", flush=True)
+        return {"meta": {"id": key, "name": name, "ok": False, "count": 0,
+                         "scanned": 0, "excluded_pool": 0, "closed": 0,
+                         "error": msg, "seconds": round(time.time() - t0, 1)},
+                "jobs": []}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="", help="쉼표로 구분한 소스 id (예: kb,shinhan)")
+    ap.add_argument("--max-pages", type=int, default=200, help="소스별 페이지 상한(점검용)")
+    ap.add_argument("--nh-budget", type=float, default=1200.0,
+                    help="범농협 목록에 쓸 시간(초). 짧으면 캐시에 쌓고 다음 실행이 이어받는다")
+    args = ap.parse_args()
+
+    keys = [k.strip() for k in args.only.split(",") if k.strip()] or list(COLLECTORS)
+    print(f"은행 채용모아 수집 시작 — {NOW.strftime('%Y-%m-%d %H:%M')} KST, 소스 {len(keys)}곳",
+          flush=True)
+
+    sources, jobs = [], []
+    for key in keys:
+        if key not in COLLECTORS:
+            print(f"  ! 알 수 없는 소스 {key}")
+            continue
+        res = run_source(key, args.max_pages, args.nh_budget)
+        sources.append(res["meta"])
+        jobs.extend(res["jobs"])
+
+    # 중복 제거(같은 id)
+    uniq: dict[str, dict] = {}
+    for j in jobs:
+        uniq.setdefault(j["id"], j)
+    jobs = list(uniq.values())
+
+    # 정렬: 마감일 있는 것 먼저(마감 임박순), 그다음 게시일 최신순
+    def sort_key(j: dict):
+        kind_rank = {"deadline": 0, "posted": 1, "rolling": 2}.get(j["date_kind"], 3)
+        posted = j.get("posted_date") or "0000-00-00"
+        # 게시일은 최신순이므로 문자열을 뒤집어 오름차순 정렬에 얹는다
+        return (kind_rank, j.get("end_date") or "9999-12-31",
+                "".join(chr(255 - ord(c)) if c.isdigit() else c for c in posted),
+                j["title"])
+    jobs.sort(key=sort_key)
+
+    deadline_jobs = [j for j in jobs if j["date_kind"] == "deadline"]
+    open_count = len(deadline_jobs)
+    d3 = sum(1 for j in deadline_jobs
+             if (dt.date.fromisoformat(j["end_date"]) - TODAY).days <= 3)
+    today_n = sum(1 for j in deadline_jobs if j["end_date"] == TODAY.isoformat())
+    excluded_total = sum(s.get("excluded_pool", 0) for s in sources)
+    notice_total = sum(s.get("excluded_notice", 0) for s in sources)
+
+    payload = {
+        "generated_at": NOW.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "today": TODAY.isoformat(),
+        "stats": {
+            "jobs": len(jobs),
+            "open": open_count,
+            "today": today_n,
+            "d3": d3,
+            "undated": len(jobs) - open_count,
+            "excluded_pool": excluded_total,
+            "excluded_notice": notice_total,
+            "sources_ok": sum(1 for s in sources if s["ok"]),
+            "sources_total": len(sources),
+        },
+        "sources": sources,
+        "jobs": jobs,
+    }
+
+    os.makedirs(DATA, exist_ok=True)
+    with open(JOBS_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    with open(INST_PATH, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": payload["generated_at"],
+                   "institutions": sorted(INSTITUTIONS, key=lambda i: i["order"])},
+                  f, ensure_ascii=False, indent=1)
+
+    print(f"\n완료 — 전체 {len(jobs)}건 · 마감일 있음 {open_count}건 · 오늘 마감 {today_n}건 "
+          f"· D-3 {d3}건 · 인재풀 제외 {excluded_total}건 · 결과공고 제외 {notice_total}건")
+    for s in sources:
+        flag = "✅" if s["ok"] else "❌"
+        print(f"  {flag} {s['name']}: {s['count']}건 (스캔 {s['scanned']}, "
+              f"인재풀 {s['excluded_pool']}, 마감 {s['closed']})"
+              + (f" — {s['error']}" if s["error"] else ""))
+    print(f"저장: {JOBS_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""은행 채용모아 — 로컬 HTTP 서버 + Playwright 검증.
+
+확인 항목
+  · 달력 / 목록 / 은행별 3탭 전환과 #calendar · #list · #banks 해시 딥링크
+  · 상시 인재풀 공고 미포함(데이터 + 화면)
+  · 업권·기관·채용구분 필터, D-3 마감임박, 검색
+  · 날짜 클릭 → 그날 마감 목록 → 공고 상세 모달(원문 링크)
+  · 마감일 미정 섹션
+  · 은행별 카드 → 목록 이동
+  · 모바일 390px 가로 스크롤 0
+  · 콘솔/페이지 에러 0
+"""
+import functools
+import http.server
+import json
+import os
+import re
+import socketserver
+import sys
+import threading
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8793
+BASE = f"http://127.0.0.1:{PORT}/"
+
+results = []
+POOL_RE = re.compile(r"인재\s*pool|인력\s*pool|talent\s*pool|인재풀|인력풀|상시\s*pool|"
+                     r"상시\s*등록|상시\s*모집|상시\s*채용", re.I)
+
+
+def num(text):
+    """'333건' → 333"""
+    digits = re.sub(r"[^0-9]", "", text or "")
+    return int(digits) if digits else 0
+
+
+def check(name, cond, detail=""):
+    results.append((bool(cond), name, detail))
+    print(("  ✅ " if cond else "  ❌ ") + name + (f"  — {detail}" if detail else ""), flush=True)
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+IGNORE_ERR = ("cdn.jsdelivr.net", "ERR_FAILED", "Failed to load resource")
+
+
+def _console_watch(bucket):
+    """바깥 CDN 을 막아 생기는 자원 로드 실패는 앱 오류가 아니므로 뺀다."""
+    def handler(msg):
+        if msg.type != "error":
+            return
+        text = msg.text
+        if any(k in text for k in IGNORE_ERR):
+            return
+        bucket.append(text)
+    return handler
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+    socketserver.TCPServer.allow_reuse_address = True
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def main():
+    env = dict(os.environ)
+    deps = ":".join([
+        "/workspace/.chromedeps/root/usr/lib/x86_64-linux-gnu",
+        "/workspace/.chromedeps/usr/lib/x86_64-linux-gnu",
+        "/workspace/.chromedeps/root/lib/x86_64-linux-gnu",
+        "/workspace/.chromedeps/lib/x86_64-linux-gnu",
+        "/workspace/.tools/root/usr/lib/x86_64-linux-gnu",
+    ])
+    env["LD_LIBRARY_PATH"] = deps + ":" + env.get("LD_LIBRARY_PATH", "")
+    chrome = "/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+    launch_kw = {"headless": True, "env": env}
+    if os.path.exists(chrome):
+        launch_kw["executable_path"] = chrome
+
+    data = json.load(open(os.path.join(ROOT, "data", "jobs.json"), encoding="utf-8"))
+    jobs = data["jobs"]
+    today = data["today"]
+    deadline_jobs = [j for j in jobs if j["date_kind"] == "deadline"]
+    undated = [j for j in jobs if j["date_kind"] != "deadline"]
+    # 시험용 날짜: 마감 공고가 가장 많은 날
+    by_day = {}
+    for j in deadline_jobs:
+        by_day.setdefault(j["end_date"], []).append(j)
+    busy_day = sorted(by_day.items(), key=lambda kv: (-len(kv[1]), kv[0]))[0]
+
+    print(f"데이터: 전체 {len(jobs)}건 · 마감일 있음 {len(deadline_jobs)}건 · "
+          f"마감일 미정 {len(undated)}건 · 시험 날짜 {busy_day[0]} ({len(busy_day[1])}건)")
+
+    httpd = serve()
+    errors = []
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(**launch_kw)
+            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            page = ctx.new_page()
+
+            def wire(p):
+                p.on("console", _console_watch(errors))
+                p.on("pageerror", lambda e: errors.append(str(e)))
+                # 바깥 CDN 폰트는 시험 환경에서 못 받을 수 있으니 막고 오류 집계에서 뺀다
+                p.route("**cdn.jsdelivr.net/**", lambda r: r.abort())
+
+            wire(page)
+            page.goto(BASE, wait_until="networkidle")
+            page.wait_for_selector("#calGrid .cal-cell.has", timeout=15000)
+
+            # ── 1. 요약·기본 상태
+            check("상단 요약 — 전체 공고 수",
+                  num(page.inner_text("#statAll")) == len(jobs),
+                  page.inner_text("#statAll"))
+            check("상단 요약 — 진행중 건수",
+                  num(page.inner_text("#statOpen")) == len(deadline_jobs),
+                  page.inner_text("#statOpen"))
+            check("상단 스탬프에 업데이트 시각·제외 건수",
+                  "업데이트" in page.inner_text("#stampText")
+                  and "제외" in page.inner_text("#stampText"),
+                  page.inner_text("#stampText")[:80])
+
+            # ── 2. 3탭 전환
+            check("기본 탭 = 달력", page.locator("#viewCalendar").is_visible())
+            page.click('#viewTabs button[data-view="list"]')
+            page.wait_for_timeout(250)
+            check("목록 탭 전환", page.locator("#viewList").is_visible()
+                  and page.locator("#viewCalendar").is_hidden())
+            check("목록 탭 해시 #list", page.evaluate("location.hash") == "#list",
+                  page.evaluate("location.hash"))
+            page.click('#viewTabs button[data-view="banks"]')
+            page.wait_for_timeout(250)
+            check("은행별 탭 전환", page.locator("#viewBanks").is_visible())
+            check("은행별 탭 해시 #banks", page.evaluate("location.hash") == "#banks")
+            page.click('#viewTabs button[data-view="calendar"]')
+            page.wait_for_timeout(250)
+            check("달력 탭 복귀 · 해시 #calendar",
+                  page.locator("#viewCalendar").is_visible()
+                  and page.evaluate("location.hash") == "#calendar")
+
+            # ── 3. 해시 딥링크로 바로 열기
+            for h, sel in (("#list", "#viewList"), ("#banks", "#viewBanks"),
+                           ("#calendar", "#viewCalendar")):
+                p2 = ctx.new_page()
+                wire(p2)
+                p2.goto(BASE + h, wait_until="networkidle")
+                p2.wait_for_timeout(500)
+                check(f"딥링크 {h} 로 바로 열림", p2.locator(sel).is_visible())
+                p2.close()
+
+            # ── 4. 상시 인재풀 미포함
+            pool_titles = [j["title"] for j in jobs if POOL_RE.search(j["title"])]
+            check("데이터에 상시 인재풀 공고 0건", not pool_titles, str(pool_titles[:2]))
+            check("메타에 인재풀 제외 건수 기록",
+                  isinstance(data["stats"].get("excluded_pool"), int)
+                  and data["stats"]["excluded_pool"] > 0,
+                  str(data["stats"].get("excluded_pool")))
+            woori = [j for j in jobs if j["institution"] == "우리은행"]
+            check("우리은행 인재풀 공고 미노출", len(woori) == 0, f"{len(woori)}건")
+
+            # ── 5. 목록 필터
+            page.click('#viewTabs button[data-view="list"]')
+            page.wait_for_timeout(200)
+            total_n = len(jobs)
+            check("목록 전체 건수 일치",
+                  num(page.inner_text("#listCount")) == total_n,
+                  page.inner_text("#listCount"))
+            check("목록 카드 수 = 전체 건수",
+                  page.locator("#jobList .job").count() == total_n,
+                  str(page.locator("#jobList .job").count()))
+
+            page.click('#sectorSeg button[data-sector="internet"]')
+            page.wait_for_timeout(200)
+            internet_n = len([j for j in jobs if j["group"] == "internet"])
+            check("업권 필터 — 인터넷은행 건수",
+                  num(page.inner_text("#listCount")) == internet_n,
+                  f"{page.inner_text('#listCount')} / 기대 {internet_n}")
+            groups = page.eval_on_selector_all(
+                "#jobList .job .tag[class*='group-']",
+                "els => els.map(e => e.textContent.trim())")
+            check("업권 필터 — 카드가 모두 인터넷은행",
+                  groups and all(g == "인터넷은행" for g in groups), str(set(groups)))
+
+            page.click('#sectorSeg button[data-sector="all"]')
+            page.wait_for_timeout(150)
+            page.select_option("#instSel", "kb")
+            page.wait_for_timeout(200)
+            kb_n = len([j for j in jobs if j["institution_id"] == "kb"])
+            check("기관 필터 — KB국민은행",
+                  num(page.inner_text("#listCount")) == kb_n,
+                  f"{page.inner_text('#listCount')} / 기대 {kb_n}")
+            check("기관 필터 후 제목 표시",
+                  "KB국민은행" in page.inner_text("#listTitle"), page.inner_text("#listTitle"))
+
+            page.click("#listReset")
+            page.wait_for_timeout(200)
+            cats = page.eval_on_selector_all(
+                "#catSel option", "els => els.map(e => e.value).filter(v => v !== 'all')")
+            if cats:
+                page.select_option("#catSel", cats[0])
+                page.wait_for_timeout(200)
+                cat_n = len([j for j in jobs if j["category"] == cats[0]])
+                check(f"채용구분 필터 — {cats[0]}",
+                      num(page.inner_text("#listCount")) == cat_n,
+                      f"{page.inner_text('#listCount')} / 기대 {cat_n}")
+                page.click("#listReset")
+                page.wait_for_timeout(150)
+
+            # D-3
+            page.click("#d3Only")
+            page.wait_for_timeout(200)
+            d3_n = len([j for j in deadline_jobs
+                        if 0 <= (__import__("datetime").date.fromisoformat(j["end_date"])
+                                 - __import__("datetime").date.fromisoformat(today)).days <= 3])
+            check("D-3 마감임박 필터",
+                  num(page.inner_text("#listCount")) == d3_n,
+                  f"{page.inner_text('#listCount')} / 기대 {d3_n}")
+            check("D-3 토글 눌림 표시", page.get_attribute("#d3Only", "aria-pressed") == "true")
+            page.click("#d3Only")
+            page.wait_for_timeout(150)
+
+            # 검색
+            sample = sorted(jobs, key=lambda j: len(j["title"]))[3]["title"][:6]
+            page.fill("#q", sample)
+            page.wait_for_timeout(400)
+            check("검색 — 결과가 줄고 제목에 검색어 포함",
+                  page.locator("#jobList .job").count() > 0
+                  and page.inner_text("#listTitle").find("‘") >= 0,
+                  f"{page.locator('#jobList .job').count()}건 / {page.inner_text('#listTitle')}")
+            page.click("#qClear")
+            page.wait_for_timeout(300)
+            check("검색 지우면 전체 복귀",
+                  num(page.inner_text("#listCount")) == total_n,
+                  page.inner_text("#listCount"))
+
+            # ── 6. 달력: 날짜 클릭 → 목록 → 상세 모달
+            page.click('#viewTabs button[data-view="calendar"]')
+            page.wait_for_timeout(300)
+            day_iso, day_jobs = busy_day
+            year, month, dd = map(int, day_iso.split("-"))
+            # 오늘이 있는 달로 이동
+            for _ in range(24):
+                title = page.inner_text("#calTitle")
+                if f"{year}년 {month}월" == title:
+                    break
+                page.click("#calNext" if (year, month) > (
+                    int(title.split("년")[0]), int(title.split("년")[1].split("월")[0].strip()))
+                    else "#calPrev")
+                page.wait_for_timeout(150)
+            check("달력이 해당 월로 이동", page.inner_text("#calTitle") == f"{year}년 {month}월",
+                  page.inner_text("#calTitle"))
+            cell = page.locator(f'#calGrid .cal-cell[data-date="{day_iso}"]')
+            check("달력 칸에 마감 공고 표시", cell.count() == 1 and "has" in (cell.get_attribute("class") or ""))
+            cell.click()
+            page.wait_for_timeout(300)
+            check("날짜 클릭 → 그날 마감 목록 열림",
+                  page.locator("#dayPanel").is_visible()
+                  and num(page.inner_text("#dayCount")) == len(day_jobs),
+                  page.inner_text("#dayCount"))
+            check("날짜 목록 카드 수 일치",
+                  page.locator("#dayList .job").count() == len(day_jobs),
+                  str(page.locator("#dayList .job").count()))
+
+            page.locator("#dayList .job").first.click()
+            page.wait_for_timeout(300)
+            check("공고 카드 → 상세 모달", page.locator("#modal").is_visible())
+            check("모달에 제목", len(page.inner_text("#modalTitle")) > 1, page.inner_text("#modalTitle")[:40])
+            meta_text = page.inner_text("#modalMeta")
+            check("모달에 업권·채용구분·접수기간",
+                  all(k in meta_text for k in ("업권", "채용구분", "접수기간")), meta_text[:80])
+            href = page.get_attribute("#modalLink", "href")
+            check("모달 원문 링크", bool(href) and href.startswith("http"), str(href)[:60])
+            check("모달 링크 새 창", page.get_attribute("#modalLink", "target") == "_blank")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(250)
+            check("ESC 로 모달 닫힘", page.locator("#modal").is_hidden())
+
+            # ── 7. 마감일 미정 섹션
+            check("마감일 미정 섹션 노출", page.locator("#undatedSection").is_visible())
+            check("마감일 미정 건수",
+                  num(page.inner_text("#undatedCount")) == len(undated),
+                  f"{page.inner_text('#undatedCount')} / 기대 {len(undated)}")
+            if undated:
+                check("마감일 미정 카드 렌더",
+                      page.locator("#undatedList .job").count() == len(undated),
+                      str(page.locator("#undatedList .job").count()))
+                check("마감일 미정 카드에 '게시' 표기",
+                      "게시" in page.inner_text("#undatedList").replace("\n", " "),
+                      page.inner_text("#undatedList")[:60])
+
+            # ── 8. 은행별 카드
+            page.click('#viewTabs button[data-view="banks"]')
+            page.wait_for_timeout(300)
+            cards = page.locator("#bankGrid .bank-card")
+            check("은행별 카드 수", cards.count() >= 14, str(cards.count()))
+            check("은행별 카드에 진행중 건수·대표 공고",
+                  "진행중" in cards.first.inner_text() and cards.first.locator("li").count() >= 1)
+            card = page.locator('#bankGrid .bank-card[data-inst="kb"]')
+            card.click()
+            page.wait_for_timeout(400)
+            check("기관 카드 클릭 → 목록 탭 이동", page.locator("#viewList").is_visible())
+            check("기관 카드 클릭 → 해당 기관 필터",
+                  page.input_value("#instSel") == "kb"
+                  and num(page.inner_text("#listCount")) == kb_n,
+                  f"{page.input_value('#instSel')} / {page.inner_text('#listCount')}")
+
+            # ── 9. 모바일 390px
+            mob = ctx.new_page()
+            wire(mob)
+            mob.set_viewport_size({"width": 390, "height": 844})
+            mob.goto(BASE, wait_until="networkidle")
+            mob.wait_for_selector("#calGrid .cal-cell.has", timeout=15000)
+            check("모바일 — 가로 스크롤 0",
+                  mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"),
+                  mob.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
+            mob.click('#viewTabs button[data-view="list"]')
+            mob.wait_for_timeout(300)
+            check("모바일 — 목록 탭 가로 스크롤 0",
+                  mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"),
+                  mob.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
+            mob.click('#viewTabs button[data-view="banks"]')
+            mob.wait_for_timeout(300)
+            check("모바일 — 은행별 탭 가로 스크롤 0",
+                  mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"),
+                  mob.evaluate("document.documentElement.scrollWidth + '/' + window.innerWidth"))
+            mob.locator("#bankGrid .bank-card").first.click()
+            mob.wait_for_timeout(300)
+            mob.locator("#jobList .job").first.click()
+            mob.wait_for_timeout(400)
+            check("모바일 — 상세 바텀시트 열림", mob.locator("#modal").is_visible())
+            box = mob.locator(".modal-card").bounding_box() or {}
+            check("모바일 시트가 화면 아래에 붙음",
+                  box.get("width", 0) >= 380 and box.get("y", 0) > 100
+                  and box.get("y", 0) + box.get("height", 0) <= 845,
+                  f"w={box.get('width')} y={box.get('y')} h={box.get('height')}")
+            mob.keyboard.press("Escape")
+            mob.screenshot(path="/workspace/downloads/bank_jobs_mobile.png", full_page=False)
+
+            desktop_note = sorted(set(errors))
+            check("콘솔·페이지 에러 0", not desktop_note, "; ".join(desktop_note[:3]))
+            browser.close()
+    finally:
+        httpd.shutdown()
+
+    ok = sum(1 for r in results if r[0])
+    print(f"\n결과: {ok}/{len(results)} 통과")
+    if ok != len(results):
+        for good, name, detail in results:
+            if not good:
+                print(f"  실패: {name} {detail}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
