@@ -141,7 +141,6 @@
       const img = document.createElement("img");
       img.src = info.logo;
       img.alt = name + " 로고";
-      img.loading = "lazy";
       img.decoding = "async";
       img.addEventListener("error", () => {
         box.classList.add("fallback");
