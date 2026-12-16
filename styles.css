@@ -15,6 +15,8 @@
   --teal-soft: #e3f5f5;
   --slate: #4e5968;
   --slate-soft: #eef1f5;
+  --policy: #c2255c;
+  --policy-soft: #fdeaf1;
 
   --ink: #191f28;
   --ink-2: #333d4b;
@@ -320,6 +322,7 @@ main { padding-bottom: 56px; }
 .lg { display: inline-flex; align-items: center; gap: 5px; }
 .lg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .dot-major { background: var(--blue); }
+.dot-policy { background: var(--policy); }
 .dot-internet { background: var(--violet); }
 .dot-mutual { background: var(--green); }
 .dot-local { background: var(--teal); }
@@ -480,6 +483,7 @@ main { padding-bottom: 56px; }
 .tag.role { background: var(--violet-soft); color: #5b46c9; }
 .tag.posted { background: var(--bg-soft); color: var(--muted); }
 .tag.group-major { background: var(--blue-soft); color: var(--blue-strong); }
+.tag.group-policy { background: var(--policy-soft); color: var(--policy); }
 .tag.group-internet { background: var(--violet-soft); color: #5b46c9; }
 .tag.group-mutual_hq { background: var(--green-soft); color: #0b7d5d; }
 .tag.group-mutual_local { background: var(--teal-soft); color: #0a7070; }

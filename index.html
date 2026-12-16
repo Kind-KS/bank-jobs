@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>은행 채용모아 — 은행·상호금융 채용공고 한눈에</title>
-<meta name="description" content="KB국민·신한·하나·우리·NH농협·iM·케이뱅크·카카오뱅크·토스뱅크와 상호금융(농협·수협·신협·산림조합), 은행연합회의 정규직(공개채용) 채용공고를 달력·목록·기관별로 모아 보는 비공식 오픈소스 뷰어입니다. 계약직·기간제·파트타임 공고는 수집에서 제외합니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
+<title>은행 채용모아 — 은행·국책은행·상호금융 채용공고 한눈에</title>
+<meta name="description" content="KB국민·신한·하나·우리·NH농협·iM·KDB산업·IBK기업·한국수출입·케이뱅크·카카오뱅크·토스뱅크와 상호금융(농협·수협·신협·산림조합), 은행연합회의 정규직(공개채용) 채용공고를 달력·목록·기관별로 모아 보는 비공식 오픈소스 뷰어입니다. 계약직·기간제·파트타임 공고는 수집에서 제외합니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
 <meta name="application-name" content="은행 채용모아" />
 <meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="은행 채용모아 — 은행·상호금융 정규직 채용 한눈에" />
-<meta property="og:description" content="은행·인터넷은행·상호금융·은행연합회의 정규직(공개채용) 채용공고를 마감일 달력과 목록, 기관별 카드로 모아 보는 비공식 오픈소스 뷰어. 계약직·기간제·파트타임은 제외." />
+<meta property="og:title" content="은행 채용모아 — 은행·국책은행·상호금융 정규직 채용 한눈에" />
+<meta property="og:description" content="은행·국책은행·인터넷은행·상호금융·은행연합회의 정규직(공개채용) 채용공고를 마감일 달력과 목록, 기관별 카드로 모아 보는 비공식 오픈소스 뷰어. 계약직·기간제·파트타임은 제외." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="styles.css" />
@@ -36,9 +36,10 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <h1>은행·상호금융 정규직 채용 한눈에</h1>
+      <h1>은행·국책은행 정규직 채용 한눈에</h1>
       <p class="hero-sub">
-        KB국민 · 신한 · 하나 · 우리 · NH농협 · iM · 케이뱅크 · 카카오뱅크 · 토스뱅크,
+        KB국민 · 신한 · 하나 · 우리 · NH농협 · iM, 국책은행 KDB산업 · IBK기업 · 한국수출입,
+        케이뱅크 · 카카오뱅크 · 토스뱅크,
         그리고 농협·수협·신협·산림조합 상호금융과 은행연합회의 <b>정규직(공개채용)</b> 공고를
         <b>진행중인 것만</b> 모았습니다.
       </p>
@@ -77,6 +78,7 @@
       </div>
       <div class="cal-legend">
         <span class="lg"><i class="dot-major"></i>5대·iM</span>
+        <span class="lg"><i class="dot-policy"></i>국책은행</span>
         <span class="lg"><i class="dot-internet"></i>인터넷은행</span>
         <span class="lg"><i class="dot-mutual"></i>상호금융 중앙회</span>
         <span class="lg"><i class="dot-local"></i>개별 상호금융</span>
@@ -113,6 +115,7 @@
       <div class="seg seg-lg" id="sectorSeg" role="tablist" aria-label="업권">
         <button type="button" role="tab" data-sector="all" aria-selected="true">전체</button>
         <button type="button" role="tab" data-sector="major" aria-selected="false">5대·iM은행</button>
+        <button type="button" role="tab" data-sector="policy" aria-selected="false">국책은행</button>
         <button type="button" role="tab" data-sector="internet" aria-selected="false">인터넷은행</button>
         <button type="button" role="tab" data-sector="mutual_hq" aria-selected="false">상호금융 중앙회</button>
         <button type="button" role="tab" data-sector="mutual_local" aria-selected="false">개별 상호금융</button>
@@ -167,7 +170,7 @@
     <p class="footer-strong">비공식 오픈소스 프로젝트</p>
     <p>
       이 사이트는 KB국민은행·신한은행·하나은행·우리은행·NH농협은행·iM뱅크·케이뱅크·카카오뱅크·토스뱅크,
-      농협중앙회·수협중앙회·신협중앙회·산림조합중앙회, 은행연합회와 <b>아무런 관련이 없는</b> 개인 프로젝트입니다.
+      KDB산업은행·IBK기업은행·한국수출입은행, 농협중앙회·수협중앙회·신협중앙회·산림조합중앙회, 은행연합회와 <b>아무런 관련이 없는</b> 개인 프로젝트입니다.
       공고의 원문 확인과 입사지원은 각 기관의 공식 채용 사이트에서만 진행됩니다.
       이 사이트는 지원서를 받지 않으며, 어떤 대리 접수·수정도 하지 않습니다.
     </p>

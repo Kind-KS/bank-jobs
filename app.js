@@ -5,6 +5,7 @@
   const GROUP_LABEL = {
     major5: "5대 은행",
     regional: "지방은행",
+    policy: "국책은행",
     internet: "인터넷은행",
     mutual_hq: "상호금융 중앙회",
     mutual_local: "개별 상호금융",
@@ -13,6 +14,7 @@
   const GROUP_COLOR = {
     major5: "var(--blue)",
     regional: "var(--blue)",
+    policy: "var(--policy)",
     internet: "var(--violet)",
     mutual_hq: "var(--green)",
     mutual_local: "var(--teal)",
@@ -21,6 +23,7 @@
   const SECTOR_MATCH = {
     all: null,
     major: ["major5", "regional"],
+    policy: ["policy"],
     internet: ["internet"],
     mutual_hq: ["mutual_hq"],
     mutual_local: ["mutual_local"],

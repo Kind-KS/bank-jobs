@@ -121,6 +121,33 @@
       "source": "https://www.nonghyup.com/ (https://www.nonghyup.com/images/common/logo_nh.png)",
       "license": "권리자 표시",
       "recipe": "133x25 원본, 여백만 정리 — 지역 농·축협 공통 농협 CI"
+    },
+    {
+      "file": "kdb.png",
+      "institutions": ["kdb"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:KDB_logo.png",
+      "license": "권리자 표시(공개 로고 파일)",
+      "recipe": "300x300 원본 그대로(KDB Bank 심벌 + 워드마크, 흰 배경)",
+      "note": "KDB 채용 홈페이지(kdb.incruit.com) 헤더 로고와 같은 CI"
+    },
+    {
+      "file": "ibk.svg",
+      "institutions": ["ibk"],
+      "type": "위키미디어 공용",
+      "source": "https://commons.wikimedia.org/wiki/File:Industrial_Bank_of_Korea_Logo.svg",
+      "license": "Public domain",
+      "recipe": "원본 SVG 그대로(720x209, IBK 심벌·워드마크)",
+      "note": "IBK 채용 홈페이지(ibk.incruit.com)의 로고 SVG는 흰색 글자라 흰 카드에서 보이지 않아 공용 파일을 쓴다"
+    },
+    {
+      "file": "kexim.png",
+      "institutions": ["kexim"],
+      "type": "공식 채용 사이트",
+      "source": "https://koreaexim.incruit.com/images/logo.png",
+      "license": "권리자 표시",
+      "recipe": "160x32 원본 그대로(한국수출입은행 심벌 + 워드마크)",
+      "note": "기관 홈페이지(www.koreaexim.go.kr)는 TLS 중간 인증서 누락·해외 IP 차단으로 무인 수집이 안 돼, 공식 채용 사이트가 제공하는 로고 파일을 쓴다"
     }
   ]
 }

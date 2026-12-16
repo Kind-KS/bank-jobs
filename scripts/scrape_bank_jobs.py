@@ -3,10 +3,12 @@
 """
 은행 채용모아 — 은행·상호금융 채용공고 무인 수집기
 
-소스 13곳
+소스 17곳
   5대 은행 : KB국민은행(인크루트) · 신한은행(Recruiter) · 하나은행(career.co.kr)
              · 우리은행(인크루트) · NH농협은행(범농협 채용시스템)
   지방은행 : iM뱅크(Recruiter)
+  국책은행 : KDB산업은행 · IBK기업은행 · 한국수출입은행(각 기관 인크루트 채용사이트)
+             + 알리오(공공기관 채용정보) 교차확인
   인터넷은행: 케이뱅크(Recruiter) · 카카오뱅크(자체 API) · 토스뱅크(toss.im)
   상호금융 : 농협중앙회·지역 농·축협(범농협) · 수협중앙회 · 신협중앙회/공동채용
              · 산림조합중앙회/지역조합
@@ -14,8 +16,8 @@
 
 규칙
   - 정규직(공개채용·신입·경력 정규직) 채용만 남긴다. 계약직·일반/전문계약직·기간제·
-    임시직·위촉직·산전후(육아휴직)대체직·파트타임·시간제·아르바이트·사무(영업)보조·
-    퇴직자 재채용·체험형 인턴은 수집 단계에서 제외하고 소스별 제외 건수를 남긴다.
+    임시직·위촉직·준정규직·산전후(육아휴직)대체직·파트타임·시간제(시간선택제)·아르바이트·
+    사무(영업)보조·퇴직자 재채용·체험형 인턴은 수집 단계에서 제외하고 소스별 제외 건수를 남긴다.
     (정규직 전환을 전제로 한 '채용연계형' 인턴은 정규직 채용으로 보고 남긴다.)
   - 상시 인재풀(인재 Pool·상시 등록·상시 모집 등) 공고는 수집 단계에서 제외하고
     소스별 제외 건수만 meta 에 남긴다.
@@ -157,10 +159,10 @@ CONTRACT_RULES = [
     ("계약·기간제", [r"계약직", r"계약\s*인력", r"계약제", r"일반\s*계약", r"전문\s*계약",
                  r"업무\s*지원\s*계약", r"계약\s*사원", r"계약\s*근로", r"기간제", r"기간직",
                  r"임시직", r"임시\s*근로", r"단기\s*(계약|근로|직)", r"촉탁", r"위촉직",
-                 r"무기\s*계약"]),
+                 r"무기\s*계약", r"준\s*정규직", r"비정규직"]),
     ("대체직", [r"산전\s*후", r"출산\s*대체", r"육아\s*휴직\s*대체", r"대체직"]),
-    ("파트타임·시간제", [r"파트\s*타임", r"파트\s*타이머", r"시간제", r"단시간", r"아르바이트",
-                    r"\balba\b", r"\bPT\b", r"주말\s*및\s*휴일\s*근무"]),
+    ("파트타임·시간제", [r"파트\s*타임", r"파트\s*타이머", r"시간제", r"시간\s*선택제", r"단시간",
+                    r"아르바이트", r"\balba\b", r"\bPT\b", r"주말\s*및\s*휴일\s*근무"]),
     ("보조·지원직", [r"사무\s*지원직", r"사무\s*보조", r"업무\s*보조", r"영업\s*보조",
                  r"단순\s*보조", r"보조\s*인력", r"지원\s*인력"]),
     ("퇴직자 재채용", [r"퇴직\s*직원\s*재채용", r"퇴직자\s*재채용"]),
@@ -226,29 +228,35 @@ INSTITUTIONS = [
      "badge": "NH", "color": "#00a05b", "order": 5, "logo": "assets/logos/nh.png"},
     {"id": "im", "name": "iM뱅크", "sector": "bank", "group": "regional",
      "badge": "iM", "color": "#0f4c9a", "order": 6, "logo": "assets/logos/im.png"},
+    {"id": "kdb", "name": "KDB산업은행", "sector": "bank", "group": "policy",
+     "badge": "KDB", "color": "#003a70", "order": 7, "logo": "assets/logos/kdb.png"},
+    {"id": "ibk", "name": "IBK기업은행", "sector": "bank", "group": "policy",
+     "badge": "IBK", "color": "#0055a2", "order": 8, "logo": "assets/logos/ibk.svg"},
+    {"id": "kexim", "name": "한국수출입은행", "sector": "bank", "group": "policy",
+     "badge": "수은", "color": "#0b5aa5", "order": 9, "logo": "assets/logos/kexim.png"},
     {"id": "kbank", "name": "케이뱅크", "sector": "bank", "group": "internet",
-     "badge": "K", "color": "#e6007e", "order": 7, "logo": "assets/logos/kbank.svg"},
+     "badge": "K", "color": "#e6007e", "order": 10, "logo": "assets/logos/kbank.svg"},
     {"id": "kakao", "name": "카카오뱅크", "sector": "bank", "group": "internet",
-     "badge": "kakao", "color": "#fee500", "order": 8, "logo": "assets/logos/kakao.svg"},
+     "badge": "kakao", "color": "#fee500", "order": 11, "logo": "assets/logos/kakao.svg"},
     {"id": "toss", "name": "토스뱅크", "sector": "bank", "group": "internet",
-     "badge": "toss", "color": "#3182f6", "order": 9, "logo": "assets/logos/toss.png"},
+     "badge": "toss", "color": "#3182f6", "order": 12, "logo": "assets/logos/toss.png"},
     {"id": "nhhq", "name": "농협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "농협", "color": "#00a05b", "order": 10, "logo": "assets/logos/nhhq.png"},
+     "badge": "농협", "color": "#00a05b", "order": 13, "logo": "assets/logos/nhhq.png"},
     {"id": "suhyup", "name": "수협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "수협", "color": "#1c4fa1", "order": 11, "logo": "assets/logos/suhyup.svg"},
+     "badge": "수협", "color": "#1c4fa1", "order": 14, "logo": "assets/logos/suhyup.svg"},
     {"id": "shinhyup", "name": "신협중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "신협", "color": "#0073cf", "order": 12, "logo": "assets/logos/shinhyup.svg"},
+     "badge": "신협", "color": "#0073cf", "order": 15, "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf", "name": "산림조합중앙회", "sector": "mutual", "group": "mutual_hq",
-     "badge": "산림", "color": "#2e7d32", "order": 13, "logo": "assets/logos/nfcf.png"},
+     "badge": "산림", "color": "#2e7d32", "order": 16, "logo": "assets/logos/nfcf.png"},
     {"id": "kfb", "name": "은행연합회", "sector": "association", "group": "association",
-     "badge": "은행", "color": "#4e5968", "order": 14, "logo": "assets/logos/kfb.png"},
+     "badge": "은행", "color": "#4e5968", "order": 17, "logo": "assets/logos/kfb.png"},
     {"id": "coop_local", "name": "지역 농·축협", "sector": "mutual", "group": "mutual_local",
-     "badge": "농협", "color": "#00a05b", "order": 15, "logo": "assets/logos/coop_local.png"},
+     "badge": "농협", "color": "#00a05b", "order": 18, "logo": "assets/logos/coop_local.png"},
     {"id": "shinhyup_local", "name": "지역 신협(공동채용)", "sector": "mutual",
-     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 16,
+     "group": "mutual_local", "badge": "신협", "color": "#0073cf", "order": 19,
      "logo": "assets/logos/shinhyup.svg"},
     {"id": "nfcf_local", "name": "지역 산림조합", "sector": "mutual",
-     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 17,
+     "group": "mutual_local", "badge": "산림", "color": "#2e7d32", "order": 20,
      "logo": "assets/logos/nfcf.png"},
 ]
 INST_BY_ID = {i["id"]: i for i in INSTITUTIONS}
@@ -818,6 +826,338 @@ def collect_nfcf(source_id: str = "nfcf", max_pages: int = 2) -> dict:
     return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded, "closed": 0}
 
 
+# ── 8) 국책은행 인크루트 채용 사이트 (KDB산업은행 · IBK기업은행 · 한국수출입은행) ──
+# 세 기관 모두 '인크루트 프로젝트형' 채용 사이트를 공식 채용 홈페이지로 쓴다.
+#   · 홈(/)·목록(/hire/hirelist.asp)·상세(viewhire.asp?projectid=N) 세 화면만 읽으면 되고,
+#     접수기간은 홈 카드(case_date) 또는 상세의 '접수기간 : …' 줄에서 얻는다.
+#   · 상세 페이지가 비어 있는 메뉴 링크(구 프로젝트)는 공고로 보지 않고 건너뛴다.
+INC_POLICY_SITES = {
+    "kdb": "https://kdb.incruit.com",
+    "ibk": "https://ibk.incruit.com",
+    "kexim": "https://koreaexim.incruit.com",
+}
+META_REFRESH_RE = re.compile(
+    r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]*content=["\'][^;"\']*;\s*url=([^"\']+)', re.I)
+INC_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*href="([^"]*viewhire\.asp\?projectid=(\d+)[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
+RECEIPT_TIT_RE = re.compile(r'<p[^>]*class="[^"]*receipt_tit[^"]*"[^>]*>(.*?)</p>', re.S | re.I)
+CASE_T_RE = re.compile(r'<span[^>]*class="[^"]*case_t[^"]*"[^>]*>(.*?)</span>', re.S | re.I)
+CASE_DATE_RE = re.compile(r'<span[^>]*class="[^"]*case_date[^"]*"[^>]*>(.*?)</span>', re.S | re.I)
+_DATE_SEP = r"\s*(?:[~∼〜\-–]|부터)\s*"
+_DATE_WDAY = r"\s*\([^)]{1,3}\)?"
+_DATE_GAP = r".{0,40}?"
+PERIOD_RANGES = [
+    re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})" + _DATE_SEP + r"(\d{4})-(\d{1,2})-(\d{1,2})"),
+    re.compile(r"(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?" + _DATE_WDAY + _DATE_GAP
+               + _DATE_SEP + r"(?:(\d{4})\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})\s*\."),
+    re.compile(r"[’'‘]?\s*(\d{2,4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?" + _DATE_WDAY + _DATE_GAP
+               + _DATE_SEP + r"[’'‘]?\s*(\d{2,4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\."),
+    re.compile(r"[’'‘]?\s*(\d{2,4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?" + _DATE_WDAY
+               + _DATE_SEP + r"(\d{1,2})\s*\.\s*(\d{1,2})\s*\."),
+]
+PERIOD_KEYS_RE = re.compile(
+    r"(?:접수\s*기간|서류\s*접수|원서\s*접수|지원서\s*접수|입행\s*지원서\s*접수)\s*[:：]?\s*")
+
+
+class IncruitSite:
+    """인크루트 프로젝트형 사이트 — 세션 쿠키를 유지하며 EUC-KR 페이지를 읽는다."""
+
+    def __init__(self, host: str) -> None:
+        self.host = host
+        cj = http.cookiejar.CookieJar()
+        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        self.op.addheaders = [("User-Agent", UA),
+                              ("Accept-Language", "ko-KR,ko;q=0.9"),
+                              ("Accept-Encoding", "gzip")]
+
+    def _open(self, url: str, timeout: int) -> str:
+        with self.op.open(url, timeout=timeout) as r:
+            raw = r.read()
+            final = r.geturl()
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+        return final, raw.decode("euc-kr", "replace")
+
+    def get(self, url: str, tries: int = 3, timeout: int = 45) -> str:
+        """GET. 메타 리프레시(<meta refresh>) 안내 페이지는 한 번 따라간다."""
+        last: Exception | None = None
+        for i in range(tries):
+            try:
+                final, text = self._open(url, timeout)
+                m = META_REFRESH_RE.search(text)
+                if m and len(text) < 3000:
+                    nxt = urllib.parse.urljoin(final, htmllib.unescape(m.group(1)))
+                    _, text = self._open(nxt, timeout)
+                return text
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(1.5 * (i + 1))
+        raise RuntimeError(f"GET 실패: {url} ({last})")
+
+
+def period_range(text: str, anchored: bool = False) -> tuple[dt.date | None, dt.date | None]:
+    """'접수기간 : 2026. 8. 31.(월) ∼ 9. 14.(월)' 같은 표기에서 시작·마감일을 뽑는다.
+
+    네이버·기관마다 연도 생략·요일 삽입·2자리 연도 표기가 섞여 있어 패턴을 여러 개 둔다.
+    끝 연도가 없고 시작보다 앞서면 해를 넘긴 공고로 본다(12월 접수 → 1월 마감).
+    """
+    text = clean(text or "")
+    if anchored:
+        for m in PERIOD_KEYS_RE.finditer(text):
+            s, e = period_range(text[m.end():m.end() + 100])
+            if s and e:
+                return s, e
+    for i, rx in enumerate(PERIOD_RANGES):
+        m = rx.search(text)
+        if not m:
+            continue
+        g = m.groups()
+        try:
+            if i == 0:
+                return (dt.date(int(g[0]), int(g[1]), int(g[2])),
+                        dt.date(int(g[3]), int(g[4]), int(g[5])))
+            y1 = int(g[0]) + 2000 if int(g[0]) < 100 else int(g[0])
+            start = dt.date(y1, int(g[1]), int(g[2]))
+            if len(g) >= 6:
+                y2 = (int(g[3]) + 2000 if int(g[3]) < 100 else int(g[3])) if g[3] else y1
+                end = dt.date(y2, int(g[4]), int(g[5]))
+            else:
+                end = dt.date(y1, int(g[3]), int(g[4]))
+            if end < start:
+                end = dt.date(end.year + 1, end.month, end.day)
+            return start, end
+        except (TypeError, ValueError):
+            continue
+    return None, None
+
+
+def incruit_projects(html: str) -> dict[str, dict]:
+    """한 페이지에서 viewhire.asp?projectid=N 링크를 모아 제목·상태·접수기간을 뽑는다."""
+    got: dict[str, dict] = {}
+    for m in INC_ANCHOR_RE.finditer(html):
+        href, pid, inner = m.group(1), m.group(2), m.group(3)
+        title, status, period = "", "", ""
+        mt = RECEIPT_TIT_RE.search(inner)
+        if mt:
+            title = clean(mt.group(1))
+            ms, md = CASE_T_RE.search(inner), CASE_DATE_RE.search(inner)
+            status = clean(ms.group(1)) if ms else ""
+            period = clean(md.group(1)) if md else ""
+        else:
+            title = clean(inner)
+        if not title:
+            continue
+        cur = got.setdefault(pid, {"id": pid, "href": href, "title": title,
+                                   "status": status, "period": period})
+        for k, v in (("title", title), ("status", status), ("period", period)):
+            if v and not cur[k]:
+                cur[k] = v
+    return got
+
+
+def collect_incruit_policy(source_id: str, inst_id: str, max_projects: int = 12) -> dict:
+    """국책은행 인크루트 채용 사이트 — 홈·목록·상세에서 진행중 공고를 모은다."""
+    host = INC_POLICY_SITES[source_id]
+    site = IncruitSite(host)
+    pages = [site.get(host + "/")]
+    try:
+        pages.append(site.get(host + "/hire/hirelist.asp"))
+    except Exception:  # noqa: BLE001  (목록이 없거나 단일 공고로 넘어가는 사이트)
+        pass
+
+    projs: dict[str, dict] = {}
+    for html in pages:
+        for pid, p in incruit_projects(html).items():
+            cur = projs.setdefault(pid, dict(p))
+            for k in ("title", "period", "status", "href"):
+                if not cur.get(k) and p.get(k):
+                    cur[k] = p[k]
+
+    jobs, excluded, closed, scanned = [], 0, 0, 0
+    unknown = 0
+    detail_error = 0
+    for pid, p in list(projs.items())[:max_projects]:
+        scanned += 1
+        title = p["title"]
+        start, end = period_range(p.get("period") or "")
+        url = p["href"]
+        if url.startswith("//"):
+            url = "https:" + url
+        elif url.startswith("/"):
+            url = host + url
+        elif not url.startswith("http"):
+            url = host + "/hire/" + url
+        if not end:
+            # 홈 카드에 기간이 없으면 상세에서 '접수기간 : …' 을 찾는다
+            try:
+                detail = site.get(url)
+            except Exception:  # noqa: BLE001  (상세 조회 실패는 건너뛰고 건수로 남긴다)
+                detail = None
+            if detail is None:
+                detail_error += 1
+                continue
+            if len(detail) < 800:  # 메뉴 링크(지난 프로젝트) — 공고가 아니다
+                unknown += 1
+                continue
+            start, end = period_range(detail, anchored=True)
+            if not end:
+                unknown += 1
+                continue
+        time.sleep(0.3)
+        if is_pool(title):
+            excluded += 1
+            continue
+        if ("마감" in (p.get("status") or "")) or end < TODAY:
+            closed += 1
+            continue
+        jobs.append(make_job(source_id, inst_id, pid, title,
+                             category=norm_category(title), start=start, end=end,
+                             url=url))
+
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": excluded,
+            "closed": closed, "skipped_unknown": unknown,
+            "detail_error": detail_error}
+
+
+# ── 9) 알리오(공공기관 채용정보 시스템) — 국책은행 교차확인 ────────────────────
+# 세 국책은행은 공고를 인크루트 채용 사이트 밖(기관 홈페이지·알리오)에도 올린다.
+# 알리오는 기획재정부가 운영하는 공식 통합 채용정보로 고용형태(정규직/무기계약직/
+# 비정규직/청년인턴)·등록일·마감일이 구조화되어 있어, 인크루트에서 놓친 정규직 공고를
+# 보완한다. 이미 모은 공고와 제목이 겹치면 넣지 않는다.
+ALIO_LIST = "https://job.alio.go.kr/recruit.do"
+ALIO_TARGETS = {
+    "kdb": {"keywords": ["한국산업은행", "산업은행"],
+            "orgs": {"한국산업은행", "KDB산업은행"}},
+    "ibk": {"keywords": ["기업은행"],
+            "orgs": {"중소기업은행", "IBK기업은행", "기업은행"}},
+    "kexim": {"keywords": ["한국수출입은행", "수출입은행"],
+              "orgs": {"한국수출입은행", "수출입은행"}},
+}
+ALIO_TD_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S | re.I)
+ALIO_ROW_RE = re.compile(r"<tr>(.*?)</tr>", re.S | re.I)
+ALIO_IDX_RE = re.compile(r"recruitview\.do\?idx=(\d+)")
+ALIO_DATE_RE = re.compile(r"(\d{2,4})\.(\d{1,2})\.(\d{1,2})")
+
+
+def _norm_title(text: str) -> str:
+    return re.sub(r"[\s()\[\]{}<>·\-–—~,./'\"「」『』]+", "", (text or "")).lower()
+
+
+def _same_opening(a: str, b: str) -> bool:
+    """제목이 사실상 같은 공고인지(한쪽이 다른 쪽을 포함하거나 글자 대부분이 겹침)."""
+    na, nb = _norm_title(a), _norm_title(b)
+    if not na or not nb:
+        return False
+    if na == nb or na in nb or nb in na:
+        return True
+    sa, sb = set(na), set(nb)
+    return len(sa & sb) / max(1, min(len(sa), len(sb))) >= 0.85
+
+
+def collect_alio(prior_jobs: list[dict], window_days: int = 120,
+                 max_pages: int = 3) -> dict:
+    """알리오에서 국책은행의 진행중 공고를 읽어, 인크루트에서 빠진 정규직만 더한다."""
+    start_day = TODAY - dt.timedelta(days=window_days)
+    cj = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    op.addheaders = [("User-Agent", UA), ("Accept-Language", "ko-KR,ko;q=0.9"),
+                     ("Accept-Encoding", "gzip")]
+    with op.open(ALIO_LIST, timeout=45) as r:
+        r.read()
+
+    rows: dict[str, dict] = {}
+    scanned = 0
+    for inst_id, cfg in ALIO_TARGETS.items():
+        for kw in cfg["keywords"]:
+            for page in range(1, max_pages + 1):
+                form = {"pageNo": str(page), "s_date": start_day.strftime("%Y.%m.%d"),
+                        "e_date": TODAY.strftime("%Y.%m.%d"), "keyword": kw,
+                        "order": "", "sort": "", "pageSet": "50", "ing": "2"}
+                req = urllib.request.Request(
+                    ALIO_LIST, data=urllib.parse.urlencode(form).encode(),
+                    headers={"Content-Type": "application/x-www-form-urlencoded",
+                             "Referer": ALIO_LIST})
+                with op.open(req, timeout=60) as r:
+                    raw = r.read()
+                    if r.headers.get("Content-Encoding") == "gzip":
+                        raw = gzip.decompress(raw)
+                html = raw.decode("utf-8", "replace")
+                page_rows = 0
+                for tr in ALIO_ROW_RE.findall(html):
+                    mid = ALIO_IDX_RE.search(tr)
+                    if not mid:
+                        continue
+                    page_rows += 1
+                    tds = [clean(t) for t in ALIO_TD_RE.findall(tr)]
+                    if len(tds) < 9:
+                        continue
+                    title, org = tds[2], tds[3]
+                    if org not in cfg["orgs"]:
+                        continue
+                    idx = mid.group(1)
+                    if idx in rows:
+                        continue
+                    rows[idx] = {"id": idx, "inst": inst_id, "title": title, "org": org,
+                                 "region": tds[4], "employment": tds[5],
+                                 "posted": tds[6], "deadline": tds[7], "status": tds[8]}
+                scanned += page_rows
+                if page_rows < 50:
+                    break
+                time.sleep(0.4)
+
+    prior: dict[str, list[str]] = {}
+    for j in prior_jobs:
+        prior.setdefault(j.get("institution_id", ""), []).append(j.get("title", ""))
+
+    jobs, pre_excluded, dup = [], 0, 0
+    reasons: dict[str, int] = {}
+    for row in rows.values():
+        emp = row["employment"]
+        if "진행중" not in row["status"]:
+            continue
+        reason = None
+        if emp.startswith("정규직"):
+            reason = None
+        elif "인턴" in emp:
+            reason = "비정규 인턴"
+        elif "무기계약" in emp or "비정규" in emp:
+            reason = "계약·기간제"
+        if reason:
+            pre_excluded += 1
+            reasons[reason] = reasons.get(reason, 0) + 1
+            continue
+        if any(_same_opening(row["title"], t) for t in prior.get(row["inst"], [])):
+            dup += 1
+            continue
+        end = None
+        m = ALIO_DATE_RE.search(row["deadline"])
+        if m:
+            y = int(m.group(1))
+            y = y + 2000 if y < 100 else y
+            try:
+                end = dt.date(y, int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                end = None
+        posted = None
+        m = ALIO_DATE_RE.search(row["posted"])
+        if m:
+            y = int(m.group(1))
+            y = y + 2000 if y < 100 else y
+            try:
+                posted = dt.date(y, int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                posted = None
+        jobs.append(make_job("alio", row["inst"], row["id"], row["title"],
+                             category=norm_category(row["title"], emp),
+                             region=row["region"], end=end, posted=posted,
+                             url=f"https://job.alio.go.kr/recruitview.do?idx={row['id']}",
+                             extra={"employment": emp, "via": "alio"}))
+    print(f"    알리오 — {len(rows)}건 확인, 교차추가 {len(jobs)}건(중복 {dup}, "
+          f"비정규 제외 {pre_excluded})", flush=True)
+    return {"jobs": jobs, "scanned": scanned, "excluded_pool": 0, "closed": 0,
+            "pre_excluded": pre_excluded, "pre_reasons": reasons, "dup_skipped": dup}
+
+
 # ── 실행 ────────────────────────────────────────────────────────────────────
 COLLECTORS = {
     "kb": ("KB국민은행", "kb", lambda: collect_incruit("kb", "kb", "kbstar")),
@@ -827,6 +1167,9 @@ COLLECTORS = {
     "hana": ("하나은행", "hana", lambda: collect_hana("hana", "hana")),
     "nh": ("범농협(NH농협은행·농협중앙회·농·축협)", "nh", lambda: collect_nh()),
     "im": ("iM뱅크", "im", lambda: collect_recruiter("im", "im", "im.recruiter.co.kr")),
+    "kdb": ("KDB산업은행", "kdb", lambda: collect_incruit_policy("kdb", "kdb")),
+    "ibk": ("IBK기업은행", "ibk", lambda: collect_incruit_policy("ibk", "ibk")),
+    "kexim": ("한국수출입은행", "kexim", lambda: collect_incruit_policy("kexim", "kexim")),
     "kbank": ("케이뱅크", "kbank",
               lambda: collect_recruiter("kbank", "kbank", "kbank.recruiter.co.kr")),
     "kakao": ("카카오뱅크", "kakao", lambda: collect_kakao("kakao", "kakao")),
@@ -836,10 +1179,12 @@ COLLECTORS = {
     "nfcf": ("산림조합중앙회·지역조합", "nfcf", lambda: collect_nfcf()),
     "kfb": ("은행연합회", "kfb",
             lambda: collect_recruiter("kfb", "kfb", "kfbrecruit.recruiter.co.kr")),
+    "alio": ("알리오(공공기관 채용정보) 교차확인", "kdb", None),
 }
 
 
-def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
+def run_source(key: str, max_pages: int, args_budget: float = 1200.0,
+               prior_jobs: list[dict] | None = None) -> dict:
     """소스 하나를 수집한다. 실패해도 예외를 밖으로 던지지 않는다."""
     name, inst_id, fn = COLLECTORS[key]
     t0 = time.time()
@@ -855,12 +1200,18 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
             res["jobs"] = [j for j in res["jobs"]]
         elif key == "nh":
             res = collect_nh(max_pages=max_pages, budget=args_budget)
+        elif key == "alio":
+            res = collect_alio(prior_jobs or [])
         else:
             res = fn()
         jobs_raw = res["jobs"]
         jobs, contract_n, nonjob_n = [], 0, 0
         reasons: dict[str, int] = {}
         samples: list[str] = []
+        # 알리오처럼 고용형태 칸으로 이미 걸러 낸 소스는 그 건수를 그대로 더한다
+        contract_n = int(res.get("pre_excluded") or 0)
+        for k, v in (res.get("pre_reasons") or {}).items():
+            reasons[k] = reasons.get(k, 0) + v
         for j in jobs_raw:
             title = j["title"]
             if is_pool(title):
@@ -893,6 +1244,9 @@ def run_source(key: str, max_pages: int, args_budget: float = 1200.0) -> dict:
             "closed": res.get("closed", 0),
             "excluded_notice": notice_n,
             "skipped_other": res.get("skipped_other", 0),
+            "skipped_unknown": res.get("skipped_unknown", 0),
+            "detail_error": res.get("detail_error", 0),
+            "dup_skipped": res.get("dup_skipped", 0),
             "pages": res.get("pages"),
             "pages_done": res.get("pages_done"),
             "partial": res.get("partial", False),
@@ -931,7 +1285,7 @@ def main() -> int:
         if key not in COLLECTORS:
             print(f"  ! 알 수 없는 소스 {key}")
             continue
-        res = run_source(key, args.max_pages, args.nh_budget)
+        res = run_source(key, args.max_pages, args.nh_budget, prior_jobs=jobs)
         sources.append(res["meta"])
         jobs.extend(res["jobs"])
 
