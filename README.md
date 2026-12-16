@@ -79,6 +79,14 @@
 `data/institutions.json` — 기관 메타(이니셜 배지, 대표색, 업권, 그룹, 정렬 순서).
 증권사를 붙일 때는 `sector: "securities"`, 새 `group` 값과 기관 항목만 추가하면 됩니다.
 
+## 배포
+
+- **GitHub Pages (공개, 자동 갱신)**: <https://kind-ks.github.io/bank-jobs/> — `main` 브랜치 루트를 그대로 서빙합니다.
+  GitHub Actions 가 하루 한 번(08:10 KST) `data/jobs.json` 을 커밋하면 사이트도 같은 파일을 읽으므로 별도 재배포가 필요 없습니다.
+- **Vercel**: 저장소에 연결할 프로젝트(`kind-ks/bank-jobs`)를 만들어 두었습니다.
+  Vercel 대시보드 → 프로젝트 → Settings → Git → Connect Git Repository 에서 `Kind-KS/bank-jobs` 를 고르면
+  이후 푸시마다 자동 배포됩니다(사이트는 Pages 와 같은 코드·같은 데이터 소스를 씁니다).
+
 ## 데이터 갱신 방식
 
 배포본은 `data/jobs.json` 을 **저장소의 최신 파일(raw.githubusercontent.com)** 에서 읽습니다.
