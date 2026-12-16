@@ -11,7 +11,7 @@
   "excluded_notice": 3,
   "excluded_contract": 196,
   "excluded_contract_reasons": {
-   "파트타임·시간제": 21,
+   "파트타임·시간제": 22,
    "퇴직자 재채용": 17,
    "계약·기간제": 144,
    "대체직": 10,
@@ -131,23 +131,23 @@
    "name": "범농협(NH농협은행·농협중앙회·농·축협)",
    "ok": true,
    "count": 54,
-   "scanned": 1642,
+   "scanned": 1645,
    "excluded_pool": 0,
-   "excluded_contract": 124,
+   "excluded_contract": 128,
    "excluded_contract_reasons": {
-    "파트타임·시간제": 12,
+    "파트타임·시간제": 13,
     "대체직": 10,
-    "계약·기간제": 102
+    "계약·기간제": 105
    },
    "excluded_contract_samples": [
     "NH농협은행 전포동지점 사무지원직(파트타이머) 채용공고",
     "NH 농협은행 파주운정남 지점 사무지원직(파트타이머) 채용공고",
-    "NH농협은행 전주시지부 사무지원직(파트타이머) 채용 공고"
+    "NH농협은행 대덕테크노금융센터 사무지원직(파트타이머) 채용공고"
    ],
    "excluded_nonjob": 1,
    "closed": 1324,
    "excluded_notice": 0,
-   "skipped_other": 139,
+   "skipped_other": 138,
    "skipped_unknown": 0,
    "detail_error": 0,
    "dup_skipped": 0,
@@ -155,7 +155,7 @@
    "pages_done": 165,
    "partial": false,
    "error": null,
-   "seconds": 0.4
+   "seconds": 457.6
   },
   {
    "id": "im",
@@ -429,7 +429,7 @@
    "pages_done": null,
    "partial": false,
    "error": null,
-   "seconds": 3.0
+   "seconds": 3.3
   },
   {
    "id": "toss",
@@ -508,7 +508,7 @@
    "pages_done": null,
    "partial": false,
    "error": null,
-   "seconds": 2.2
+   "seconds": 2.5
   },
   {
    "id": "nfcf",
@@ -560,7 +560,7 @@
    "pages_done": null,
    "partial": false,
    "error": null,
-   "seconds": 0.4
+   "seconds": 0.6
   },
   {
    "id": "alio",
