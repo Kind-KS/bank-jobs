@@ -54,6 +54,17 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   };
+  // 외부 링크·로고는 http(s) 또는 저장소 안 상대 경로만 허용한다(javascript: 등 차단).
+  const safeHref = (u) => {
+    const s = String(u == null ? "" : u).trim();
+    return /^https?:\/\//i.test(s) && !/[\u0000-\u001f\u007f]/.test(s) ? s : "";
+  };
+  const safeImg = (u) => {
+    const s = String(u == null ? "" : u).trim();
+    if (!s || /[\u0000-\u001f\u007f]/.test(s)) return "";
+    if (/^assets\//.test(s) && !s.includes("..")) return s;
+    return /^https:\/\//i.test(s) ? s : "";
+  };
   const todayISO = () => {
     const d = new Date();
     const p = (n) => String(n).padStart(2, "0");
@@ -141,9 +152,9 @@
   function logoNode(info, size) {
     const box = el("span", "bank-logo " + size);
     const name = info.name || "기관";
-    if (info.logo) {
+    if (info.logo && safeImg(info.logo)) {
       const img = document.createElement("img");
-      img.src = info.logo;
+      img.src = safeImg(info.logo);
       img.alt = name + " 로고";
       img.decoding = "async";
       img.addEventListener("error", () => {
@@ -503,7 +514,7 @@
       dl.appendChild(el("dd", null, v));
     });
     const link = $("#modalLink");
-    link.href = job.url || "#";
+    link.href = safeHref(job.url) || "#";
     link.textContent = job.date_kind === "deadline" ? "원문 공고 보기" : "원문에서 기간 확인";
     $("#modal").hidden = false;
     document.body.classList.add("lock");
