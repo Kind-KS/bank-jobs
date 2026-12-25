@@ -159,8 +159,8 @@ def run_live(kw):
               src_nhq.endswith("assets/leaders/nhhq.jpg") and ok_nhq, src_nhq[-40:])
         check("실서버 — 부문장 카드에 사진 없음", page.locator(".org-leaders-panel img").count() == 0)
 
-        page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_timeout(200)
+        page.evaluate("window.scrollTo(0, document.querySelector('#orgDetail').getBoundingClientRect().top + window.scrollY - 80)")
+        page.wait_for_timeout(300)
         page.screenshot(path=os.path.join(SHOTS, "bank_jobs_orgchart_live.png"))
         check("실서버 — 콘솔·페이지 에러 0", not errors, "; ".join(errors[:3]))
         browser.close()
