@@ -1,0 +1,4045 @@
+{
+ "generated_at": "2026-12-25",
+ "as_of": "2026-12-25",
+ "title": "은행·중앙회 조직도 및 경영진 자료 (은행 채용모아 '조직도' 탭용)",
+ "groups": [
+  {
+   "key": "commercial",
+   "label": "시중은행",
+   "ids": [
+    "kb",
+    "shinhan",
+    "hana",
+    "woori",
+    "nh",
+    "im"
+   ]
+  },
+  {
+   "key": "policy",
+   "label": "특수은행(국책은행 등)",
+   "ids": [
+    "kdb",
+    "ibk",
+    "kexim",
+    "sh"
+   ]
+  },
+  {
+   "key": "mutual_hq",
+   "label": "협동조합중앙회",
+   "ids": [
+    "nhhq",
+    "suhyup",
+    "shinhyup",
+    "nfcf",
+    "kfcc"
+   ]
+  }
+ ],
+ "institutions": [
+  {
+   "id": "kb",
+   "name": "KB국민은행",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "이환주",
+    "since": "2025-01-01",
+    "term_until": "2026-12-31",
+    "note": "제9대 은행장. 2025-01-16 취임 보도자료 기준.",
+    "profile_url": "https://omoney.kbstar.com/quics?page=C016912"
+   },
+   "head_next": {
+    "title": "차기 은행장(내정)",
+    "name": "서기원",
+    "note": "2026-11 차기 KB국민은행장 후보로 낙점, 2027-01-01 취임 예정. 2027년 조직개편 발표(2026-12-24)에서 '차기 행장'으로 지칭.",
+    "source_url": "https://www.mt.co.kr/finance/2026/12/24/2026122417461717721"
+   },
+   "photo": {
+    "file": "assets/leaders/kb.png",
+    "source_url": "https://oimg1.kbstar.com/img/oabout/2026/ceo_profile_bg.png",
+    "page_url": "https://omoney.kbstar.com/quics?page=C016912",
+    "credit": "KB국민은행 공식 홈페이지 CEO 프로필(배경 이미지)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://omoney.kbstar.com/quics?page=C017555",
+    "title": "KB국민은행 조직구성도",
+    "as_of": "2026년 조직개편(2026-01) 기준 / 2027년 개편으로 21그룹 28본부 98부(2027-01-01)",
+    "summary": "2026년: 22그룹 28본부 118부. 2027년 조직개편(2026-12-24 발표): 21그룹 28본부 98부로 축소, 디지털영업그룹→AI·디지털영업그룹, AI·DT추진본부→AI추진본부, 영업기획그룹+고객컨택영업그룹 통합, WM추진본부·the FIRST·스타PB센터→WM고객그룹 집중, 기업디지털영업본부+외환사업본부→글로벌TB본부, 디지털자산부 신설.",
+    "structure": [
+     {
+      "name": "영업기획그룹",
+      "children": [
+       "성장금융추진본부",
+       "WM추진본부",
+       "모바일사업본부",
+       "영업추진그룹(강남·강북·수도권·영남·충청·호남)"
+      ]
+     },
+     {
+      "name": "디지털영업그룹(2027 AI·디지털영업그룹)",
+      "children": [
+       "스타뱅킹영업본부"
+      ]
+     },
+     {
+      "name": "기관영업그룹",
+      "children": [
+       "기관영업본부"
+      ]
+     },
+     {
+      "name": "고객컨택영업그룹"
+     },
+     {
+      "name": "개인고객그룹"
+     },
+     {
+      "name": "WM고객그룹",
+      "children": [
+       "연금사업본부",
+       "수탁사업본부"
+      ]
+     },
+     {
+      "name": "기업고객그룹",
+      "children": [
+       "임베디드영업본부",
+       "기업스타뱅킹영업본부",
+       "외환사업본부"
+      ]
+     },
+     {
+      "name": "CIB영업그룹",
+      "children": [
+       "투자영업본부",
+       "인프라영업본부",
+       "구조화영업본부",
+       "대기업영업본부"
+      ]
+     },
+     {
+      "name": "글로벌사업그룹",
+      "children": [
+       "글로벌성장지원본부"
+      ]
+     },
+     {
+      "name": "자본시장사업그룹",
+      "children": [
+       "증권운용본부",
+       "S&T본부"
+      ]
+     },
+     {
+      "name": "테크그룹",
+      "children": [
+       "테크개발본부",
+       "테크인프라본부"
+      ]
+     },
+     {
+      "name": "여신관리심사그룹",
+      "children": [
+       "여신심사본부"
+      ]
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "브랜드홍보그룹"
+     },
+     {
+      "name": "경영지원그룹",
+      "children": [
+       "직원만족본부",
+       "업무지원본부"
+      ]
+     },
+     {
+      "name": "경영기획그룹",
+      "children": [
+       "전략본부",
+       "AI·DT추진본부",
+       "ESG본부"
+      ]
+     },
+     {
+      "name": "준법감시인",
+      "children": [
+       "자금세탁방지본부",
+       "정보보호본부"
+      ]
+     },
+     {
+      "name": "소비자보호그룹",
+      "children": [
+       "금융사기예방Unit(2026 신설)"
+      ]
+     },
+     {
+      "name": "감사본부(상임감사위원)"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "이사부행장",
+     "name": "이원종",
+     "scope": "영업기획그룹",
+     "basis": "2027-01-01 인사(2026-12-24 발표)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "공영환",
+     "scope": "연금사업본부",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김대근",
+     "scope": "준법감시인",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김원식",
+     "scope": "영남영업추진그룹",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "박명화",
+     "scope": "기관영업그룹",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "장문자",
+     "scope": "수도권영업추진그룹",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "조호진",
+     "scope": "강북영업추진그룹",
+     "basis": "2027-01-01 인사(승진)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김현욱",
+     "scope": "CIB영업그룹",
+     "basis": "2027-01-01 인사(전보)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "송성주",
+     "scope": "충청·호남영업추진그룹",
+     "basis": "2027-01-01 인사(전보)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "최위집",
+     "scope": "강남영업추진그룹",
+     "basis": "2027-01-01 인사(전보)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "최종진",
+     "scope": "개인고객그룹",
+     "basis": "2027-01-01 인사(전보)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "오상원",
+     "scope": "IT담당(지주 겸직)",
+     "basis": "2027-01-01 인사(유임)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "이성희",
+     "scope": "자본시장사업그룹(유임)",
+     "basis": "2027-01-01 인사(유임)",
+     "source_url": "https://www.mt.co.kr/finance/2026/12/24/2026122417461717721",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(지주 겸직)",
+     "name": "송병철",
+     "scope": "AI플랫폼부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(지주 겸직)",
+     "name": "전효성",
+     "scope": "WM부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(지주 겸직)",
+     "name": "나상록",
+     "scope": "SME부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(지주 겸직)",
+     "name": "이종민",
+     "scope": "글로벌부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(증권 겸직)",
+     "name": "유승창",
+     "scope": "CIB부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "부문총괄(증권 겸직)",
+     "name": "안석철",
+     "scope": "자본시장부문총괄",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "담당(겸직)",
+     "name": "박선현",
+     "scope": "금융소비자보호담당",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장(겸직)",
+     "name": "박진영",
+     "scope": "브랜드홍보본부장",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장(겸직)",
+     "name": "이재용",
+     "scope": "정보보호본부장",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "센터장(겸직)",
+     "name": "김지영",
+     "scope": "금융AI센터장",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장(겸직)",
+     "name": "전윤재",
+     "scope": "ESG본부장",
+     "basis": "2027-01-01 지주 인사",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "phase": "next"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://omoney.kbstar.com/quics?page=C016912",
+     "label": "CEO 프로필"
+    },
+    {
+     "url": "https://omoney.kbstar.com/quics?page=C016911",
+     "label": "CEO 메시지"
+    },
+    {
+     "url": "https://omoney.kbstar.com/quics?page=C017555",
+     "label": "조직구성도"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261224152100002",
+     "label": "2026-12-24 인사"
+    },
+    {
+     "url": "https://www.mt.co.kr/finance/2026/12/24/2026122417461717721",
+     "label": "2027 조직개편 보도"
+    },
+    {
+     "url": "https://www.thebell.co.kr/front/newsview.asp?key=202512261814387440109595",
+     "label": "2026 조직개편 보도"
+    }
+   ],
+   "notes": "부행장·그룹대표 목록은 2026-12-24 발표된 2027-01-01자 인사 기준(2026-12-25 현재 기준 발표된 가장 최신 인사). 2026년 현행 그룹장(예: 박병곤 영업기획그룹, 서기원 경영기획그룹, 송병철 디지털영업그룹, 이원종 CIB영업그룹, 윤용환 영남, 장창용 충청·호남, 전효성 WM고객그룹, 정민수 고객컨택영업그룹)은 2025-12-30 딜사이트·2025-12-31 보도 기준이며 2027 인사로 상당수 교체됨. 은행장은 2026-12-31까지 이환주, 2027-01-01부터 서기원.",
+   "badge": "KB",
+   "color": "#ffb800",
+   "logo": "assets/logos/kb.svg"
+  },
+  {
+   "id": "shinhan",
+   "name": "신한은행",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "정상혁",
+    "since": "2023-02-15",
+    "term_until": "2026-12-31",
+    "note": "2024-12 연임(2년). 2026-12-03 신한투자증권 미래사업총괄대표로 이동 발표.",
+    "profile_url": "https://www.shinhan.com/hpe/index.jsp",
+    "profile_url_note": "은행소개 > 은행안내 > CEO코너 > 프로필, 메뉴코드 300101020000"
+   },
+   "head_next": {
+    "title": "차기 은행장(내정)",
+    "name": "김정남",
+    "note": "2026-12-03 신한금융 자경위 추천. 임기 2027-01-01부터 2년, 주총 의결 후 정식 선임.",
+    "source_url": "https://www.yna.co.kr/view/AKR20261203167400002"
+   },
+   "photo": {
+    "file": "assets/leaders/shinhan.png",
+    "source_url": "https://image.shinhan.com/rib2017/images/hpe/bg/bg_ceoprofile_boximg2023_04.png",
+    "page_url": "https://www.shinhan.com/hpe/index.jsp",
+    "credit": "신한은행 공식 홈페이지 CEO 프로필 이미지(좌측 배경 이미지에서 인물 부분 크롭)",
+    "kind": "official_profile_cropped",
+    "page_url_note": "메뉴코드 300101020000"
+   },
+   "org_chart": {
+    "url": "https://www.shinhan.com/hpe/index.jsp",
+    "title": "신한은행 조직도",
+    "as_of": "2026-01-01 인사 기준",
+    "summary": "공식 홈페이지(WebSquare SPA)에서 독립된 '조직도' 메뉴를 확인하지 못함. 2026-01-01 인사·조직개편(2025-12-23)으로 '미래혁신그룹', '기관·제휴영업그룹' 신설, '생산·포용금융부' 신설. 2027-01-01 인사(2026-12-23)에서 부행장 16명 중 9명 신규 선임(그룹 배치는 2027-01-01 공시 예정).",
+    "structure": [
+     {
+      "name": "경영진 직속",
+      "children": [
+       "상임감사위원",
+       "검사부",
+       "준법감시인",
+       "정보보호본부",
+       "자금세탁방지본부"
+      ]
+     },
+     {
+      "name": "영업추진1그룹"
+     },
+     {
+      "name": "영업추진2그룹"
+     },
+     {
+      "name": "영업추진3그룹"
+     },
+     {
+      "name": "고객솔루션그룹"
+     },
+     {
+      "name": "자산관리솔루션그룹"
+     },
+     {
+      "name": "자본시장그룹"
+     },
+     {
+      "name": "여신그룹"
+     },
+     {
+      "name": "CIB그룹"
+     },
+     {
+      "name": "글로벌사업그룹"
+     },
+     {
+      "name": "기관·제휴영업그룹(2026 신설)"
+     },
+     {
+      "name": "미래혁신그룹(2026 신설)"
+     },
+     {
+      "name": "AX혁신그룹"
+     },
+     {
+      "name": "Tech그룹"
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "소비자보호그룹"
+     },
+     {
+      "name": "브랜드홍보그룹"
+     },
+     {
+      "name": "경영지원그룹"
+     },
+     {
+      "name": "생산·포용금융부(2026 신설)"
+     }
+    ],
+    "url_note": "은행소개"
+   },
+   "leaders": [
+    {
+     "title": "부행장",
+     "name": "이종구",
+     "scope": "영업추진1그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "강영홍",
+     "scope": "경영지원그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김정훈",
+     "scope": "브랜드홍보그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "이승목",
+     "scope": "고객솔루션그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "이재규",
+     "scope": "자산관리솔루션그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "강수종",
+     "scope": "자본시장그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "김경태",
+     "scope": "리스크관리그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "박현주",
+     "scope": "소비자보호그룹",
+     "basis": "연임(2026-01-01)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "강명규",
+     "scope": "여신그룹",
+     "basis": "연임(2026-01-01)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "강대오",
+     "scope": "미래혁신그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이봉재",
+     "scope": "기관·제휴영업그룹",
+     "basis": "2026-01-01 인사(2025-12-23)",
+     "source_url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "윤준호",
+     "scope": "Tech그룹",
+     "basis": "2025-01-01~ (DART 사업보고서)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "장호식",
+     "scope": "CIB그룹",
+     "basis": "2025-01-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "최혁재",
+     "scope": "AX혁신그룹",
+     "basis": "2025-10-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김재민",
+     "scope": "부행장(보직 미공개)",
+     "basis": "2025~2026 (DART) / 2026-12 재선임",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "양군길",
+     "scope": "영업추진3그룹(2026 소속 확인)",
+     "basis": "2025-01-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "전종수",
+     "scope": "준법감시인",
+     "basis": "2025-01-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "송영신",
+     "scope": "정보보호본부",
+     "basis": "2025-01-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "정해영",
+     "scope": "자금세탁방지본부",
+     "basis": "2025-05-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "임은택",
+     "scope": "AX혁신단장",
+     "basis": "2025-01-01~ (DART)",
+     "source_url": "https://datasignal.kr/governance/00149293",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.shinhan.com/hpe/index.jsp",
+     "label": "은행소개, CEO 프로필 메뉴 300101020000"
+    },
+    {
+     "url": "https://www.bloter.net/news/articleView.html?idxno=650244",
+     "label": "2025-12-23 2026 인사·조직개편"
+    },
+    {
+     "url": "https://www.srtimes.kr/news/articleView.html?idxno=192790",
+     "label": "2025-12-23 신설 조직"
+    },
+    {
+     "url": "https://datasignal.kr/governance/00149293",
+     "label": "DART 2025 사업보고서 임원 현황"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261203167400002",
+     "label": "차기 행장 내정"
+    },
+    {
+     "url": "https://www.investchosun.com/site/data/html_dir/2026/12/23/2026122380196.html",
+     "label": "2026-12-23 2027 인사"
+    }
+   ],
+   "notes": "2026-12-23 발표된 2027-01-01자 인사에서 신규 부행장 9명(서정운·이병식·이원태·김찬수·남창신·임혁·장범진·임현정·양민현)과 상무 임범준이 선임되고 김철웅 상임감사위원, 장호식·최혁재·김재민·강명규 부행장, 전종수·정해영·송영신 상무가 재선임됨. 그룹 배치는 2027-01-01 공시 예정이라 '부문장'으로 확정할 수 없어 이름만 기록.",
+   "badge": "신한",
+   "color": "#0046ff",
+   "logo": "assets/logos/shinhan.png"
+  },
+  {
+   "id": "hana",
+   "name": "하나은행",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "이호성",
+    "since": "2025-01-01",
+    "term_until": "2026-12-31",
+    "note": "2024-12-12 하나금융 그룹임추위 추천, 2025-01-01 취임(임기 2년). 2026-12-23 하나금융 2027 인사에서 지주 부회장(시너지총괄) 신규 위촉.",
+    "profile_url": "http://pr.kebhana.com/contents/kor/about/ceo/bio/index.jsp"
+   },
+   "head_next": {
+    "title": "차기 하나은행장(후보 추천)",
+    "name": "강성묵",
+    "note": "2026-12-02 하나금융 자경위가 차기 하나은행장 후보로 추천(하나증권 대표·지주 부회장). 2026-12-23 인사에서 지주 부회장(생산적금융총괄) 전보. 이호성 은행장의 지주 부회장 겸직 여부는 보도가 엇갈림.",
+    "source_url": "https://www.kukinews.com/article/view/kuk202612230210"
+   },
+   "photo": {
+    "file": "assets/leaders/hana.jpg",
+    "source_url": "https://cdn.seoulfn.com/news/photo/202412/541897_295625_3935.jpg",
+    "page_url": "https://www.seoulfn.com/news/articleView.html?idxno=541897",
+    "credit": "하나은행 제공 프로필 사진(서울파이낸스 2024-12-12 기사, '사진=하나은행') — 공식 홈페이지 CEO 프로필 페이지에는 사진 파일이 게시돼 있지 않아 대체 사용",
+    "kind": "official_press_photo"
+   },
+   "org_chart": {
+    "url": "http://pr.hanabank.com/contents/kor/about/history/organization/index.jsp",
+    "title": "하나은행 조직현황",
+    "as_of": "2026-01-02 조직도 이미지 기준 / 2027-01-01 조직개편(2026-12-23 발표) 반영 예정",
+    "summary": "공식 페이지는 조직도를 이미지(kor_group_web260102.jpg)로 제공. 2027-01-01 개편: 지주 3총괄(미래사업·생산적금융·시너지) 체제, 하나은행 리테일사업본부→포용금융본부, IB그룹 내 생산적투자부 신설, AI디지털혁신단·경영혁신추진단 신설, 기업그룹 내 외환사업본부 신설, 리테일그룹 내 디지털금융본부 신설, 중앙영업그룹→영업그룹, 신탁·투자상품본부→신탁투자상품사업단 독립, 경인영업본부→인천하나영업본부.",
+    "structure": [
+     {
+      "name": "영업그룹(2026 중앙영업그룹)",
+      "children": [
+       "영업본부"
+      ]
+     },
+     {
+      "name": "영남영업그룹",
+      "children": [
+       "영업본부"
+      ]
+     },
+     {
+      "name": "충청하나그룹",
+      "children": [
+       "영업본부"
+      ]
+     },
+     {
+      "name": "호남영업그룹",
+      "children": [
+       "영업본부"
+      ]
+     },
+     {
+      "name": "자금시장그룹",
+      "children": [
+       "S&T본부"
+      ]
+     },
+     {
+      "name": "IB그룹",
+      "children": [
+       "생산적투자본부",
+       "프로젝트금융본부"
+      ]
+     },
+     {
+      "name": "기관영업그룹"
+     },
+     {
+      "name": "영업지원그룹",
+      "children": [
+       "영업지원본부",
+       "브랜드채널본부"
+      ]
+     },
+     {
+      "name": "리테일그룹",
+      "children": [
+       "리테일사업본부→포용금융본부(2027)",
+       "손님지원본부",
+       "디지털금융본부(2027)"
+      ]
+     },
+     {
+      "name": "AI디지털혁신그룹",
+      "children": [
+       "디지털금융본부",
+       "AI본부"
+      ]
+     },
+     {
+      "name": "자산관리그룹",
+      "children": [
+       "WM본부",
+       "신탁·투자상품본부→신탁투자상품사업단(2027)"
+      ]
+     },
+     {
+      "name": "기업그룹",
+      "children": [
+       "기업사업본부",
+       "기업플랫폼본부",
+       "외환사업본부(2027 신설)"
+      ]
+     },
+     {
+      "name": "글로벌그룹",
+      "children": [
+       "글로벌사업본부"
+      ]
+     },
+     {
+      "name": "연금사업단",
+      "children": [
+       "퇴직연금사업본부"
+      ]
+     },
+     {
+      "name": "경영기획그룹",
+      "children": [
+       "경영전략본부"
+      ]
+     },
+     {
+      "name": "ESG그룹(2027 ESG·포용금융)"
+     },
+     {
+      "name": "경영지원그룹"
+     },
+     {
+      "name": "HR지원그룹",
+      "children": [
+       "HR지원본부",
+       "직원행복본부"
+      ]
+     },
+     {
+      "name": "소비자보호그룹",
+      "children": [
+       "손님행복본부"
+      ]
+     },
+     {
+      "name": "ICT그룹",
+      "children": [
+       "ICT본부",
+       "클라우드본부",
+       "정보보호본부"
+      ]
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "여신그룹",
+      "children": [
+       "여신관리본부"
+      ]
+     },
+     {
+      "name": "준법감시인"
+     },
+     {
+      "name": "검사본부(상임감사위원)"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "부행장",
+     "name": "강인홍",
+     "scope": "여신그룹",
+     "basis": "2027-01-01 인사 승진(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김영호",
+     "scope": "리테일그룹(지주 리테일본부·그룹손님본부장 겸직)",
+     "basis": "2027-01-01 인사 승진(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김창현",
+     "scope": "ESG그룹(지주 ESG·포용금융본부장 겸직)",
+     "basis": "2027-01-01 인사 승진(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "정영석",
+     "scope": "경영기획그룹",
+     "basis": "2027-01-01 인사 승진(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "김영준",
+     "scope": "기관영업그룹",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "이은정",
+     "scope": "자산관리그룹(지주 WM본부장 겸직)",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "김학현",
+     "scope": "경영혁신추진단",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "엄태성",
+     "scope": "AI디지털혁신단",
+     "basis": "2027-01-01 인사(2026-12-23 보도)",
+     "source_url": "https://m.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612230183",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "정대중",
+     "scope": "신탁투자상품사업단",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "정준형",
+     "scope": "준법감시인",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김재성",
+     "scope": "대구경북영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김창수",
+     "scope": "ICT본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김학년",
+     "scope": "WM본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김현진",
+     "scope": "손님행복본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김형수",
+     "scope": "글로벌그룹 소속 본부장",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "양우주",
+     "scope": "기업사업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "이수진",
+     "scope": "서부영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "지영흔",
+     "scope": "홍보본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "최규하",
+     "scope": "강남서초영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "최정수",
+     "scope": "대전영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "하성옥",
+     "scope": "동부영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "함종권",
+     "scope": "디지털금융본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "홍민덕",
+     "scope": "종로영업본부",
+     "basis": "2027-01-01 인사(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "김종민",
+     "scope": "여신관리본부",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "유충선",
+     "scope": "인천하나본부",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "조명상",
+     "scope": "검사본부",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    },
+    {
+     "title": "본부장",
+     "name": "천병주",
+     "scope": "중앙영업본부",
+     "basis": "2027-01-01 인사 전보(2026-12-23)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "phase": "next"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://pr.kebhana.com/contents/kor/about/ceo/bio/index.jsp",
+     "label": "CEO 프로필"
+    },
+    {
+     "url": "http://pr.kebhana.com/contents/kor/about/history/organization/index.jsp",
+     "label": "조직현황, 조직도 이미지"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261223175300002",
+     "label": "하나금융지주·하나은행 2026-12-23 인사"
+    },
+    {
+     "url": "https://www.mk.co.kr/news/economy/12241720",
+     "label": "3총괄 체제 보도"
+    },
+    {
+     "url": "https://www.kukinews.com/article/view/kuk202612230210",
+     "label": "차기 하나은행장 후보 추천"
+    },
+    {
+     "url": "https://www.seoulfn.com/news/articleView.html?idxno=541897",
+     "label": "CEO 프로필 사진, 하나은행 제공"
+    }
+   ],
+   "notes": "공식 CEO 프로필 페이지에는 인물 사진이 제공되지 않아(인사말 페이지의 서명 이미지만 존재) 하나은행이 언론에 제공한 프로필 사진을 사용. 부행장·본부장 목록은 2026-12-23 발표된 2027-01-01자 인사 기준. 2026년 현행 그룹장(예: 김영호 리테일그룹장, 정영석 경영기획그룹장, 이은정 WM본부장, 정대중 신탁·투자상품본부장, 정준형 검사본부장, 강인홍 여신관리본부장) 중 상당수는 2027 인사에서 직위가 바뀜.",
+   "badge": "하나",
+   "color": "#008485",
+   "logo": "assets/logos/hana.svg"
+  },
+  {
+   "id": "woori",
+   "name": "우리은행",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "정진완",
+    "since": "2025-01-02",
+    "term_until": "2027-12-31",
+    "note": "제56대. 2025-11-13 우리금융 자추위에서 1년 연임 결정(임기 2027년 말까지).",
+    "profile_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0047"
+   },
+   "photo": {
+    "file": "assets/leaders/woori.jpg",
+    "source_url": "https://spot.wooribank.com/img/section/nbp/images/ba-1000-img.jpg",
+    "page_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0047",
+    "credit": "우리은행 공식 홈페이지 CEO 소개 페이지",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+    "title": "우리은행 경영진 소개(조직 소개)",
+    "as_of": "2026-12-18 조직개편(2027-01-01 시행) 기준",
+    "summary": "2027-01-01: 18그룹 11본부(본부부서 89→85개). 신설: 영업추진그룹, 고객자산관리그룹(개인+WM 통합), 연금신탁그룹(연금사업본부 격상), WM리테일상품본부. 여신지원그룹→여신그룹, AX혁신그룹 재편.",
+    "structure": [
+     {
+      "name": "영업추진그룹(2027 신설)"
+     },
+     {
+      "name": "고객자산관리그룹(2027 신설)",
+      "children": [
+       "WM리테일상품본부(신설)"
+      ]
+     },
+     {
+      "name": "연금신탁그룹(2027 신설)",
+      "children": [
+       "신탁부",
+       "자산수탁부",
+       "연금고객관리부"
+      ]
+     },
+     {
+      "name": "개인그룹/디지털영업그룹"
+     },
+     {
+      "name": "기관그룹"
+     },
+     {
+      "name": "기업그룹"
+     },
+     {
+      "name": "IB그룹"
+     },
+     {
+      "name": "글로벌그룹"
+     },
+     {
+      "name": "AX혁신그룹"
+     },
+     {
+      "name": "IT그룹"
+     },
+     {
+      "name": "여신그룹"
+     },
+     {
+      "name": "금융소비자보호그룹"
+     },
+     {
+      "name": "브랜드전략그룹"
+     },
+     {
+      "name": "HR그룹"
+     },
+     {
+      "name": "경영기획그룹"
+     },
+     {
+      "name": "자금시장그룹"
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "업무지원그룹"
+     },
+     {
+      "name": "준법감시인"
+     },
+     {
+      "name": "홍보실"
+     },
+     {
+      "name": "자금세탁방지본부"
+     },
+     {
+      "name": "정보보호본부"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "부행장",
+     "name": "이해광",
+     "scope": "영업추진그룹",
+     "basis": "2026-12-18 인사(2027-01-01)",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김선",
+     "scope": "고객자산관리그룹",
+     "basis": "2026-12-18 인사(2027-01-01)",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "정의철",
+     "scope": "디지털영업그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "박성민",
+     "scope": "기관그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "배연수",
+     "scope": "기업그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "이명수",
+     "scope": "IB그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "전현기",
+     "scope": "글로벌그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "옥일진",
+     "scope": "AX혁신그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "류진현",
+     "scope": "IT그룹",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "한세룡",
+     "scope": "여신그룹",
+     "basis": "2026-12-18 인사 전보 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "한오현",
+     "scope": "금융소비자보호그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "이정섭",
+     "scope": "브랜드전략그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김병규",
+     "scope": "HR그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "성시천",
+     "scope": "경영기획그룹 / CIFO",
+     "basis": "2026-12-18 인사 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "조윤희",
+     "scope": "준법감시인",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김익중",
+     "scope": "홍보실",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "김준석",
+     "scope": "연금신탁그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "김성열",
+     "scope": "자금시장그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "황경원",
+     "scope": "리스크관리그룹",
+     "basis": "2026-12-15 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "이종화",
+     "scope": "업무지원그룹",
+     "basis": "2026-12-18 인사 승진 · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "이준구",
+     "scope": "자금세탁방지본부",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    },
+    {
+     "title": "상무",
+     "name": "윤태진",
+     "scope": "정보보호본부(지주 CISO·CPO 박진호 겸직)",
+     "basis": "공식 경영진 소개(2026-12-25 조회) · 2027-01-01 시행",
+     "source_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "phase": "next"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0047",
+     "label": "CEO 소개·프로필 사진"
+    },
+    {
+     "url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0053",
+     "label": "경영진 소개"
+    },
+    {
+     "url": "https://www.woorifg.com/kor/pr/news/view.do?f=&q=&seq=975",
+     "label": "2026-12-18 조직개편·인사 보도자료, 조직도 첨부"
+    },
+    {
+     "url": "https://www.etnews.com/20261218000474",
+     "label": "2026-12-18 인사"
+    },
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=20261222223849240b4a7c6999c_18",
+     "label": "2027 조직개편 해설"
+    }
+   ],
+   "notes": "공식 경영진 페이지가 2026-12-18 인사 이후 내용으로 갱신되어 이 목록을 그대로 사용. 지주(우리금융지주) 부사장: 양기현(전략부문), 박제성(경영지원부문), 이정섭(브랜드부문), 김익중(홍보실), 김지일(CRO), 오지영(CCO).",
+   "badge": "우리",
+   "color": "#0067ac",
+   "logo": "assets/logos/woori.png"
+  },
+  {
+   "id": "nh",
+   "name": "NH농협은행",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "강태영",
+    "since": "2025-01-01",
+    "term_until": "2027-12-31",
+    "note": "제8대. 2026-12-24 농협금융지주 임추위가 차기 행장 최종 후보로 추천(1년 연임), 2026-12-28 주주총회 후 임기 2027-01-01~12-31.",
+    "profile_url": "https://bank.nonghyup.com",
+    "profile_url_note": "해외 IP 접속 제한으로 은행 홈페이지 직접 확인 불가"
+   },
+   "photo": {
+    "file": "assets/leaders/nh.jpg",
+    "source_url": "",
+    "page_url": "",
+    "credit": "사용자 제공 이미지",
+    "kind": "user_provided",
+    "note": "연합뉴스 워터마크 보도사진 대신 2026-12-25 사용자가 제공한 이미지를 사용."
+   },
+   "org_chart": {
+    "url": "https://bank.nonghyup.com",
+    "title": "NH농협은행 조직도",
+    "as_of": "2026-01-01 조직개편 기준(16부문 48부 1분사) / 2027년 부행장 16→18명 확대",
+    "summary": "2026-01-01: 16부문 46부 1단 1분사 → 16부문 48부 1분사. AI데이터부문 신설, 디지털부문·IT부문(테크사업부문 CIO / 테크솔루션부문 CTO) 분리, 중소기업고객부→기업성장지원부(생산적금융국), WM사업부→WM사업부+투자상품부, 소비자보호지원국→금융사기대응국, 디지털인증센터를 정보보호부문 산하로 이동. 2027년 부행장 18명으로 확대(신규 7명 + 부행장보 3명).",
+    "structure": [
+     {
+      "name": "경영기획부문"
+     },
+     {
+      "name": "AI데이터부문(2026 신설)"
+     },
+     {
+      "name": "디지털부문"
+     },
+     {
+      "name": "테크사업부문(CIO)",
+      "children": [
+       "테크기획부",
+       "테크시스템부",
+       "카드솔루션부"
+      ]
+     },
+     {
+      "name": "테크솔루션부문(CTO)"
+     },
+     {
+      "name": "GIB(글로벌 투자은행)그룹"
+     },
+     {
+      "name": "투자상품·운용지원그룹"
+     },
+     {
+      "name": "리테일뱅킹그룹"
+     },
+     {
+      "name": "기업금융그룹"
+     },
+     {
+      "name": "농업·공공금융그룹"
+     },
+     {
+      "name": "금융시장그룹"
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "신용분석그룹"
+     },
+     {
+      "name": "NH카드 CIC"
+     },
+     {
+      "name": "정보보호부문"
+     },
+     {
+      "name": "금융소비자보호부문"
+     },
+     {
+      "name": "경영지원그룹"
+     },
+     {
+      "name": "준법감시인"
+     }
+    ],
+    "url_note": "해외 IP 접속 제한"
+   },
+   "leaders": [
+    {
+     "title": "부행장",
+     "name": "박현주",
+     "scope": "개인금융부문",
+     "basis": "2026 현행(2026-12-03 연합뉴스가 '기존 박현주 개인금융부문 부행장'으로 표기)",
+     "source_url": "https://www.yna.co.kr/view/AKR20261203089300002",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김성록",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김성훈",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김연순",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "김용환",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "연성흠",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "이규봉",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장",
+     "name": "황진선",
+     "scope": "(2027 신규 선임, 보직 미공개)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장보",
+     "name": "김상훈",
+     "scope": "(2027 신규 선임)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장보",
+     "name": "이용선",
+     "scope": "(2027 신규 선임)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부행장보",
+     "name": "장마리",
+     "scope": "(2027 신규 선임)",
+     "basis": "2027-01-01 인사(2026-12-03)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "황재철",
+     "scope": "종합기획부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김상식",
+     "scope": "ESG포용금융부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김현철",
+     "scope": "데이터솔루션부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이강수",
+     "scope": "테크기획부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "박상규",
+     "scope": "금융솔루션부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김영선",
+     "scope": "플랫폼솔루션부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김성은",
+     "scope": "투자금융솔루션부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김대복",
+     "scope": "개인플랫폼부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "최은경",
+     "scope": "기업플랫폼부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "유일봉",
+     "scope": "프로세스혁신부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "장상용",
+     "scope": "NH멤버스사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "조형진",
+     "scope": "정보보안부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "하상우",
+     "scope": "개인고객부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이성진",
+     "scope": "WM사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "최원준",
+     "scope": "IB사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "서영근",
+     "scope": "글로벌사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김정우",
+     "scope": "공공금융부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "정낙현",
+     "scope": "CIB심사부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "최인환",
+     "scope": "여신관리부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이재훈",
+     "scope": "리스크총괄부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "배훈식",
+     "scope": "신탁부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "전종순",
+     "scope": "FX파생사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "장해심",
+     "scope": "금융결제부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "송해경",
+     "scope": "경영지원부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "나인철",
+     "scope": "인사부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "원종윤",
+     "scope": "자금세탁방지부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "정방원",
+     "scope": "카드경영기획부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이승훈",
+     "scope": "카드성장사업부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김해종",
+     "scope": "카드리스크관리부",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "이남신",
+     "scope": "소비자보호지원단",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "나문선",
+     "scope": "디지털인증단",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "송정미",
+     "scope": "리스크검증단",
+     "basis": "2027-01-01 부서장 인사(2026-12-10)",
+     "source_url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "phase": "next"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=2025112716374710655e6e69892f_18",
+     "label": "2026 조직개편: 16부문 48부 1분사"
+    },
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=2026120315054618911b5a221379_18",
+     "label": "2026-12-03 부행장·부행장보·본부장 인사"
+    },
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=2026121010093448235e6e69892f_18",
+     "label": "2026-12-10 부서장 인사"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261224039151002",
+     "label": "은행장 연임, 2026-12-24"
+    },
+    {
+     "url": "https://www.kpenews.com/View.aspx?No=4356631",
+     "label": "2026-12-14 조직 정비 보도"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261203089300002",
+     "label": "부행장 인사"
+    }
+   ],
+   "notes": "NH농협은행 공식 홈페이지(bank.nonghyup.com)는 해외 IP에서 TLS 인증서 오류·접속 차단으로 직접 확인하지 못해, 조직·부행장 정보는 2025~2026년 인사 보도와 2025년 영문 연차보고서(집행간부 명단 일부)에 의존. 부행장 18명 중 2027년 신규 7명은 보직이 아직 공개되지 않아 '보직 미공개'로 표기. 2026년 현행 부행장 16명의 명단은 공개자료에서 전원 확인 불가.",
+   "badge": "NH",
+   "color": "#00a05b",
+   "logo": "assets/logos/nh.png"
+  },
+  {
+   "id": "im",
+   "name": "iM뱅크",
+   "group": "commercial",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "강정훈",
+    "since": "2024-12-31",
+    "term_until": "2027-12-31",
+    "note": "2024-12-31 취임(보도: '지난달 31일 새 iM뱅크 수장에 강정훈 행장이 취임', 임기 2027년 12월 말까지).",
+    "profile_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html"
+   },
+   "photo": {
+    "file": "assets/leaders/im.png",
+    "source_url": "https://imbank.co.kr/img/common/about/ebz_operate_2026_01.png",
+    "page_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+    "credit": "iM뱅크 공식 홈페이지 '경영진/조직도' (alt: 은행장 강정훈)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+    "title": "iM뱅크 경영진/조직도",
+    "as_of": "2026-07-01 (13그룹 9지역본부 45부 1국 1실 1팀)",
+    "summary": "공식 페이지 표기: 2026년 7월 1일 기준 13그룹 9지역본부 45부 1국 1실 1팀. 2026-01-01 조직개편에서 브랜드 전문성 강화를 위해 가치경영그룹과 기관영업그룹을 분리, 시너지사업팀·생산적금융 전문팀·미래혁신투자팀 신설.",
+    "structure": [
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "수도권그룹"
+     },
+     {
+      "name": "투자금융그룹"
+     },
+     {
+      "name": "가치경영그룹"
+     },
+     {
+      "name": "기관영업그룹"
+     },
+     {
+      "name": "영업그룹"
+     },
+     {
+      "name": "자금시장그룹"
+     },
+     {
+      "name": "디지털BIZ그룹"
+     },
+     {
+      "name": "ICT그룹"
+     },
+     {
+      "name": "영업지원그룹"
+     },
+     {
+      "name": "여신그룹"
+     },
+     {
+      "name": "마케팅그룹"
+     },
+     {
+      "name": "경영기획그룹"
+     },
+     {
+      "name": "준법감시인",
+      "children": []
+     },
+     {
+      "name": "9개 지역본부 (대구·경북 등)"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "상임감사위원",
+     "name": "안병규",
+     "scope": "-",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "박병수",
+     "scope": "리스크관리그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김기만",
+     "scope": "수도권그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "부행장보",
+     "name": "이광원",
+     "scope": "CISO",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "부행장보",
+     "name": "신성우",
+     "scope": "투자금융그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "부행장보",
+     "name": "신용필",
+     "scope": "가치경영그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "박영삼",
+     "scope": "영업그룹·기관영업그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "박은숙",
+     "scope": "CCO",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "김진태",
+     "scope": "자금시장그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "황원철",
+     "scope": "디지털BIZ그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "성현탁",
+     "scope": "ICT그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "이봉주",
+     "scope": "준법감시인",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "이제태",
+     "scope": "영업지원그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "류희장",
+     "scope": "여신그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "오현석",
+     "scope": "마케팅그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    },
+    {
+     "title": "상무",
+     "name": "신수환",
+     "scope": "경영기획그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+     "label": "경영진/조직도"
+    },
+    {
+     "url": "https://www.fnnews.com/news/202512261849566336",
+     "label": "2026 정기인사·조직개편"
+    },
+    {
+     "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1697481",
+     "label": "강정훈 행장 취임·임기"
+    }
+   ],
+   "notes": "공식 페이지의 경영진 목록을 그대로 옮김(2026-12-25 조회). 그룹 명칭은 '영업그룹', '기관영업그룹' 등 일부 상무 겸직 표기.",
+   "badge": "iM",
+   "color": "#0f4c9a",
+   "logo": "assets/logos/im.png"
+  },
+  {
+   "id": "kdb",
+   "name": "KDB산업은행",
+   "group": "policy",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "박상진",
+    "since": "2025-09-10",
+    "term_until": "2028-09-09",
+    "note": "제39대, 산업은행 사상 첫 내부 출신 회장. 2025-09-09 임명, 2025-09-15 취임식 보도.",
+    "profile_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html"
+   },
+   "photo": {
+    "file": "assets/leaders/kdb.jpg",
+    "source_url": "https://www.kdb.co.kr/wcmscontents/hmp/ch/bi/bi/rc/20250918_02_kor.jpg",
+    "page_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+    "credit": "KDB산업은행 공식 홈페이지 '경영진 소개' (alt: 회장 박상진 사진)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0017&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1600.html",
+    "title": "KDB산업은행 조직도",
+    "as_of": "2026-12-25 조회 기준 (10부문 8본부 8지역본부 65부(실))",
+    "summary": "10부문 8본부 8지역본부 65부(실). 회장 아래 전무이사(수석부행장) 직속 비서실·홍보실·준법감시인·법무실·정보보호최고책임자.",
+    "structure": [
+     {
+      "name": "국민성장펀드부문",
+      "children": [
+       "총괄협력부",
+       "대출운용부",
+       "투자운용부",
+       "심사지원부"
+      ]
+     },
+     {
+      "name": "혁신성장금융부문",
+      "children": [
+       "간접투융자금융실",
+       "정책펀드금융실",
+       "넥스트라운드실",
+       "벤처금융본부(벤처투자1·2실)"
+      ]
+     },
+     {
+      "name": "자본시장부문",
+      "children": [
+       "발행시장실",
+       "M&A컨설팅실",
+       "PE실",
+       "PE본부(PE1~3실)"
+      ]
+     },
+     {
+      "name": "지역성장부문",
+      "children": [
+       "지역성장지원실",
+       "해양산업금융본부",
+       "남부권투자금융본부",
+       "국내지역본부(강남·강북·경인·중부·대구경북·동남권·충청·호남)"
+      ]
+     },
+     {
+      "name": "기업금융부문",
+      "children": [
+       "산업금융협력센터",
+       "기업금융1~4실",
+       "기업개선본부(기업구조조정1·2실, 투자관리실)"
+      ]
+     },
+     {
+      "name": "글로벌사업부문",
+      "children": [
+       "글로벌사업부",
+       "글로벌금융협력센터",
+       "무역금융실",
+       "금융공학실",
+       "자금운용실",
+       "국외점포"
+      ]
+     },
+     {
+      "name": "심사평가부문",
+      "children": [
+       "심사1부",
+       "심사2부",
+       "신용평가부",
+       "연금신탁본부(연금사업실, 신탁실)"
+      ]
+     },
+     {
+      "name": "리스크관리부문",
+      "children": [
+       "리스크관리부",
+       "여신감리부",
+       "금융결제부",
+       "IT·AI본부(AI·디지털전략부, IT기획부, 코어금융부, 디지털금융부)"
+      ]
+     },
+     {
+      "name": "기획관리부문(조직도 표기 '전략기획부문')",
+      "children": [
+       "종합기획부",
+       "영업·투자기획부",
+       "ESG기획부",
+       "KDB미래전략연구소"
+      ]
+     },
+     {
+      "name": "재무·지원부문",
+      "children": [
+       "재무기획부",
+       "자금부",
+       "수신기획부",
+       "인사부",
+       "총무부",
+       "안전관리부"
+      ]
+     },
+     {
+      "name": "직속",
+      "children": [
+       "소비자보호부(금융소비자보호 총괄책임자)",
+       "감사(검사부)",
+       "비서실",
+       "홍보실",
+       "준법감시인(윤리법준부, 법무실)",
+       "정보보호최고책임자(정보보호부)"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "전무이사(수석부행장)",
+     "name": "이봉희",
+     "scope": "수석부행장",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "신혜숙",
+     "scope": "국민성장펀드부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "윤태정",
+     "scope": "혁신성장금융부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "신승우",
+     "scope": "자본시장부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "백준영",
+     "scope": "지역성장부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "김춘호",
+     "scope": "기업금융부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "오재균",
+     "scope": "글로벌사업부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "안성진",
+     "scope": "심사평가부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "박찬호",
+     "scope": "리스크관리부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "고병규",
+     "scope": "기획관리부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "부문장",
+     "name": "최혁수",
+     "scope": "재무·지원부문",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "준법감시인",
+     "name": "김상견",
+     "scope": "준법감시인",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    },
+    {
+     "title": "감사",
+     "name": "김재신",
+     "scope": "감사",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+     "label": "경영진 소개"
+    },
+    {
+     "url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0017&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1600.html",
+     "label": "조직도"
+    },
+    {
+     "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3080540",
+     "label": "2026-10-29 인사 전망, 부문장 약력"
+    },
+    {
+     "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7128540",
+     "label": "박상진 회장 취임"
+    }
+   ],
+   "notes": "공식 경영진 페이지(2026-12-25 조회) 기준 10개 부문장 전원 확인. 2026년 연말 정기 부행장 인사 결과는 2026-12-25까지 공개 자료에서 확인되지 않음.",
+   "badge": "KDB",
+   "color": "#003a70",
+   "logo": "assets/logos/kdb.png"
+  },
+  {
+   "id": "ibk",
+   "name": "IBK기업은행",
+   "group": "policy",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "장민영",
+    "since": "2026-01-22",
+    "term_until": "미공개(임기 3년 관례)",
+    "note": "제28대. 2026-01-21 은행장 임명(보도: '전날 기업은행장에 장민영 IBK자산운용 대표가 임명됐다'). 공식 은행장 소개 주요경력: 2026.01 IBK기업은행 제28대 은행장.",
+    "profile_url": "https://www.ibk.co.kr/common/navigation.ibk?linkUrl=%2Fintro%2Fannounce%2FceoAnno_02.jsp&pageId=IR01010000"
+   },
+   "photo": {
+    "file": "assets/leaders/ibk.jpg",
+    "source_url": "https://www.ibk.co.kr/img/pr/intro/career_260303.jpg",
+    "page_url": "https://www.ibk.co.kr/common/navigation.ibk?linkUrl=%2Fintro%2Fannounce%2FceoAnno_02.jsp&pageId=IR01010000",
+    "credit": "IBK기업은행 공식 홈페이지 '은행장소개' (alt: 은행장 장민영 사진)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=J&pageId=IR01020000",
+    "title": "IBK기업은행 조직도/경영진",
+    "as_of": "2026-12-25 조회 기준 (15그룹 1연구소 4본부 1단 2센터 75부(실 포함))",
+    "summary": "공식 조직도 표기: 15그룹 1연구소 4본부 1단 2센터 75부(실 포함). 부문: 기업성장부문, 고객가치부문, AX혁신부문.",
+    "structure": [
+     {
+      "name": "기업성장부문",
+      "children": [
+       "기업고객그룹",
+       "혁신금융그룹",
+       "CIB그룹",
+       "글로벌사업그룹"
+      ]
+     },
+     {
+      "name": "고객가치부문",
+      "children": [
+       "개인고객그룹",
+       "자산관리그룹(연금사업본부)",
+       "카드사업그룹",
+       "자금시장그룹",
+       "금융소비자보호그룹"
+      ]
+     },
+     {
+      "name": "준법감시인",
+      "children": [
+       "준법지원부",
+       "내부통제총괄부",
+       "AML보고책임자(자금세탁방지부)"
+      ]
+     },
+     {
+      "name": "IBK경제연구소",
+      "children": [
+       "중기산업연구실",
+       "경제경영연구실"
+      ]
+     },
+     {
+      "name": "비서실·정도경영실"
+     },
+     {
+      "name": "전무이사",
+      "children": [
+       "경영전략그룹",
+       "여신운영그룹",
+       "경영지원그룹"
+      ]
+     },
+     {
+      "name": "AX혁신부문",
+      "children": [
+       "AX전략그룹",
+       "IT그룹"
+      ]
+     },
+     {
+      "name": "리스크관리그룹"
+     },
+     {
+      "name": "정보보호최고책임자",
+      "children": [
+       "정보보호총괄부",
+       "정보보호운영부"
+      ]
+     },
+     {
+      "name": "사회공헌·브랜드본부",
+      "children": [
+       "브랜드홍보부",
+       "사회공헌부",
+       "IBK스포츠단"
+      ]
+     },
+     {
+      "name": "감사",
+      "children": [
+       "검사부"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "은행장",
+     "name": "장민영",
+     "scope": "업무총괄",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "전무이사(수석부행장)",
+     "name": "유일광",
+     "scope": "전무이사 / 포용금융최고책임자(CIFO, 2026-12-24 지정)",
+     "basis": "공식 경영진 페이지 + 2026-12-24 연합뉴스",
+     "source_url": "https://www.yna.co.kr/view/AKR20261224073000002",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "오은선",
+     "scope": "자산관리그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "정성진",
+     "scope": "경영전략그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "백창열",
+     "scope": "CIB그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김규섭",
+     "scope": "여신운영그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이건홍",
+     "scope": "혁신금융그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이승은",
+     "scope": "경영지원그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김상희",
+     "scope": "리스크관리그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "권오삼",
+     "scope": "기업고객그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "윤인지",
+     "scope": "IT그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "오정순",
+     "scope": "개인고객그룹·카드사업그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "정은지",
+     "scope": "금융소비자보호그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이동운",
+     "scope": "AX전략그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "정광석",
+     "scope": "글로벌사업그룹·자금시장그룹",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    },
+    {
+     "title": "준법감시인",
+     "name": "박필희",
+     "scope": "준법감시인",
+     "basis": "공식 경영진 페이지(2026-12-25 조회)",
+     "source_url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=K&pageId=IR01020000",
+     "label": "경영진"
+    },
+    {
+     "url": "https://ibk.co.kr/inform/stDetailPgMgmt.ibk?category=J&pageId=IR01020000",
+     "label": "조직도"
+    },
+    {
+     "url": "https://www.ibk.co.kr/common/navigation.ibk?linkUrl=%2Fintro%2Fannounce%2FceoAnno_02.jsp&pageId=IR01010000",
+     "label": "은행장 소개"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20261224073000002",
+     "label": "2026-12-24 유일광 CIFO 지정"
+    }
+   ],
+   "notes": "2027년 1월 부행장 5명(백창열·김규섭·이건홍·이승은·오은선) 임기 만료 예정이며 정기 인사는 2027년 1월 셋째 주 예상(딜사이트 2026-12-08). 2026-12-25 현재는 위 공식 페이지 기준 명단.",
+   "badge": "IBK",
+   "color": "#0055a2",
+   "logo": "assets/logos/ibk.svg"
+  },
+  {
+   "id": "kexim",
+   "name": "한국수출입은행",
+   "group": "policy",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "황기연",
+    "since": "2025-11-06",
+    "term_until": "2028-11-04",
+    "note": "제23대. 2025-11-05 임명, 2025-11-06 취임(임기 3년). 두 번째 내부 출신 행장.",
+    "profile_url": "https://koreaeximgo.com/HPHKBI009M01"
+   },
+   "photo": {
+    "file": "assets/leaders/kexim.png",
+    "source_url": "https://cfnimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=999&simg=2025110514083308791300bf52dd2211234199124.jpg&nmt=18",
+    "page_url": "https://www.fntimes.com/html/view.php?ud=202511051408011952300bf52dd2_18",
+    "credit": "한국수출입은행 제공 프로필 사진(한국금융신문 2025-11-05 기사, '사진=한국수출입은행') — 공식 프로필 페이지의 사진 링크(getImage)가 현재 깨져 있어 대체",
+    "kind": "official_press_photo"
+   },
+   "org_chart": {
+    "url": "https://koreaeximgo.com/HPHKBI051M01",
+    "title": "한국수출입은행 경영진 소개(조직안내)",
+    "as_of": "2026-12-25 조회 기준",
+    "summary": "은행장 아래 감사·준법감시인·수석부행장(전무이사), 9개 본부(경영기획, 혁신성장금융, 프로젝트금융, 중소중견기업금융, 글로벌·자본시장, 경협총괄, 경협사업, 남북협력, 리스크관리)와 부속본부(AI·디지털본부, 여신심사본부, 정보보호본부, 공급망안정화기금본부, 해양금융본부, 해외경제연구소, 경협증진부·경협평가부, 비서실, 홍보실, 경영전략실). 2026-07 3개 권역본부 신설(동남·대경, 호남, 중부·강원).",
+    "structure": [
+     {
+      "name": "경영기획본부",
+      "children": [
+       "기획부",
+       "ESG경영부",
+       "여신총괄부",
+       "인사부",
+       "재무관리부"
+      ]
+     },
+     {
+      "name": "혁신성장금융본부",
+      "children": [
+       "혁신성장금융1~3부",
+       "기업구조개선부"
+      ]
+     },
+     {
+      "name": "프로젝트금융본부",
+      "children": [
+       "인프라금융부",
+       "전력산업금융부",
+       "자원에너지금융부",
+       "PF사업관리부",
+       "전대금융부"
+      ]
+     },
+     {
+      "name": "중소중견기업금융본부",
+      "children": [
+       "중소중견금융1·2부",
+       "무역금융부"
+      ]
+     },
+     {
+      "name": "글로벌·자본시장본부",
+      "children": [
+       "글로벌사업개발부",
+       "투자금융부",
+       "자금운용실",
+       "자금부",
+       "자금결제부"
+      ]
+     },
+     {
+      "name": "경협총괄본부",
+      "children": [
+       "경협총괄부",
+       "경협구매부",
+       "MDB사업부"
+      ]
+     },
+     {
+      "name": "경협사업본부",
+      "children": [
+       "아시아1부",
+       "아시아2부",
+       "아프리카부",
+       "중남미·유라시아부"
+      ]
+     },
+     {
+      "name": "남북협력본부",
+      "children": [
+       "남북기금총괄부",
+       "남북기금사업1부",
+       "남북기금사업2부"
+      ]
+     },
+     {
+      "name": "리스크관리본부",
+      "children": [
+       "리스크관리부",
+       "기술환경심의부",
+       "안전운영부",
+       "비상계획실"
+      ]
+     },
+     {
+      "name": "부속본부·실",
+      "children": [
+       "AI·디지털본부(정보시스템부)",
+       "여신심사본부(신용평가부)",
+       "정보보호본부",
+       "공급망안정화기금본부(공급망안정화기금사업부)",
+       "해양금융본부(해양프로젝트금융부)",
+       "해외경제연구소",
+       "경협증진부",
+       "경협평가부",
+       "비서실",
+       "홍보실",
+       "경영전략실",
+       "감사부",
+       "준법감시인(윤리법준부, 법무지원부)"
+      ]
+     },
+     {
+      "name": "권역본부(2026-07 신설)",
+      "children": [
+       "동남·대경권역본부",
+       "호남권역본부",
+       "중부·강원권역본부"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "수석부행장(전무이사)",
+     "name": "안종혁",
+     "scope": "수석부행장",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "신유근",
+     "scope": "경영기획본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "위찬정",
+     "scope": "혁신성장금융본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "주상진",
+     "scope": "프로젝트금융본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김진섭",
+     "scope": "중소중견기업금융본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이동훈",
+     "scope": "글로벌·자본시장본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "엄성용",
+     "scope": "경협총괄본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "서정화",
+     "scope": "경협사업본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이원균",
+     "scope": "남북협력본부",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이동훈",
+     "scope": "리스크관리본부",
+     "basis": "공식 경영진 소개 페이지(공식 페이지에 동명이인으로 표기, 2026-06 상임이사 선임 보도)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "감사",
+     "name": "차순오",
+     "scope": "감사",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    },
+    {
+     "title": "준법감시인",
+     "name": "박희갑",
+     "scope": "준법감시인",
+     "basis": "공식 경영진 소개 페이지(2026-12-25 조회)",
+     "source_url": "https://koreaeximgo.com/HPHKBI051M01",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://koreaeximgo.com/HPHKBI051M01",
+     "label": "경영진 소개"
+    },
+    {
+     "url": "https://koreaeximgo.com/HPHKBI009M01",
+     "label": "CEO 프로필"
+    },
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=202511051408011952300bf52dd2_18",
+     "label": "황기연 행장 프로필·사진"
+    },
+    {
+     "url": "https://www.etoday.co.kr/news/view/2602612",
+     "label": "2026-07 3개 권역본부 신설"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/한국수출입은행",
+     "label": "조직 구성 참고"
+    }
+   ],
+   "notes": "www.koreaexim.go.kr(구 도메인)은 해외에서 접속 불가·이미지 링크 깨짐, 새 도메인 koreaeximgo.com은 접속 가능. 조직 구성은 공식 경영진 소개 페이지의 본부 명칭과 2026-07 인사 보도·위키백과 조직 항목을 종합. 공식 '조직도' 페이지는 별도 확인하지 못함.",
+   "badge": "수은",
+   "color": "#0b5aa5",
+   "logo": "assets/logos/kexim.png"
+  },
+  {
+   "id": "sh",
+   "name": "Sh수협은행",
+   "group": "policy",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "은행장",
+    "name": "신학기",
+    "since": "2024-11-18",
+    "term_until": "2026-11-17 (임기 만료, 후임 선임 시까지 직무 수행)",
+    "note": "2024-11-18 취임(임기 2년). 2026-11-17 임기 만료 후 후임 선임될 때까지 직무 수행 중. 차기 행장 후보로 신학기 현 행장과 이형주 FIU 원장이 경합, 은행장추천위원회 6차 회의 2027-01-22 예정.",
+    "profile_url": "https://suhyup-bank.com/ib20/mnu/PBM00015",
+    "profile_url_note": "은행소개·해외 IP 접속 제한"
+   },
+   "photo": {
+    "file": "assets/leaders/sh.jpg",
+    "source_url": "https://i3n.news1.kr/system/photos/2024/9/24/6892229/high.jpg",
+    "page_url": "https://www.news1.kr/finance/general-finance/5549132",
+    "credit": "수협은행 제공 (뉴스1 2024-09-24 기사, '수협은행 제공')",
+    "kind": "official_press_photo"
+   },
+   "org_chart": {
+    "url": "https://suhyup-bank.com/ib20/mnu/PBM00015",
+    "title": "Sh수협은행 은행소개(조직)",
+    "as_of": "2026년 조직 기준(2025-12 2026 상반기 정기인사·2024-12 조직개편 반영)",
+    "summary": "6개 그룹(경영전략·기업·개인·여신지원·IT·리스크관리) + 수산해양지원본부·신탁사업본부·금융소비자보호본부. 2024-12 조직개편: 기업투자그룹→기업그룹(투자금융부→투자금융본부 격상), 지속경영추진본부→수산해양지원본부, DT본부 산하 디지털개발부→플랫폼부, 리스크관리그룹 내 여신감리부 신설, 경영전략그룹 내 홍보실 신설, 이사회사무국 신설.",
+    "structure": [
+     {
+      "name": "경영전략그룹(수석부행장)",
+      "children": [
+       "전략기획부",
+       "경영관리부",
+       "홍보실",
+       "이사회사무국",
+       "M&A추진실"
+      ]
+     },
+     {
+      "name": "기업그룹",
+      "children": [
+       "기업금융부",
+       "투자금융본부",
+       "글로벌외환사업부",
+       "수산해양금융부"
+      ]
+     },
+     {
+      "name": "개인그룹",
+      "children": [
+       "개인금융부",
+       "WM사업부",
+       "신탁사업본부"
+      ]
+     },
+     {
+      "name": "여신지원그룹",
+      "children": [
+       "심사부",
+       "여신관리부",
+       "자산건전화추진단"
+      ]
+     },
+     {
+      "name": "IT그룹",
+      "children": [
+       "IT지원부",
+       "IT개발부",
+       "플랫폼부",
+       "디지털전략부"
+      ]
+     },
+     {
+      "name": "리스크관리그룹",
+      "children": [
+       "리스크관리부",
+       "여신감리부",
+       "준법감시인",
+       "정보보호"
+      ]
+     },
+     {
+      "name": "부속 조직",
+      "children": [
+       "수산해양지원본부",
+       "금융소비자보호본부",
+       "감사부",
+       "지역금융본부(부산·경북·전남 등)",
+       "서울·중부 기업금융본부"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "수석부행장",
+     "name": "도문옥",
+     "scope": "경영전략그룹",
+     "basis": "공식·보도(2026-12-22)",
+     "source_url": "https://sateconomy.co.kr/news/view/1065615705389837",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "장문호",
+     "scope": "개인그룹",
+     "basis": "공식·보도(2026-12-22)",
+     "source_url": "https://sateconomy.co.kr/news/view/1065615705389837",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "이준석",
+     "scope": "기업그룹",
+     "basis": "2026 상반기 인사(2025-12-24)·2026-12 연임",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "최민성",
+     "scope": "여신지원그룹",
+     "basis": "2026 상반기 인사(2025-12-24)·2026-12 연임",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "김혜곤",
+     "scope": "IT그룹",
+     "basis": "2026-12-22 연임",
+     "source_url": "https://sateconomy.co.kr/news/view/1065615705389837",
+     "phase": "now"
+    },
+    {
+     "title": "부행장",
+     "name": "오미석",
+     "scope": "리스크관리그룹(위험관리책임자)",
+     "basis": "2026-12-22 연임",
+     "source_url": "https://sateconomy.co.kr/news/view/1065615705389837",
+     "phase": "now"
+    },
+    {
+     "title": "본부장",
+     "name": "김두현",
+     "scope": "심사부",
+     "basis": "2026 상반기 인사(2025-12-24)",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    },
+    {
+     "title": "본부장",
+     "name": "장재영",
+     "scope": "여신관리부",
+     "basis": "2026 상반기 인사(2025-12-24)",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    },
+    {
+     "title": "본부장",
+     "name": "전경국",
+     "scope": "수산해양금융부",
+     "basis": "2026 상반기 인사(2025-12-24)",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    },
+    {
+     "title": "본부장",
+     "name": "김수경",
+     "scope": "DT본부",
+     "basis": "2026 상반기 인사(2025-12-24)",
+     "source_url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://sateconomy.co.kr/news/view/1065615705389837",
+     "label": "2026-12-22 부행장 전원 연임, 차기 행장 인선"
+    },
+    {
+     "url": "https://www.mt.co.kr/finance/2026/12/01/2026120115482384384",
+     "label": "2026-12-01 행추위 5차 불발"
+    },
+    {
+     "url": "https://dealsite.co.kr/articles/174235",
+     "label": "2026-12-09 인선 지연"
+    },
+    {
+     "url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=33995",
+     "label": "2026 상반기 정기인사"
+    },
+    {
+     "url": "https://www.suhyupnews.co.kr/news/articleView.html?idxno=32942",
+     "label": "2024-12 조직개편"
+    },
+    {
+     "url": "https://www.news1.kr/finance/general-finance/5549132",
+     "label": "신학기 행장 후보 프로필·사진"
+    }
+   ],
+   "notes": "Sh수협은행 공식 홈페이지(suhyup-bank.com)는 해외 IP 접속 제한으로 직접 확인 불가. 임원 명단·조직은 인사 보도와 2026-12-22 보도로 구성. 부행장 중 최민성·이준석 보직은 매체에 따라 표기가 엇갈리나 2026 상반기 인사 공지(기업그룹장 이준석, 여신지원그룹장 최민성)를 기준으로 함.",
+   "badge": "Sh수협",
+   "color": "#1c4fa1",
+   "logo": ""
+  },
+  {
+   "id": "nhhq",
+   "name": "농협중앙회",
+   "group": "mutual_hq",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "강호동",
+    "since": "2024-03-11",
+    "term_until": "2028-03-(4년 임기)",
+    "note": "제25대. 2024-01-25 직선제 선거 당선, 2024-03-11 취임(임기 4년). 2026-12-15 한국협동조합협의회 회장 취임.",
+    "profile_url": "https://www.nonghyup.com/introduce/chairman/greeting.do"
+   },
+   "photo": {
+    "file": "assets/leaders/nhhq.jpg",
+    "source_url": "",
+    "page_url": "",
+    "credit": "사용자 제공 이미지",
+    "kind": "user_provided",
+    "note": "연합뉴스 워터마크 보도사진 대신 2026-12-25 사용자가 제공한 이미지를 양옆 흰 여백 크롭 후 사용."
+   },
+   "org_chart": {
+    "url": "https://www.nonghyup.com/introduce/organization/organization.do",
+    "title": "농협중앙회 조직현황",
+    "as_of": "조직도 2026-06-01 기준 / 조직 규모 2026-11-30 기준: 농협중앙회 8본부 1분사 35부 1기금",
+    "summary": "교육지원(5본부 22부 1기금), 상호금융(3본부 1분사 13부). 조합원(201만명)·농축협 1,104개(지역농협 909, 지역축협 116, 품목농협 45, 품목축협 23, 인삼협 11).",
+    "structure": [
+     {
+      "name": "총회·대의원회·이사회",
+      "children": [
+       "이사회사무국"
+      ]
+     },
+     {
+      "name": "회장",
+      "children": [
+       "비서실",
+       "조합감사위원회(조합감사위원회사무처)",
+       "준법감시인(준법지원부)",
+       "상호금융예금자보호기금관리위원회",
+       "조합구조개선부"
+      ]
+     },
+     {
+      "name": "전무이사",
+      "children": [
+       "미래혁신실",
+       "미래전략처",
+       "경영혁신처",
+       "미래전략연구소"
+      ]
+     },
+     {
+      "name": "기획조정본부",
+      "children": [
+       "기획실",
+       "인사총무부",
+       "농협인재개발원",
+       "디지털전략부"
+      ]
+     },
+     {
+      "name": "농업농촌지원본부",
+      "children": [
+       "회원지원부",
+       "농촌지원부",
+       "지역사회공헌부",
+       "대외협력부",
+       "홍보부"
+      ]
+     },
+     {
+      "name": "IT전략본부",
+      "children": [
+       "IT기획부",
+       "IT경제개발단",
+       "IT상호금융부",
+       "IT디지털정보부"
+      ]
+     },
+     {
+      "name": "정보보호본부"
+     },
+     {
+      "name": "신용보증기금"
+     },
+     {
+      "name": "상호금융대표이사",
+      "children": [
+       "상호금융기획본부",
+       "상호금융사업지원본부",
+       "상호금융디지털금융본부",
+       "상호금융자산운용분사"
+      ]
+     },
+     {
+      "name": "시·도 지역본부",
+      "children": [
+       "시군지부"
+      ]
+     },
+     {
+      "name": "감사위원회",
+      "children": [
+       "감사위원회사무처(경영감사부, 사업감사부)"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "비서실장",
+     "name": "손영민",
+     "scope": "비서실",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "기획실장",
+     "name": "이건우",
+     "scope": "기획실",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "이경춘",
+     "scope": "AX전략단",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "소장",
+     "name": "이진산",
+     "scope": "미래전략연구소",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "주세연",
+     "scope": "인사총무부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "김용모",
+     "scope": "안전관리단",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이기흥",
+     "scope": "농촌지원부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "차종인",
+     "scope": "홍보부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "오호종",
+     "scope": "IT기획부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "단장",
+     "name": "오효찬",
+     "scope": "IT경제개발단",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "신경훈",
+     "scope": "신용보증기획부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "사무처장",
+     "name": "구화영",
+     "scope": "조합감사위원회사무처",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "김정대",
+     "scope": "조합구조개선부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "조상진",
+     "scope": "상호금융기획부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "노춘석",
+     "scope": "상호금융소비자보호부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "정지선",
+     "scope": "상호금융AX혁신부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "서종식",
+     "scope": "상호금융마케팅지원부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "이훈",
+     "scope": "상호금융디지털채널부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "윤용갑",
+     "scope": "상호금융여신지원부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "송원선",
+     "scope": "상호금융여신관리부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "유승엽",
+     "scope": "상호금융여신투자심사부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "연규하",
+     "scope": "상호금융자금전략부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "박시원",
+     "scope": "상호금융국내증권부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "문관수",
+     "scope": "상호금융해외증권부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    },
+    {
+     "title": "부장",
+     "name": "권욱민",
+     "scope": "상호금융대체투자부",
+     "basis": "2027-01-01 인사(2026-12-09)",
+     "source_url": "https://www.nongmin.com/article/20261210500057",
+     "phase": "next"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nonghyup.com/introduce/organization/organization.do",
+     "label": "조직현황, 조직도"
+    },
+    {
+     "url": "https://www.nonghyup.com/introduce/chairman/greeting.do",
+     "label": "회장 인사말"
+    },
+    {
+     "url": "https://www.nongmin.com/article/20261210500057",
+     "label": "2026-12-09 농협중앙회 부·실장 인사"
+    },
+    {
+     "url": "https://www.nongmin.com/article/20251212500677",
+     "label": "2026-01-01 인사 — 2026 현행 부서장"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/PYH20261127095100060",
+     "label": "회장 보도사진"
+    }
+   ],
+   "notes": "농협중앙회 공식 '회장 인사말' 페이지에는 인물 사진이 게시되어 있지 않아(역대회장 소개는 제24대까지) 보도사진을 사용. 전무이사·상호금융대표이사 등 상근 임원의 2026년 현행 이름은 공개자료에서 확인되지 않아('미공개/확인 불가') 부·실장 인사 명단만 수록.",
+   "badge": "농협",
+   "color": "#00a05b",
+   "logo": "assets/logos/nhhq.png"
+  },
+  {
+   "id": "suhyup",
+   "name": "수협중앙회",
+   "group": "mutual_hq",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "노동진",
+    "since": "2023-03",
+    "term_until": "2027-(제26대, 4년 임기)",
+    "note": "제26대 회장. 2023.03 취임. 한국수산산업총연합회 회장 겸직. 2026-12-01 보도자료에서 현직 회장으로 확인.",
+    "profile_url": "https://www.suhyup.co.kr/suhyup/238/subview.do"
+   },
+   "photo": {
+    "file": "assets/leaders/suhyup.jpg",
+    "source_url": "https://www.suhyup.co.kr/sites/suhyup/images/contents/bod-img01_1.JPG",
+    "page_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+    "credit": "수협중앙회 공식 홈페이지 '경영진소개' (alt: 노동진 사진)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://www.suhyup.co.kr/suhyup/239/subview.do",
+    "title": "수협중앙회 조직도",
+    "as_of": "2026-12-25 조회 기준",
+    "summary": "회장 아래 이사회사무국·감사위원회(감사실)·비서실·조합감사위원회(조합감사실)·준법감시인(준법감시실)·수산경제연구원, 지도경제 대표이사 아래 부대표(기획·교육지원·경제사업·금융지원) 4명.",
+    "structure": [
+     {
+      "name": "회장 직속",
+      "children": [
+       "총회",
+       "이사회",
+       "이사회사무국",
+       "감사위원회(감사실)",
+       "비서실",
+       "조합감사위원회(조합감사실)",
+       "준법감시인(준법감시실)",
+       "수산경제연구원"
+      ]
+     },
+     {
+      "name": "지도경제 대표이사",
+      "children": [
+       "부대표(기획): 기획조정실, 총무부, ICT전략실, 노량진개발사업부",
+       "부대표(교육지원): 회원지원부, 어업양식지원부, 어선안전조업부, 어업인력지원부, 홍보부",
+       "부대표(경제사업): 경제기획부, 유통사업부, 자재사업부, 무역사업부, 급식사업부",
+       "부대표(금융지원): 상호금융기획본부, 상호금융여신지원부, 공제보험본부, 정책보험부"
+      ]
+     },
+     {
+      "name": "본부·단",
+      "children": [
+       "리테일총괄본부장(판매사업부, 수산식품연구실)",
+       "자금운용본부장(자금운용본부)",
+       "리스크관리본부",
+       "정보보호본부",
+       "소비자보호단"
+      ]
+     },
+     {
+      "name": "지역·현장 조직",
+      "children": [
+       "지사무소",
+       "연수원",
+       "지역본부(9)",
+       "어선안전조업국(20)",
+       "공판장(5)",
+       "물류센터(4)",
+       "자재사업소(3)",
+       "무역사업소(1)",
+       "무역지원센터(11)"
+      ]
+     },
+     {
+      "name": "자회사",
+      "children": [
+       "수협은행",
+       "수협노량진수산",
+       "수협사료",
+       "수협유통",
+       "수협개발",
+       "수협엔피엘대부"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "대표이사",
+     "name": "김기성",
+     "scope": "지도경제사업 대표이사",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "대표이사",
+     "name": "홍진근",
+     "scope": "대표이사",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "감사위원장",
+     "name": "김창균",
+     "scope": "감사위원장",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상임이사",
+     "name": "양동욱",
+     "scope": "상임이사",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "신황용",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "이영준",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "우동근",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "이승룡",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "배현두",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "이옥진",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "문진호",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    },
+    {
+     "title": "상무(부대표)",
+     "name": "강신숙",
+     "scope": "상무(부대표)",
+     "basis": "공식 경영진소개(2026-12-25 조회)",
+     "source_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+     "label": "경영진소개"
+    },
+    {
+     "url": "https://www.suhyup.co.kr/suhyup/239/subview.do",
+     "label": "조직도"
+    },
+    {
+     "url": "https://www.suhyup.co.kr/bbs/suhyup/64/17929/artclView.do",
+     "label": "2026-12-01 노동진 회장 보도"
+    },
+    {
+     "url": "https://www.agrinet.co.kr/news/articleView.html?idxno=329271",
+     "label": "2024-07 조직개편: 상호금융기획본부·상호금융여신지원부 이원화"
+    }
+   ],
+   "notes": "공식 경영진소개 페이지에는 재직 당시 기준 주요경력이 함께 게시되어 있고 일부 이전 임원(예: 감사위원장 김규옥, 상무 정만화)의 프로필이 남아 있어 날짜 표기가 오래된 항목이 섞여 있음. 2026-12-25 조회 페이지에 실린 현재 표기 기준으로 수록.",
+   "badge": "수협",
+   "color": "#1c4fa1",
+   "logo": "assets/logos/suhyup.svg"
+  },
+  {
+   "id": "shinhyup",
+   "name": "신협중앙회",
+   "group": "mutual_hq",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "고영철",
+    "since": "2026-03-01",
+    "term_until": "2030-02-28",
+    "note": "제34대. 2026-01-07 선거 당선(득표율 38.4%), 2026-03-06 취임식. 임기 4년.",
+    "profile_url": "https://www.cu.co.kr/cu/cm/cntnts/cntntsView.do?cntntsId=1009&mi=100026"
+   },
+   "photo": {
+    "file": "assets/leaders/shinhyup.jpg",
+    "source_url": "https://cu.co.kr/upload/editor/20260120/IMG_153009.jpg",
+    "page_url": "https://www.cu.co.kr/news/na/ntt/selectNttInfo.do?mi=100307&nttSn=112269",
+    "credit": "신협중앙회 보도자료(2026-01-20) 첨부 사진 '사진 1. 고영철 34대 신협중앙회장 당선인'",
+    "kind": "official_press_attachment"
+   },
+   "org_chart": {
+    "url": "http://www.cu.co.kr/cu/cm/cntnts/cntntsView.do?cntntsId=1009&mi=100026",
+    "title": "신협중앙회 조직구성",
+    "as_of": "2026-03-16 기준: 중앙본부 3부문 17본부 4실 1원 1소 66팀, 지역본부 12개",
+    "summary": "기관: 총회(대의원회)·이사회·감사위원회. 중앙회장 아래 기획이사·관리이사·IT이사·검사감독이사·사업대표이사, 별도로 준법지원부문·금융소비자보호부문·리스크관리부문.",
+    "structure": [
+     {
+      "name": "중앙회장",
+      "children": [
+       "기획이사: 기획조정본부, 신성장추진본부, 총무본부, 홍보실, 신협연구소",
+       "관리이사: 경영지원본부, 여신지원본부, 수신지원본부, ESG경영본부, 중앙연수원, 고객지원센터",
+       "IT이사: IT기획관리본부, 중앙회IT개발본부, 조합IT개발본부, 정보보호실",
+       "검사감독이사: 감독본부, 검사본부"
+      ]
+     },
+     {
+      "name": "사업대표이사",
+      "children": [
+       "자금기획본부",
+       "유가증권운용본부",
+       "투자금융본부",
+       "공제기획본부",
+       "공제서비스본부",
+       "여신투자심사실"
+      ]
+     },
+     {
+      "name": "준법지원부문"
+     },
+     {
+      "name": "금융소비자보호부문"
+     },
+     {
+      "name": "리스크관리부문"
+     },
+     {
+      "name": "지역본부(12)",
+      "children": [
+       "서울",
+       "부산",
+       "울산경남",
+       "인천",
+       "경기",
+       "대구경북",
+       "대전충남",
+       "광주전남",
+       "충북",
+       "전북",
+       "강원",
+       "제주"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "기획이사",
+     "name": "미공개/확인 불가",
+     "scope": "기획이사",
+     "phase": "now"
+    },
+    {
+     "title": "관리이사",
+     "name": "미공개/확인 불가",
+     "scope": "관리이사",
+     "phase": "now"
+    },
+    {
+     "title": "IT이사",
+     "name": "미공개/확인 불가",
+     "scope": "IT이사",
+     "phase": "now"
+    },
+    {
+     "title": "검사감독이사",
+     "name": "미공개/확인 불가",
+     "scope": "검사감독이사",
+     "phase": "now"
+    },
+    {
+     "title": "사업대표이사",
+     "name": "미공개/확인 불가",
+     "scope": "사업대표이사",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.cu.co.kr/cu/cm/cntnts/cntntsView.do?cntntsId=1009&mi=100026",
+     "label": "조직구성"
+    },
+    {
+     "url": "https://www.cu.co.kr/news/na/ntt/selectNttInfo.do?mi=100307&nttSn=112269",
+     "label": "제34대 회장 당선 보도자료·사진"
+    },
+    {
+     "url": "https://cu.co.kr/news/na/ntt/selectNttInfo.do?bbsId=1053&mi=201136&nttSn=112352",
+     "label": "취임식, 임기"
+    },
+    {
+     "url": "https://www.fntimes.com/html/view.php?ud=202601071741055260957e88cdd5_18",
+     "label": "회장 프로필"
+    }
+   ],
+   "notes": "조직 구성은 공식 페이지(2026-03-16 기준) 그대로. 이사·대표이사 각 직위의 2026년 현행 성명은 공개자료에서 확인되지 않아 '미공개/확인 불가'로 표기.",
+   "badge": "신협",
+   "color": "#0073cf",
+   "logo": "assets/logos/shinhyup.svg"
+  },
+  {
+   "id": "nfcf",
+   "name": "산림조합중앙회",
+   "group": "mutual_hq",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "최창호",
+    "since": "2020-01",
+    "term_until": "미공개(제21·22대, 2023 연임)",
+    "note": "제21·22대 회장. 2020.01 취임, 2023 연임(2026년 기준 6년째 재임). 2026-12-24 회장동정 보도로 현직 확인.",
+    "profile_url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_CEO_OCE&page=%2Fkor%2Fintro%2FCEO03.html"
+   },
+   "photo": {
+    "file": "assets/leaders/nfcf.jpg",
+    "source_url": "https://img8.yna.co.kr/etc/inner/KR/2025/03/05/AKR20250305029700063_02_i_P4.jpg",
+    "page_url": "https://www.yna.co.kr/view/AKR20250305029700063",
+    "credit": "산림조합중앙회 제공 (연합뉴스 2025-03-05 인터뷰 사진) — 공식 홈페이지에서 프로필 사진 파일을 확인하지 못해 대체",
+    "kind": "official_press_photo"
+   },
+   "org_chart": {
+    "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_ORG02_01&page=%2Fkor%2Fintro%2FBranch01.html",
+    "title": "산림조합중앙회 조직·지역본부",
+    "as_of": "공식 홈페이지 일반현황 기준(연도 미표기)",
+    "summary": "중앙회 1국 9부 5실, 지사무소 21개소, 자회사 4개소. 회원조합 142개(금융점포 193개). 지역본부 9개(서울인천경기, 강원, 충북, 대전세종충남, 전북, 전남광주, 대구경북, 부산울산경남, 제주).",
+    "structure": [
+     {
+      "name": "중앙회 본부",
+      "children": [
+       "1국 9부 5실",
+       "지사무소 21개소"
+      ]
+     },
+     {
+      "name": "지역본부(9)",
+      "children": [
+       "서울인천경기지역본부",
+       "강원지역본부",
+       "충북지역본부",
+       "대전세종충남지역본부",
+       "전북지역본부",
+       "전남광주지역본부",
+       "대구경북지역본부",
+       "부산울산경남지역본부",
+       "제주지역본부"
+      ]
+     },
+     {
+      "name": "회원조합",
+      "children": [
+       "142개 조합(금융점포 193개)"
+      ]
+     },
+     {
+      "name": "자회사(4)"
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "회장",
+     "name": "최창호",
+     "scope": "대표",
+     "basis": "공식 홈페이지 역대 회장(2020.1~현재)",
+     "source_url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_CEO_OCE&page=%2Fkor%2Fintro%2FCEO03.html",
+     "phase": "now"
+    },
+    {
+     "title": "상임감사",
+     "name": "미공개/확인 불가",
+     "scope": "상임감사",
+     "phase": "now"
+    },
+    {
+     "title": "부서장(국·부·실)",
+     "name": "미공개/확인 불가",
+     "scope": "부서장",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_VIS_FUC&page=%2Fkor%2Fintro%2FVision02.html",
+     "label": "일반현황·조직"
+    },
+    {
+     "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_ORG02_01&page=%2Fkor%2Fintro%2FBranch01.html",
+     "label": "지역본부"
+    },
+    {
+     "url": "https://www.nfcf.or.kr/forest/user.tdf?a=common.HtmlApp&c=6001&mc=KOR_INTRO_CEO_OCE&page=%2Fkor%2Fintro%2FCEO03.html",
+     "label": "역대 회장"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20250305029700063",
+     "label": "회장 인터뷰 사진, 산림조합중앙회 제공"
+    }
+   ],
+   "notes": "산림조합중앙회 홈페이지는 해외 IP에서 HTTPS 접속이 차단되고 http만 리다이렉트로 열려 상세 조직도·임원 명단을 직접 확인하지 못함(검색 캐시·보도 기반). 부서장·상임감사 성명은 공개 자료에서 확인되지 않음.",
+   "badge": "산림",
+   "color": "#2e7d32",
+   "logo": "assets/logos/nfcf.png"
+  },
+  {
+   "id": "kfcc",
+   "name": "새마을금고중앙회",
+   "group": "mutual_hq",
+   "as_of": "2026-12-25",
+   "head": {
+    "title": "회장",
+    "name": "김인",
+    "since": "2026-03-15",
+    "term_until": "2030-03-14",
+    "note": "제20대. 2025-12-17 첫 직선제 선거 당선(78.9%), 임기 2026-03-15~2030-03-14. 2023-12 보궐선거로 초선(전임 박차훈 회장 사임).",
+    "profile_url": "https://www.kfcc.co.kr/cc/ceoMessage.do"
+   },
+   "photo": {
+    "file": "assets/leaders/kfcc.jpg",
+    "source_url": "https://www.kfcc.co.kr/static/images/content/cc/img_ceo2.jpg",
+    "page_url": "https://www.kfcc.co.kr/cc/ceoMessage.do",
+    "credit": "새마을금고중앙회 공식 홈페이지 '중앙회장 인사말' (alt: 새마을금고중앙회 회장, 김인)",
+    "kind": "official_profile"
+   },
+   "org_chart": {
+    "url": "https://www.kfcc.co.kr/cc/organizationChart.do",
+    "title": "MG새마을금고 중앙회 조직현황",
+    "as_of": "2026-12-25 조회 기준(2024년 조직개편: 8부문 34본부 111부)",
+    "summary": "총회(대의원회)·이사회·감사위원회·금고감독위원회. 회장 아래 직속 준법감시부문·정보보호부문·비서실, 전무이사·지도이사·신용공제대표이사·금고이사·감사위원회 등.",
+    "structure": [
+     {
+      "name": "회장 직속",
+      "children": [
+       "비서실",
+       "준법감시부문(준법감시인)",
+       "정보보호부문(CISO·CPO·CIAP)",
+       "감사위원회(감사본부)"
+      ]
+     },
+     {
+      "name": "전무이사",
+      "children": [
+       "MG인재개발원",
+       "전략기획본부",
+       "대외협력법무본부",
+       "총무인사본부",
+       "브랜드홍보본부"
+      ]
+     },
+     {
+      "name": "리스크관리부문(CRO)"
+     },
+     {
+      "name": "IT부문(CTO)",
+      "children": [
+       "IT금융개발본부",
+       "IT디지털개발본부"
+      ]
+     },
+     {
+      "name": "지도이사",
+      "children": [
+       "금고경영전략본부",
+       "ESG경영본부",
+       "디지털금융본부"
+      ]
+     },
+     {
+      "name": "금고여신지원부문",
+      "children": [
+       "금고여신관리본부",
+       "금고구조개선본부"
+      ]
+     },
+     {
+      "name": "금융소비자보호부문(CCO)"
+     },
+     {
+      "name": "신용공제대표이사",
+      "children": [
+       "금융전략본부",
+       "공제전략본부",
+       "공제마케팅본부"
+      ]
+     },
+     {
+      "name": "자금운용부문(CIO)",
+      "children": [
+       "대체운용본부",
+       "여신운용본부"
+      ]
+     },
+     {
+      "name": "금고감독위원회",
+      "children": [
+       "검사기획본부",
+       "검사감독1본부",
+       "검사감독2본부"
+      ]
+     },
+     {
+      "name": "지역본부(13)"
+     },
+     {
+      "name": "자회사",
+      "children": [
+       "새마을금고복지회",
+       "MG토탈서비스",
+       "MG신용정보",
+       "MGTV",
+       "MG데이터시스템",
+       "새마을금고자산관리회사",
+       "MG캐피탈"
+      ]
+     }
+    ]
+   },
+   "leaders": [
+    {
+     "title": "전무이사",
+     "name": "미공개/확인 불가",
+     "scope": "전무이사 (2024-02 선임 황길현, 임기 2026-03-14 만료 / 2026년 재선임 결과 미확인)",
+     "source_url": "https://www.etoday.co.kr/news/view/2333971",
+     "phase": "now"
+    },
+    {
+     "title": "지도이사",
+     "name": "미공개/확인 불가",
+     "scope": "지도이사 (2024-02 선임 최훈, 임기 2026-03-14 만료 / 2026년 재선임 결과 미확인)",
+     "source_url": "https://www.etoday.co.kr/news/view/2333971",
+     "phase": "now"
+    },
+    {
+     "title": "신용공제대표이사",
+     "name": "미공개/확인 불가",
+     "scope": "신용공제대표이사 (2024-02 선임 임진우, 임기 2026-03-14 만료 / 2026년 재선임 결과 미확인)",
+     "source_url": "https://www.etoday.co.kr/news/view/2333971",
+     "phase": "now"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kfcc.co.kr/cc/organizationChart.do",
+     "label": "조직현황"
+    },
+    {
+     "url": "https://www.kfcc.co.kr/cc/ceoMessage.do",
+     "label": "중앙회장 인사말·사진"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20251217137951002",
+     "label": "제20대 회장 당선, 임기"
+    },
+    {
+     "url": "https://www.etoday.co.kr/news/view/2333971",
+     "label": "2024-02 상근이사 선출, 임기 2026-03-14"
+    },
+    {
+     "url": "https://www.investchosun.com/site/data/html_dir/2026/01/26/2026012680123.html",
+     "label": "2026-01 임원 공모"
+    }
+   ],
+   "notes": "상근이사 3직(황길현 전무이사·최훈 지도이사·임진우 신용공제대표이사)은 임기가 2026-03-14까지였고 2026-01 재공모가 진행됐으나 2026-12-25까지 공개 보도에서 후임·연임 결과를 확인하지 못해 '미공개/확인 불가'로 표기.",
+   "badge": "MG",
+   "color": "#0b5c9e",
+   "logo": ""
+  }
+ ]
+}

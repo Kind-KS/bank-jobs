@@ -1,0 +1,129 @@
+{
+ "generated_at": "2026-12-25",
+ "note": "기관장 사진의 출처·성격 기록. 사진·초상의 권리는 각 기관과 권리자에게 있습니다. 연합뉴스 워터마크가 있는 보도사진(NH농협은행·농협중앙회 원본)은 재배포 제한을 고려해 저장소에 올리지 않았습니다. NH농협은행·농협중앙회 모두 사용자가 제공한 이미지로 대체했습니다(농협중앙회 사진은 양옆 흰 여백을 잘라냄). 부문장·그룹장 사진은 수집·표시하지 않습니다.",
+ "files": [
+  {
+   "institution_id": "kb",
+   "file": "kb.png",
+   "credit": "KB국민은행 공식 홈페이지 CEO 프로필(배경 이미지)",
+   "source_url": "https://oimg1.kbstar.com/img/oabout/2026/ceo_profile_bg.png",
+   "page_url": "https://omoney.kbstar.com/quics?page=C016912",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "shinhan",
+   "file": "shinhan.png",
+   "credit": "신한은행 공식 홈페이지 CEO 프로필 이미지(좌측 배경 이미지에서 인물 부분 크롭)",
+   "source_url": "https://image.shinhan.com/rib2017/images/hpe/bg/bg_ceoprofile_boximg2023_04.png",
+   "page_url": "https://www.shinhan.com/hpe/index.jsp",
+   "kind": "official_profile_cropped"
+  },
+  {
+   "institution_id": "hana",
+   "file": "hana.jpg",
+   "credit": "하나은행 제공 프로필 사진(서울파이낸스 2024-12-12 기사, '사진=하나은행') — 공식 홈페이지 CEO 프로필 페이지에는 사진 파일이 게시돼 있지 않아 대체 사용",
+   "source_url": "https://cdn.seoulfn.com/news/photo/202412/541897_295625_3935.jpg",
+   "page_url": "https://www.seoulfn.com/news/articleView.html?idxno=541897",
+   "kind": "official_press_photo"
+  },
+  {
+   "institution_id": "woori",
+   "file": "woori.jpg",
+   "credit": "우리은행 공식 홈페이지 CEO 소개 페이지",
+   "source_url": "https://spot.wooribank.com/img/section/nbp/images/ba-1000-img.jpg",
+   "page_url": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0047",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "nh",
+   "file": "nh.jpg",
+   "credit": "사용자 제공 이미지",
+   "source_url": "",
+   "page_url": "",
+   "kind": "user_provided",
+   "replaces": "work_orgchart/photos/nh.jpg (연합뉴스 워터마크 — 미사용)"
+  },
+  {
+   "institution_id": "im",
+   "file": "im.png",
+   "credit": "iM뱅크 공식 홈페이지 '경영진/조직도' (alt: 은행장 강정훈)",
+   "source_url": "https://imbank.co.kr/img/common/about/ebz_operate_2026_01.png",
+   "page_url": "https://imbank.co.kr/cms/dgi/sdd_1/sdd_14/1218701_1652.html",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "kdb",
+   "file": "kdb.jpg",
+   "credit": "KDB산업은행 공식 홈페이지 '경영진 소개' (alt: 회장 박상진 사진)",
+   "source_url": "https://www.kdb.co.kr/wcmscontents/hmp/ch/bi/bi/rc/20250918_02_kor.jpg",
+   "page_url": "https://www.kdb.co.kr/BZCOWS00N00.act?_mnuId=IHIHIR0016&wcmsPath=%2Fhmp%2Fch%2Fbi%2Fbi%2FCHBIBI1500.html",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "ibk",
+   "file": "ibk.jpg",
+   "credit": "IBK기업은행 공식 홈페이지 '은행장소개' (alt: 은행장 장민영 사진)",
+   "source_url": "https://www.ibk.co.kr/img/pr/intro/career_260303.jpg",
+   "page_url": "https://www.ibk.co.kr/common/navigation.ibk?linkUrl=%2Fintro%2Fannounce%2FceoAnno_02.jsp&pageId=IR01010000",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "kexim",
+   "file": "kexim.png",
+   "credit": "한국수출입은행 제공 프로필 사진(한국금융신문 2025-11-05 기사, '사진=한국수출입은행') — 공식 프로필 페이지의 사진 링크(getImage)가 현재 깨져 있어 대체",
+   "source_url": "https://cfnimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=999&simg=2025110514083308791300bf52dd2211234199124.jpg&nmt=18",
+   "page_url": "https://www.fntimes.com/html/view.php?ud=202511051408011952300bf52dd2_18",
+   "kind": "official_press_photo"
+  },
+  {
+   "institution_id": "sh",
+   "file": "sh.jpg",
+   "credit": "수협은행 제공 (뉴스1 2024-09-24 기사, '수협은행 제공')",
+   "source_url": "https://i3n.news1.kr/system/photos/2024/9/24/6892229/high.jpg",
+   "page_url": "https://www.news1.kr/finance/general-finance/5549132",
+   "kind": "official_press_photo"
+  },
+  {
+   "institution_id": "nhhq",
+   "file": "nhhq.jpg",
+   "credit": "사용자 제공 이미지",
+   "source_url": "",
+   "page_url": "",
+   "kind": "user_provided",
+   "replaces": "work_orgchart/photos/nhhq.jpg (연합뉴스 워터마크 — 미사용)",
+   "crop": "양옆 흰 여백 제거(원본 960x600 → 488x600)"
+  },
+  {
+   "institution_id": "suhyup",
+   "file": "suhyup.jpg",
+   "credit": "수협중앙회 공식 홈페이지 '경영진소개' (alt: 노동진 사진)",
+   "source_url": "https://www.suhyup.co.kr/sites/suhyup/images/contents/bod-img01_1.JPG",
+   "page_url": "https://www.suhyup.co.kr/suhyup/238/subview.do",
+   "kind": "official_profile"
+  },
+  {
+   "institution_id": "shinhyup",
+   "file": "shinhyup.jpg",
+   "credit": "신협중앙회 보도자료(2026-01-20) 첨부 사진 '사진 1. 고영철 34대 신협중앙회장 당선인'",
+   "source_url": "https://cu.co.kr/upload/editor/20260120/IMG_153009.jpg",
+   "page_url": "https://www.cu.co.kr/news/na/ntt/selectNttInfo.do?mi=100307&nttSn=112269",
+   "kind": "official_press_attachment"
+  },
+  {
+   "institution_id": "nfcf",
+   "file": "nfcf.jpg",
+   "credit": "산림조합중앙회 제공 (연합뉴스 2025-03-05 인터뷰 사진) — 공식 홈페이지에서 프로필 사진 파일을 확인하지 못해 대체",
+   "source_url": "https://img8.yna.co.kr/etc/inner/KR/2025/03/05/AKR20250305029700063_02_i_P4.jpg",
+   "page_url": "https://www.yna.co.kr/view/AKR20250305029700063",
+   "kind": "official_press_photo"
+  },
+  {
+   "institution_id": "kfcc",
+   "file": "kfcc.jpg",
+   "credit": "새마을금고중앙회 공식 홈페이지 '중앙회장 인사말' (alt: 새마을금고중앙회 회장, 김인)",
+   "source_url": "https://www.kfcc.co.kr/static/images/content/cc/img_ceo2.jpg",
+   "page_url": "https://www.kfcc.co.kr/cc/ceoMessage.do",
+   "kind": "official_profile"
+  }
+ ]
+}

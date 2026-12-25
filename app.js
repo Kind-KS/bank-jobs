@@ -54,6 +54,10 @@
     relocZoom: null,
     relocSgg: null,
     relocVb: [0, 0, 560, 1048],
+    org: null,
+    orgBuilt: false,
+    orgGroup: "all",
+    orgInst: "kb",
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -145,6 +149,7 @@
     renderList();
     renderBanks();
     await loadRelocation();
+    await loadOrgchart();
     applyRoute(location.hash);
   }
 
@@ -737,7 +742,9 @@
         path.addEventListener("click", (e) => { e.stopPropagation(); showRelocSggInfo(regionId, s); });
         g.appendChild(path);
         const t = svgEl("text", {
-          x: s.cx, y: s.cy, "text-anchor": "middle", "font-size": fs.toFixed(2),
+          x: (Number(s.cx) + Number(s.label_dx || 0)).toFixed(2),
+          y: (Number(s.cy) + Number(s.label_dy || 0)).toFixed(2),
+          "text-anchor": "middle", "font-size": fs.toFixed(2),
           class: "reloc-sgg-label" + (isHub ? " hub" : ""),
         });
         t.textContent = s.label || s.name;
@@ -1028,6 +1035,393 @@
     $("#relocStatusCount").textContent = `${st.sources_ok || 0}/${st.sources_total || 0}곳`;
   }
 
+  /* ── 조직도 ────────────────────────────────────────────── */
+  const ORG_GROUP_ORDER = [
+    { key: "all", label: "전체" },
+    { key: "commercial", label: "시중은행" },
+    { key: "policy", label: "특수은행" },
+    { key: "mutual_hq", label: "협동조합중앙회" },
+  ];
+  const orgInsts = () => (state.org && state.org.institutions) || [];
+  const orgInst = (id) => orgInsts().find((i) => i.id === id) || null;
+  const orgGroupLabel = (key) => {
+    if (key === "commercial") return "시중은행";
+    if (key === "policy") return "특수은행";
+    if (key === "mutual_hq") return "협동조합중앙회";
+    const g = ((state.org && state.org.groups) || []).find((x) => x.key === key);
+    return g ? g.label : (key || "기타");
+  };
+  const orgInstsInGroup = (key) => {
+    if (key === "all") return orgInsts();
+    const g = ((state.org && state.org.groups) || []).find((x) => x.key === key);
+    if (g && g.ids) return g.ids.map(orgInst).filter(Boolean);
+    return orgInsts().filter((i) => i.group === key);
+  };
+  const orgLogoInfo = (inst) => ({
+    name: inst.name,
+    badge: inst.badge,
+    color: inst.color,
+    logo: inst.logo || (state.insts[inst.id] && state.insts[inst.id].logo) || "",
+  });
+
+  async function loadOrgchart() {
+    try {
+      const doc = await fetchJSON("data/orgcharts.json");
+      if (doc && Array.isArray(doc.institutions) && doc.institutions.length) state.org = doc;
+    } catch (err) { /* 조직도 데이터가 없어도 나머지 탭은 그대로 동작한다 */ }
+  }
+
+  function renderOrgchart() {
+    const box = $("#orgDetail");
+    if (!box) return;
+    if (!state.org) {
+      box.textContent = "";
+      box.appendChild(el("p", "empty", "조직도 데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."));
+      return;
+    }
+    if (!state.orgBuilt) {
+      buildOrgControls();
+      state.orgBuilt = true;
+    }
+    if (!orgInst(state.orgInst)) state.orgInst = orgInstsInGroup(state.orgGroup)[0]?.id || orgInsts()[0]?.id || null;
+    syncOrgUI();
+    renderOrgDetail();
+  }
+
+  function buildOrgControls() {
+    const seg = $("#orgGroupSeg");
+    seg.textContent = "";
+    ORG_GROUP_ORDER.forEach((g) => {
+      const n = orgInstsInGroup(g.key).length;
+      const b = el("button", null, g.key === "all" ? g.label : `${g.label}(${n})`);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.dataset.orgGroup = g.key;
+      b.addEventListener("click", () => {
+        state.orgGroup = g.key;
+        const list = orgInstsInGroup(g.key);
+        if (!list.some((i) => i.id === state.orgInst)) state.orgInst = list.length ? list[0].id : null;
+        syncOrgUI();
+        renderOrgDetail();
+      });
+      seg.appendChild(b);
+    });
+  }
+
+  function buildOrgChips() {
+    const box = $("#orgInstChips");
+    box.textContent = "";
+    const list = orgInstsInGroup(state.orgGroup);
+    list.forEach((inst) => {
+      const b = el("button", "org-chip");
+      b.type = "button";
+      b.dataset.inst = inst.id;
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", inst.id === state.orgInst ? "true" : "false");
+      b.appendChild(logoNode(orgLogoInfo(inst), "sm"));
+      const txt = el("span", "org-chip-txt");
+      txt.appendChild(el("strong", "org-chip-name", inst.name));
+      const head = inst.head || {};
+      txt.appendChild(el("span", "org-chip-head", `${head.title || ""} ${head.name || ""}`.trim()));
+      b.appendChild(txt);
+      if (inst.head_next) b.appendChild(el("span", "org-chip-next", "차기 내정"));
+      b.addEventListener("click", () => {
+        state.orgInst = inst.id;
+        syncOrgUI();
+        renderOrgDetail();
+        if (window.innerWidth < 720) {
+          const detail = $("#orgDetail");
+          if (detail) {
+            const y = detail.getBoundingClientRect().top + window.scrollY - 70;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        }
+      });
+      box.appendChild(b);
+    });
+    if (!list.length) box.appendChild(el("p", "org-empty", "해당 구분의 기관이 없습니다."));
+  }
+
+  function syncOrgUI() {
+    if (!state.org) return;
+    document.querySelectorAll("#orgGroupSeg button").forEach((b) => {
+      b.setAttribute("aria-selected", b.dataset.orgGroup === state.orgGroup ? "true" : "false");
+    });
+    buildOrgChips();
+    $("#orgCount").textContent = `${orgInsts().length}곳`;
+  }
+
+  function orgLink(url, label, cls) {
+    const href = safeHref(url);
+    if (!href) return el("span", (cls ? cls + " " : "") + "org-link-off", label);
+    const a = document.createElement("a");
+    a.className = (cls ? cls + " " : "") + "org-link";
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label + " ↗";
+    return a;
+  }
+
+  function orgBadge(inst) {
+    const b = el("span", "org-head-badge", inst.badge || (inst.name || "?").slice(0, 2));
+    b.style.background = inst.color || "#4e5968";
+    b.style.color = "#fff";
+    return b;
+  }
+
+  function orgHeadCard(inst) {
+    const head = inst.head || {};
+    const ph = inst.photo || {};
+    const card = el("article", "org-head-card");
+    const photoBox = el("div", "org-head-photo");
+    const src = safeImg(ph.file || "");
+    if (src) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `${inst.name} ${head.title || ""} ${head.name || ""}`.trim();
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        photoBox.textContent = "";
+        photoBox.appendChild(orgBadge(inst));
+      });
+      photoBox.appendChild(img);
+    } else {
+      photoBox.appendChild(orgBadge(inst));
+    }
+    card.appendChild(photoBox);
+
+    const body = el("div", "org-head-body");
+    body.appendChild(el("span", "org-head-role", head.title || "기관장"));
+    body.appendChild(el("h3", "org-head-name", head.name || "미공개/확인 불가"));
+    const termParts = [];
+    if (head.since) termParts.push(`취임 ${head.since}`);
+    if (head.term_until) termParts.push(`임기 ${head.term_until}`);
+    if (termParts.length) body.appendChild(el("p", "org-head-term", termParts.join(" · ")));
+    if (head.note) body.appendChild(el("p", "org-head-note", head.note));
+    if (head.profile_url) {
+      const p = el("p", "org-head-link");
+      p.appendChild(orgLink(head.profile_url, `${inst.name} 공식 프로필`));
+      body.appendChild(p);
+    }
+    const credit = el("p", "org-photo-credit");
+    if (ph.credit) {
+      credit.appendChild(el("span", null, `사진 출처: ${ph.credit}`));
+      if (ph.page_url) {
+        credit.appendChild(document.createTextNode(" · "));
+        credit.appendChild(orgLink(ph.page_url, "원본 페이지"));
+      }
+      if (ph.source_url) {
+        credit.appendChild(document.createTextNode(" · "));
+        credit.appendChild(orgLink(ph.source_url, "이미지 URL"));
+      }
+    } else {
+      credit.appendChild(el("span", null, "사진 출처: 미확인"));
+    }
+    body.appendChild(credit);
+    card.appendChild(body);
+    return card;
+  }
+
+  function orgNextCard(inst) {
+    const n = inst.head_next;
+    const card = el("article", "org-head-card org-next-card");
+    const body = el("div", "org-head-body");
+    body.appendChild(el("span", "org-next-badge", "2027-01-01 차기 내정 · 개편"));
+    body.appendChild(el("span", "org-head-role next", n.title || "차기 기관장"));
+    body.appendChild(el("h3", "org-head-name", n.name || "미공개/확인 불가"));
+    if (n.note) body.appendChild(el("p", "org-head-note", n.note));
+    if (n.source_url) {
+      const p = el("p", "org-head-link");
+      p.appendChild(orgLink(n.source_url, "출처 기사"));
+      body.appendChild(p);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  const isNextBasis = (basis) => /2027/.test(String(basis || ""));
+  // 데이터의 phase(next/now)를 우선 쓰고, 없으면 basis의 연도로 판단한다.
+  const isNextLeader = (l) => (l && l.phase === "next") || (l && l.phase !== "now" && isNextBasis(l.basis));
+  const normOrgName = (s) => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, "").trim();
+
+  function orgLeaderForNode(leaders, nodeName) {
+    const parts = String(nodeName || "").split(/[\/·]/).map(normOrgName).filter(Boolean);
+    return leaders.find((l) => {
+      if (!l.name || l.name === "미공개/확인 불가") return false;
+      const scopeParts = String(l.scope || "").split(/[\/·]/).map(normOrgName).filter(Boolean);
+      return parts.some((p) => scopeParts.some((s) => s === p || s.startsWith(p) || p.startsWith(s)));
+    }) || null;
+  }
+
+  function orgStructureSection(inst) {
+    const oc = inst.org_chart || {};
+    const sec = el("section", "panel org-structure-panel");
+    const sh = el("div", "org-sec-head");
+    sh.appendChild(el("h3", null, "조직도"));
+    if (oc.as_of) sh.appendChild(el("span", "org-asof", oc.as_of));
+    sec.appendChild(sh);
+    if (oc.summary) sec.appendChild(el("p", "org-summary", oc.summary));
+    if (oc.url_note) sec.appendChild(el("p", "org-url-note", `조직도 URL 참고: ${oc.url_note}`));
+    const leaders = inst.leaders || [];
+    const tree = el("div", "org-tree");
+    (oc.structure || []).forEach((node) => {
+      const card = el("article", "org-node");
+      const nh = el("div", "org-node-head");
+      nh.appendChild(el("span", "org-node-name", node.name));
+      const l = orgLeaderForNode(leaders, node.name);
+      if (l) {
+        const next = isNextLeader(l);
+        const pill = el("span", "org-node-leader" + (next ? " next" : ""), `${l.title} ${l.name}${next ? " · 2027 예정" : ""}`);
+        nh.appendChild(pill);
+      }
+      card.appendChild(nh);
+      const kids = node.children || [];
+      if (kids.length) {
+        const ul = el("ul", "org-node-children");
+        kids.forEach((c) => ul.appendChild(el("li", null, String(c))));
+        card.appendChild(ul);
+      }
+      tree.appendChild(card);
+    });
+    if (!(oc.structure || []).length) tree.appendChild(el("p", "empty", "조직도 구조가 공개되지 않았습니다 — 미공개/확인 불가."));
+    sec.appendChild(tree);
+    return sec;
+  }
+
+  function orgLeaderCard(l, kind) {
+    const unknown = !l.name || l.name === "미공개/확인 불가";
+    const card = el("article", "org-leader" + (kind === "next" ? " next" : "") + (unknown ? " unknown" : ""));
+    const top = el("div", "org-leader-top");
+    top.appendChild(el("strong", "org-leader-name", unknown ? "미공개/확인 불가" : l.name));
+    top.appendChild(el("span", "org-leader-title", l.title || "직책 미상"));
+    card.appendChild(top);
+    if (l.scope && l.scope !== "-") card.appendChild(el("p", "org-leader-scope", l.scope));
+    if (l.basis) card.appendChild(el("p", "org-leader-basis", l.basis));
+    if (l.source_url) {
+      const p = el("p", "org-leader-src");
+      p.appendChild(orgLink(l.source_url, "출처"));
+      card.appendChild(p);
+    }
+    return card;
+  }
+
+  function orgLeadersSection(inst) {
+    const all = (inst.leaders || []).filter((l) => {
+      const head = inst.head || {};
+      return !(l.name === head.name && l.title === head.title);
+    });
+    const sec = el("section", "panel org-leaders-panel");
+    const sh = el("div", "org-sec-head");
+    sh.appendChild(el("h3", null, "부문장 · 그룹장"));
+    sh.appendChild(el("span", "count-pill soft", `${all.length}명`));
+    sec.appendChild(sh);
+    sec.appendChild(el("p", "org-leaders-note", "부문장·그룹장은 이름과 직책만 표시합니다(사진 없음). 2026년 12월 연말 인사로 발표된 2027-01-01 차기 내정·개편은 현직과 나눠 표시합니다."));
+    if (!all.length) {
+      sec.appendChild(el("p", "empty", "공개된 부문장 명단이 없습니다 — 미공개/확인 불가."));
+      return sec;
+    }
+    const groups = [
+      { kind: "now", badge: "2026-12-25 현직 기준", list: all.filter((l) => !isNextLeader(l)) },
+      { kind: "next", badge: "2027-01-01 차기 내정 · 개편", list: all.filter((l) => isNextLeader(l)) },
+    ];
+    groups.forEach((g) => {
+      if (!g.list.length) return;
+      const gl = el("div", "org-leader-group " + g.kind);
+      const gh = el("div", "org-leader-group-head");
+      gh.appendChild(el("span", g.kind === "next" ? "org-badge-next" : "org-badge-now", g.badge));
+      gh.appendChild(el("strong", null, `${g.list.length}명`));
+      gl.appendChild(gh);
+      const grid = el("div", "org-leader-grid");
+      g.list.forEach((l) => grid.appendChild(orgLeaderCard(l, g.kind)));
+      gl.appendChild(grid);
+      sec.appendChild(gl);
+    });
+    return sec;
+  }
+
+  function orgMetaSection(inst) {
+    const oc = inst.org_chart || {};
+    const ph = inst.photo || {};
+    const sec = el("section", "panel org-meta-panel");
+    const dl = el("dl", "org-meta-list");
+    const addRow = (k, node) => {
+      dl.appendChild(el("dt", null, k));
+      const dd = el("dd");
+      if (typeof node === "string") dd.textContent = node;
+      else dd.appendChild(node);
+      dl.appendChild(dd);
+    };
+    addRow("기준일", `${inst.as_of || state.org.as_of || ""}${oc.as_of ? " · " + oc.as_of : ""}`);
+    if (oc.url) {
+      const p = el("span");
+      p.appendChild(orgLink(oc.url, oc.title || "공식 조직도"));
+      addRow("공식 조직도", p);
+    } else {
+      addRow("공식 조직도", "미확인");
+    }
+    const cp = el("span");
+    if (ph.credit) cp.appendChild(document.createTextNode(ph.credit));
+    if (ph.page_url) {
+      if (ph.credit) cp.appendChild(document.createTextNode(" · "));
+      cp.appendChild(orgLink(ph.page_url, "원본 페이지"));
+    }
+    if (ph.source_url) {
+      if (ph.credit || ph.page_url) cp.appendChild(document.createTextNode(" · "));
+      cp.appendChild(orgLink(ph.source_url, "이미지 URL"));
+    }
+    addRow("사진 출처", cp.childNodes.length ? cp : "미확인");
+    if ((inst.sources || []).length) {
+      const sp = el("div", "org-source-list");
+      inst.sources.forEach((s) => {
+        sp.appendChild(orgLink(s.url, s.label || "출처", "org-source-link"));
+      });
+      addRow("참고 출처", sp);
+    }
+    sec.appendChild(dl);
+    if (inst.notes) {
+      const np = el("p", "org-meta-notes");
+      np.appendChild(el("strong", null, "유의사항 · "));
+      np.appendChild(document.createTextNode(inst.notes));
+      sec.appendChild(np);
+    }
+    sec.appendChild(el("p", "org-meta-foot", "사진·초상·상표의 권리는 각 기관과 권리자에게 있습니다. 부문장·그룹장 사진은 수집·표시하지 않습니다."));
+    return sec;
+  }
+
+  function renderOrgDetail() {
+    const box = $("#orgDetail");
+    box.textContent = "";
+    const inst = orgInst(state.orgInst);
+    if (!inst) {
+      box.appendChild(el("p", "empty", "기관을 선택해 주세요."));
+      return;
+    }
+    box.dataset.inst = inst.id;
+
+    const main = el("div", "panel org-main-panel");
+    const top = el("div", "org-detail-top");
+    top.appendChild(logoNode(orgLogoInfo(inst), "md"));
+    const tw = el("div", "org-detail-title");
+    tw.appendChild(el("h2", "org-detail-name", inst.name));
+    const sub = el("div", "org-detail-sub");
+    sub.appendChild(el("span", "tag org-group-tag", orgGroupLabel(inst.group)));
+    sub.appendChild(el("span", "org-asof-pill", `기준일 ${inst.as_of || state.org.as_of || ""}`));
+    tw.appendChild(sub);
+    top.appendChild(tw);
+    main.appendChild(top);
+
+    const hgrid = el("div", "org-head-grid" + (inst.head_next ? "" : " single"));
+    hgrid.appendChild(orgHeadCard(inst));
+    if (inst.head_next) hgrid.appendChild(orgNextCard(inst));
+    main.appendChild(hgrid);
+    box.appendChild(main);
+
+    box.appendChild(orgStructureSection(inst));
+    box.appendChild(orgLeadersSection(inst));
+    box.appendChild(orgMetaSection(inst));
+  }
+
   /* ── 모달 ───────────────────────────────────────────── */
   let lastFocused = null;
   function openModal(job) {
@@ -1080,7 +1474,7 @@
   }
 
   /* ── 탭·라우팅 ──────────────────────────────────────── */
-  const VIEWS = { calendar: "#viewCalendar", list: "#viewList", banks: "#viewBanks", relocation: "#viewRelocation" };
+  const VIEWS = { calendar: "#viewCalendar", list: "#viewList", banks: "#viewBanks", relocation: "#viewRelocation", orgchart: "#viewOrgchart" };
   function setView(name, opts) {
     if (!VIEWS[name]) name = "calendar";
     state.view = name;
@@ -1101,6 +1495,7 @@
     const v = VIEWS[name] ? name : "calendar";
     setView(v, { keepHash: true });
     if (v === "relocation") renderRelocation();
+    if (v === "orgchart") renderOrgchart();
   }
 
   function syncFilterUI() {
@@ -1125,6 +1520,7 @@
         if (b.dataset.view === "list") renderList();
         if (b.dataset.view === "banks") renderBanks();
         if (b.dataset.view === "relocation") renderRelocation();
+        if (b.dataset.view === "orgchart") renderOrgchart();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });

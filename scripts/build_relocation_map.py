@@ -50,6 +50,12 @@ NAME_FIX = {"세종시": "세종특별자치시", "전주시덕진구": "전주�
 # 지도 라벨용 짧은 이름(작은 구 안에서 글자가 겹치지 않게)
 NAME_LABEL = {"전주시 완산구": "완산구", "전주시 덕진구": "덕진구",
               "포항시 남구": "포항 남구", "포항시 북구": "포항 북구"}
+# 작은 시·군·구 라벨이 서로 겹치지 않게 살짝 옮기는 오프셋(지도 좌표, label_dx·label_dy)
+LABEL_OFFSET = {
+    "전주시 완산구": (-2.6, 6.3),
+    "전주시 덕진구": (0.0, -3.0),
+    "완주군": (19.3, -7.6),
+}
 
 
 def proj(lon: float, lat: float) -> tuple[float, float]:
@@ -160,6 +166,8 @@ def main() -> int:
         xs = [float(p.split(",")[0]) for p in re.findall(r"[-0-9.]+,[-0-9.]+", d)]
         ys = [float(p.split(",")[1]) for p in re.findall(r"[-0-9.]+,[-0-9.]+", d)]
         item["cx"], item["cy"] = round(sum(xs) / len(xs), 1), round(sum(ys) / len(ys), 1)
+        if name in LABEL_OFFSET:
+            item["label_dx"], item["label_dy"] = LABEL_OFFSET[name]
         out["provinces"].setdefault(pid, []).append(item)
         counts[pid] = counts.get(pid, 0) + 1
     for pid in out["provinces"]:
