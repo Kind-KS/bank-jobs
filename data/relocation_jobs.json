@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T11:53:07+09:00",
+ "generated_at": "2026-12-25T12:16:50+09:00",
  "today": "2026-12-25",
  "policy": "정규직 공개채용만(계약직·기간제·위촉직·무기계약직·대체직·파트타임·시간제·보조직·퇴직자 재채용·체험형 인턴·상시 인재풀 제외, 채용연계형 인턴 포함)",
  "stats": {
@@ -449,7 +449,7 @@
    "date_kind": "deadline",
    "url": "https://sema.career.co.kr/jobs/jobs_view.asp?ID=1003",
    "source_id": "career24",
-   "updated_at": "2026-12-25T11:53:07+09:00",
+   "updated_at": "2026-12-25T12:16:50+09:00",
    "institution": "과학기술인공제회",
    "institution_id": "sema",
    "region_id": "jeonbuk",
@@ -467,7 +467,7 @@
    "date_kind": "posted",
    "url": "https://www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp&c=2002&d=&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC&ctx=&skin=&seq=3687&search_cons_with_keyword=&search_cons_without_keyword=&clobs=&sel_basic=&searchVal=&cp=1&pg=1&basic=&isSearch=",
    "source_id": "reuse",
-   "updated_at": "2026-12-25T11:53:07+09:00",
+   "updated_at": "2026-12-25T12:16:50+09:00",
    "institution": "산림조합중앙회",
    "institution_id": "nfcf",
    "region_id": "gyeongbuk",
@@ -486,7 +486,7 @@
    "date_kind": "posted",
    "url": "https://www.suhyup.co.kr/bbs/suhyup/70/17836/artclView.do",
    "source_id": "reuse",
-   "updated_at": "2026-12-25T11:53:07+09:00",
+   "updated_at": "2026-12-25T12:16:50+09:00",
    "institution": "수협중앙회",
    "institution_id": "suhyup",
    "region_id": "jeonnam_gwangju",
