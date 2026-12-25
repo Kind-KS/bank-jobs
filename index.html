@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>은행 채용모아 — 시중·지방·국책은행 채용공고 한눈에</title>
-<meta name="description" content="시중은행(KB국민·신한·하나·우리·NH농협·iM), 지방은행(BNK부산·BNK경남·JB전북·JB광주·제주), 국책은행(KDB산업·IBK기업·한국수출입), 인터넷은행, 상호금융(농협·수협·신협·산림조합), 은행연합회의 정규직(공개채용) 채용공고를 달력·목록·기관별로 모아 보는 비공식 오픈소스 뷰어입니다. 계약직·기간제·파트타임 공고는 수집에서 제외합니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
+<meta name="description" content="시중은행(KB국민·신한·하나·우리·NH농협·iM), 지방은행(BNK부산·BNK경남·JB전북·JB광주·제주), 국책은행(KDB산업·IBK기업·한국수출입), 인터넷은행, 상호금융(농협·수협·신협·산림조합), 은행연합회의 정규직(공개채용) 채용공고와 국토교통부 「제2차 공공기관 지방이전 계획」(2026.12.23) 기준 지방이전 예정 금융기관 24곳의 정규직 공고를 달력·목록·은행별·지방이전 탭으로 모아 보는 비공식 오픈소스 뷰어입니다. 계약직·기간제·파트타임 공고는 수집에서 제외합니다. 원문 확인과 지원은 각 기관 공식 채용 사이트에서 진행됩니다." />
 <meta name="application-name" content="은행 채용모아" />
 <meta name="theme-color" content="#ffffff" />
 <meta property="og:title" content="은행 채용모아 — 시중·지방·국책은행 정규직 채용 한눈에" />
-<meta property="og:description" content="시중·지방·국책·인터넷은행과 상호금융·은행연합회의 정규직(공개채용) 채용공고를 마감일 달력과 목록, 기관별 카드로 모아 보는 비공식 오픈소스 뷰어. 계약직·기간제·파트타임은 제외." />
+<meta property="og:description" content="시중·지방·국책·인터넷은행과 상호금융·은행연합회, 그리고 지방이전 예정 금융기관 24곳의 정규직(공개채용) 채용공고를 달력·목록·기관별·지방이전 지도로 모아 보는 비공식 오픈소스 뷰어. 계약직·기간제·파트타임은 제외." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="styles.css" />
@@ -64,6 +64,7 @@
       <button type="button" role="tab" data-view="calendar" aria-selected="true" aria-controls="viewCalendar">달력</button>
       <button type="button" role="tab" data-view="list" aria-selected="false" aria-controls="viewList">목록</button>
       <button type="button" role="tab" data-view="banks" aria-selected="false" aria-controls="viewBanks">은행별</button>
+      <button type="button" role="tab" data-view="relocation" aria-selected="false" aria-controls="viewRelocation">지방이전</button>
     </nav>
   </div>
 
@@ -165,6 +166,96 @@
     </div>
     <p class="banks-note">카드를 누르면 그 기관의 공고 목록으로 이동합니다. 지역 조합은 업권 카드로 묶었습니다. 기관 로고는 각 기관 공식 홈페이지·CI 자료에서 받아 저장소에 직접 보관합니다.</p>
     <div class="bank-grid" id="bankGrid"></div>
+  </section>
+
+  <!-- ── 탭 4 : 지방이전 ─────────────────────────────────────── -->
+  <section class="view" id="viewRelocation" role="tabpanel" aria-label="지방이전" hidden>
+    <div class="panel reloc-intro">
+      <div class="reloc-head">
+        <h2 class="list-title">지방이전 예정 금융기관 정규직 채용</h2>
+        <span class="count-pill" id="relocCount">–</span>
+      </div>
+      <p class="reloc-note">
+        2026년 12월 23일 국토교통부 「제2차 공공기관 지방이전 계획」 발표 기준
+        <b>지방이전 예정 금융기관 24곳(9대 공제회 포함)</b>의 <b>정규직 공개채용</b> 공고만 모았습니다.
+        2027년 하반기 이전 착수 예정이며, <b>한국은행·예금보험공사·농협중앙회·수협중앙회·새마을금고중앙회</b>는
+        법령상 서울 소재 기관으로 <b>관련 법 개정 및 협의 후 추진</b>됩니다.
+      </p>
+    </div>
+
+    <div class="panel reloc-map-panel" id="relocMapPanel">
+      <div class="reloc-map-head">
+        <div>
+          <h3>권역별 이전 지도</h3>
+          <p class="reloc-map-sub">권역을 누르면 해당 시·도로 확대되어 <b>시·군·구 경계</b>가 나타납니다.</p>
+        </div>
+        <button class="ghost-btn reloc-map-back" id="relocMapBack" type="button" hidden>← 전체 보기</button>
+      </div>
+      <div class="reloc-map-layout">
+        <div class="reloc-map-wrap">
+          <div class="reloc-map-stage" id="relocMapStage">
+            <svg id="relocMap" viewBox="0 0 560 1048" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="지방이전 예정 금융기관 권역 지도" tabindex="0"></svg>
+          </div>
+          <p class="reloc-map-legend">
+            <span class="rl"><i class="rl-dot" style="background:#1D4ED8"></i>세종</span>
+            <span class="rl"><i class="rl-dot" style="background:#047857"></i>전북</span>
+            <span class="rl"><i class="rl-dot" style="background:#0F766E"></i>부산</span>
+            <span class="rl"><i class="rl-dot" style="background:#C2410C"></i>대구</span>
+            <span class="rl"><i class="rl-dot" style="background:#6D28D9"></i>전남·광주</span>
+            <span class="rl"><i class="rl-dot" style="background:#0369A1"></i>경북</span>
+            <span class="rl"><i class="rl-dot" style="background:#4338CA"></i>대전</span>
+            <span class="rl"><i class="rl-dot light"></i>이전 없음</span>
+          </p>
+        </div>
+        <div class="reloc-map-side">
+          <ul class="reloc-region-list" id="relocRegionList" aria-label="이전 권역"></ul>
+          <div class="reloc-sgg-info" id="relocSggInfo" hidden></div>
+        </div>
+      </div>
+      <p class="reloc-source">출처: 국토교통부 보도자료(2026.12.23 혁신도시정책총괄과) · 지도 경계: Natural Earth(시·도), 통계청 KOSTAT 2013 센서스용 행정구역경계(시·군·구, southkorea/southkorea-maps 경유)</p>
+    </div>
+
+    <div class="panel reloc-filter-panel" id="relocFilterPanel">
+      <div class="seg seg-lg" id="relocRegionSeg" role="tablist" aria-label="이전 권역"></div>
+      <div class="filter-row">
+        <label class="field">
+          <span class="field-label">기관</span>
+          <select id="relocInstSel"><option value="all">전체 기관</option></select>
+        </label>
+        <button class="toggle" id="relocD3Only" type="button" aria-pressed="false">
+          <span class="toggle-knob" aria-hidden="true"></span>D-3 마감임박만
+        </button>
+      </div>
+    </div>
+
+    <div class="list-head">
+      <h2 class="list-title" id="relocListTitle">전체 권역</h2>
+      <span class="count-pill" id="relocListCount">0건</span>
+      <button class="ghost-btn" id="relocReset" type="button" hidden>필터 초기화</button>
+    </div>
+    <ul class="job-list" id="relocJobList"></ul>
+    <p class="empty" id="relocEmpty" hidden>지금은 진행중인 지방이전 금융기관 정규직 공고가 없습니다. 새 공고가 올라오면 하루 한 번 자동으로 확인해 이곳에 표시합니다.</p>
+
+    <div class="panel" id="relocInstPanel">
+      <div class="panel-head">
+        <h3>기관별 이전 예정지 · 채용 현황</h3>
+        <span class="count-pill" id="relocInstCount">24곳</span>
+      </div>
+      <p class="reloc-inst-note">
+        기관 카드를 누르면 그 기관의 공고만 골라 봅니다. 보도자료에 시·군·구가 명시되지 않은 기관은
+        <span class="badge-sgg-null">세부 입지 미확정</span>으로 표시합니다.
+      </p>
+      <div class="reloc-inst-grid" id="relocInstGrid"></div>
+    </div>
+
+    <details class="panel reloc-status-panel" id="relocStatusPanel">
+      <summary><span>기관별 수집 상태 · 채용 경로</span><span class="count-pill soft" id="relocStatusCount">–</span></summary>
+      <p class="reloc-status-note">
+        공식 채용사이트에서 무인 HTTP로 읽을 수 있는 기관은 직접 수집하고, 자바스크립트 앱·자동 요청 차단 등으로
+        읽을 수 없는 기관은 알리오(공공기관 채용정보)의 진행중 공고로 확인합니다. 어느 경로로도 읽을 수 없으면 그 이유와 공식 링크를 적어 둡니다.
+      </p>
+      <ul class="reloc-status-list" id="relocStatusList"></ul>
+    </details>
   </section>
 
 </main>

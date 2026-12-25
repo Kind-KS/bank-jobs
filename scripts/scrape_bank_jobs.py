@@ -1472,6 +1472,25 @@ def main() -> int:
               f"마감 {s['closed']})"
               + (f" — {s['error']}" if s["error"] else ""))
     print(f"저장: {JOBS_PATH}")
+
+    # ── 지방이전 탭 데이터 — 별도 수집기(scrape_relocation_jobs.py)도 같은 실행에서 갱신한다.
+    #    · 실패해도 은행 채용 수집 결과에는 영향이 없도록 try/except 로 격리한다.
+    #    · GitHub Actions 워크플로는 data/jobs.json·data/institutions.json 만 git add 하므로,
+    #      Actions 안에서는 지방이전 파일도 함께 stage 해 둔다(워크플로 파일은 건드리지 않음).
+    try:
+        import subprocess
+        import scrape_relocation_jobs
+        argv_backup = sys.argv
+        sys.argv = [argv_backup[0]]
+        try:
+            rc = scrape_relocation_jobs.main()
+        finally:
+            sys.argv = argv_backup
+        if rc == 0 and os.environ.get("GITHUB_ACTIONS") == "true":
+            subprocess.run(["git", "-C", ROOT, "add", "data/relocation_jobs.json",
+                            "data/relocation_institutions.json"], check=False, capture_output=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 지방이전 채용 수집 건너뜀(은행 수집 결과는 정상 저장): {e}")
     return 0
 
 

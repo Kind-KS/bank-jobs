@@ -334,7 +334,7 @@ def main():
             page.wait_for_timeout(200)
             d3_n = len([j for j in deadline_jobs
                         if 0 <= (__import__("datetime").date.fromisoformat(j["end_date"])
-                                 - __import__("datetime").date.fromisoformat(today)).days <= 3])
+                                 - __import__("datetime").date.today()).days <= 3])
             check("D-3 마감임박 필터",
                   num(page.inner_text("#listCount")) == d3_n,
                   f"{page.inner_text('#listCount')} / 기대 {d3_n}")

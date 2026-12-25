@@ -10,6 +10,7 @@
     mutual_hq: "상호금융 중앙회",
     mutual_local: "개별 상호금융",
     association: "은행연합회",
+    relocation: "지방이전",
   };
   const GROUP_COLOR = {
     commercial: "var(--blue)",
@@ -45,6 +46,14 @@
     calYear: 0,
     calMonth: 0, // 0-11
     selectedDay: null,
+    reloc: null,
+    relocBuilt: false,
+    relocRegion: "all",
+    relocInst: "all",
+    relocD3: false,
+    relocZoom: null,
+    relocSgg: null,
+    relocVb: [0, 0, 560, 1048],
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -135,6 +144,7 @@
     renderUndated();
     renderList();
     renderBanks();
+    await loadRelocation();
     applyRoute(location.hash);
   }
 
@@ -487,6 +497,537 @@
     $("#bankCount").textContent = `${shown}곳`;
   }
 
+  /* ── 지방이전 ──────────────────────────────────────────── */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const RELOC_VB_FULL = "0 0 560 1048";
+  const CALLOUT_W = 132;
+  const CALLOUT_H = 42;
+  // 전국 지도에서 권역 라벨(콜아웃) 위치(지도 좌표) — 작은 권역끼리 겹치지 않게 수동 배치
+  const RELOC_CALLOUT = {
+    sejong: { x: 6, y: 312, anchor: [190, 402], side: "right" },
+    daejeon: { x: 6, y: 452, anchor: [215, 436], side: "right" },
+    jeonbuk: { x: 6, y: 540, anchor: [168, 566], side: "right" },
+    jeonnam_gwangju: { x: 6, y: 700, anchor: [132, 728], side: "right" },
+    gyeongbuk: { x: 398, y: 290, anchor: [420, 438], side: "left" },
+    daegu: { x: 420, y: 484, anchor: [404, 526], side: "left" },
+    busan: { x: 420, y: 700, anchor: [471, 662], side: "left" },
+  };
+
+  const relocDoc = () => (state.reloc ? state.reloc.instDoc : null);
+  const relocJobs = () => (state.reloc && state.reloc.jobs && state.reloc.jobs.jobs) || [];
+  const relocStats = () => (state.reloc && state.reloc.jobs && state.reloc.jobs.stats) || {};
+  const relocRegion = (id) => ((relocDoc() || {}).regions || []).find((r) => r.id === id) || null;
+  const relocInst = (id) => ((relocDoc() || {}).institutions || []).find((i) => i.id === id) || null;
+  const svgEl = (tag, attrs) => {
+    const n = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach((k) => n.setAttribute(k, attrs[k]));
+    return n;
+  };
+
+  async function loadRelocation() {
+    try {
+      const [instDoc, jobs, map, sgg] = await Promise.all([
+        fetchJSON("data/relocation_institutions.json"),
+        fetchJSON("data/relocation_jobs.json"),
+        fetchJSON("data/relocation_map.json"),
+        fetchJSON("data/relocation_sigungu.json"),
+      ]);
+      if (!instDoc || !jobs || !map) return;
+      state.reloc = { instDoc, jobs, map, sgg: sgg || null };
+    } catch (err) { /* 지방이전 데이터가 없어도 나머지 탭은 그대로 동작한다 */ }
+  }
+
+  function renderRelocation() {
+    if (!state.reloc) {
+      $("#relocCount").textContent = "–";
+      $("#relocEmpty").hidden = false;
+      return;
+    }
+    if (!state.relocBuilt) {
+      buildRelocControls();
+      state.relocBuilt = true;
+      renderRelocStatus();
+    }
+    syncRelocUI();
+    renderRelocList();
+    renderRelocInstCards();
+  }
+
+  function buildRelocControls() {
+    const doc = relocDoc();
+    // 권역 세그먼트
+    const seg = $("#relocRegionSeg");
+    seg.textContent = "";
+    const addSeg = (id, label) => {
+      const b = el("button", null, label);
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.region = id;
+      b.setAttribute("aria-selected", id === state.relocRegion ? "true" : "false");
+      b.addEventListener("click", () => selectRelocRegion(id === "all" ? null : id));
+      seg.appendChild(b);
+    };
+    addSeg("all", "전체");
+    doc.regions.forEach((r) => addSeg(r.id, r.name));
+
+    // 권역 목록(지도 옆/아래)
+    const ul = $("#relocRegionList");
+    ul.textContent = "";
+    doc.regions.forEach((r) => {
+      const li = el("li");
+      const b = el("button", "reloc-region-chip");
+      b.type = "button"; b.dataset.region = r.id;
+      b.style.setProperty("--rc", r.color);
+      const i = el("i", "reloc-chip-dot"); i.style.background = r.color;
+      b.appendChild(i);
+      b.appendChild(el("strong", null, r.name));
+      b.appendChild(el("span", "reloc-chip-cat", r.category));
+      const meta = el("span", "reloc-chip-meta");
+      meta.dataset.role = "meta";
+      b.appendChild(meta);
+      b.addEventListener("click", () => selectRelocRegion(state.relocRegion === r.id ? null : r.id));
+      li.appendChild(b); ul.appendChild(li);
+    });
+
+    // 기관 선택
+    const sel = $("#relocInstSel");
+    sel.textContent = "";
+    const o0 = document.createElement("option"); o0.value = "all"; o0.textContent = "전체 기관";
+    sel.appendChild(o0);
+    doc.institutions.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).forEach((i) => {
+      const o = document.createElement("option"); o.value = i.id; o.textContent = i.name;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", (e) => {
+      state.relocInst = e.target.value;
+      syncRelocUI(); renderRelocList(); renderRelocInstCards();
+    });
+    $("#relocD3Only").addEventListener("click", () => {
+      state.relocD3 = !state.relocD3;
+      syncRelocUI(); renderRelocList();
+    });
+    $("#relocReset").addEventListener("click", () => selectRelocRegion(null));
+    $("#relocMapBack").addEventListener("click", () => selectRelocRegion(null));
+
+    buildRelocMapSvg();
+  }
+
+  /* 전국 지도: 시·도 17개 + 권역 콜아웃(라벨). 시·군·구 레이어는 확대할 때 그린다. */
+  function buildRelocMapSvg() {
+    const svg = $("#relocMap");
+    svg.textContent = "";
+    const doc = relocDoc();
+    const provToRegion = {};
+    doc.regions.forEach((r) => r.provinces.forEach((p) => { provToRegion[p] = r.id; }));
+
+    const gProv = svgEl("g", { class: "reloc-layer reloc-provs" });
+    state.reloc.map.provinces.forEach((p) => {
+      const path = svgEl("path", { d: p.d, class: "reloc-prov", "data-prov": p.id });
+      const rid = provToRegion[p.id];
+      if (rid) {
+        const r = relocRegion(rid);
+        path.setAttribute("data-region", rid);
+        path.style.setProperty("--rc", r.color);
+        path.classList.add("on");
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.setAttribute("aria-label", r.name + " 권역 — 누르면 이 권역으로 확대합니다");
+        const go = () => selectRelocRegion(rid);
+        path.addEventListener("click", (e) => { e.stopPropagation(); go(); });
+        path.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+        });
+      } else {
+        path.classList.add("off");
+      }
+      gProv.appendChild(path);
+    });
+    svg.appendChild(gProv);
+
+    svg.appendChild(svgEl("g", { id: "relocSigungu", class: "reloc-layer reloc-sgg-layer" }));
+
+    const gCal = svgEl("g", { id: "relocCallouts", class: "reloc-layer reloc-callouts" });
+    doc.regions.forEach((r) => {
+      const c = RELOC_CALLOUT[r.id];
+      if (!c) return;
+      const g = svgEl("g", { class: "reloc-callout", "data-region": r.id, tabindex: "0", role: "button" });
+      g.style.setProperty("--rc", r.color);
+      const [ax, ay] = c.anchor;
+      const lx = c.side === "right" ? c.x + CALLOUT_W : c.x;
+      const ly = c.y + CALLOUT_H / 2;
+      g.appendChild(svgEl("line", { x1: lx, y1: ly, x2: ax, y2: ay, class: "reloc-leader" }));
+      g.appendChild(svgEl("circle", { cx: ax, cy: ay, r: 4.4, class: "reloc-anchor" }));
+      g.appendChild(svgEl("rect", { x: c.x, y: c.y, width: CALLOUT_W, height: CALLOUT_H, rx: 10, class: "reloc-cal-card" }));
+      const t1 = svgEl("text", { x: c.x + 10, y: c.y + 18, class: "reloc-cal-t1" });
+      const t2 = svgEl("text", { x: c.x + 10, y: c.y + 33, class: "reloc-cal-t2" });
+      t1.dataset.role = "t1"; t2.dataset.role = "t2";
+      g.appendChild(t1); g.appendChild(t2);
+      const go = () => selectRelocRegion(r.id);
+      g.addEventListener("click", (e) => { e.stopPropagation(); go(); });
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+      gCal.appendChild(g);
+    });
+    svg.appendChild(gCal);
+
+    // 지도 배경(빈 곳) 클릭 → 확대 해제(전체 보기)
+    svg.addEventListener("click", () => {
+      if (state.relocZoom) selectRelocRegion(null);
+    });
+  }
+
+  function relocZoomBox(regionId) {
+    const r = relocRegion(regionId);
+    if (!r) return RELOC_VB_FULL;
+    // 시·군·구 경계(통계청) 합집합에서 계산한 권역별 확대 상자(먼 섬은 뺐다)
+    let box = r.zoom_bbox;
+    if (!box) {
+      const boxes = (r.provinces || []).map((pid) => (state.reloc.map.provinces.find((p) => p.id === pid) || {}).bbox)
+        .filter(Boolean);
+      if (!boxes.length) return RELOC_VB_FULL;
+      box = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])),
+        Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
+    }
+    const [x0, y0, x1, y1] = box;
+    const w = x1 - x0, h = y1 - y0;
+    const pad = Math.max(w, h) * 0.06;
+    const vx = x0 - pad, vy = y0 - pad, vw = w + pad * 2, vh = h + pad * 2;
+    return `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`;
+  }
+
+  let relocVbAnim = null;
+  function setRelocViewBox(target, animate) {
+    const svg = $("#relocMap");
+    if (relocVbAnim) cancelAnimationFrame(relocVbAnim);
+    const from = (state.relocVb || [0, 0, 560, 1048]).slice();
+    const to = String(target).split(" ").map(Number);
+    if (!animate) {
+      state.relocVb = to;
+      svg.setAttribute("viewBox", to.join(" "));
+      return;
+    }
+    const t0 = performance.now(), dur = 380;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const cur = from.map((v, i) => v + (to[i] - v) * e);
+      state.relocVb = cur;
+      svg.setAttribute("viewBox", cur.map((v) => v.toFixed(1)).join(" "));
+      if (k < 1) relocVbAnim = requestAnimationFrame(step);
+    };
+    relocVbAnim = requestAnimationFrame(step);
+  }
+
+  function renderRelocSigungu(regionId) {
+    const g = $("#relocSigungu");
+    g.textContent = "";
+    const r = relocRegion(regionId);
+    const sgg = (state.reloc.sgg && state.reloc.sgg.provinces) || {};
+    const vb = relocZoomBox(regionId).split(" ").map(Number);
+    const fs = Math.max(1.0, vb[2] * 0.034);
+    const hubs = new Set(r.hub_sigungu || []);
+    const stated = r.sigungu_status === "stated";
+    r.provinces.forEach((pid) => {
+      (sgg[pid] || []).forEach((s) => {
+        const isHub = hubs.has(s.name);
+        const path = svgEl("path", {
+          d: s.d, "data-code": s.code, "data-name": s.name,
+          class: "reloc-sgg" + (isHub ? " hub" : "") + (stated ? " stated" : ""),
+        });
+        path.style.setProperty("--rc", r.color);
+        path.addEventListener("click", (e) => { e.stopPropagation(); showRelocSggInfo(regionId, s); });
+        g.appendChild(path);
+        const t = svgEl("text", {
+          x: s.cx, y: s.cy, "text-anchor": "middle", "font-size": fs.toFixed(2),
+          class: "reloc-sgg-label" + (isHub ? " hub" : ""),
+        });
+        t.textContent = s.label || s.name;
+        g.appendChild(t);
+      });
+    });
+  }
+
+  function showRelocSggInfo(regionId, s) {
+    const r = relocRegion(regionId);
+    const box = $("#relocSggInfo");
+    box.textContent = "";
+    box.hidden = false;
+    box.style.setProperty("--rc", r.color);
+    const isHub = (r.hub_sigungu || []).includes(s.name);
+    box.appendChild(el("strong", null, s.name));
+    let text;
+    if (r.sigungu_status === "stated") {
+      text = `${r.sigungu_note} — 보도자료에 ‘${r.name}’ 배치가 명시되었습니다.`;
+    } else if (isHub) {
+      text = `${r.hub_label} — 보도자료가 밝힌 ‘혁신도시·행복도시 중심 배치’의 중심지입니다. 기관별 세부 입지는 미확정(추후 협의).`;
+    } else {
+      text = "보도자료에 기관별 입지로 명시되지 않은 시·군·구입니다 — 세부 입지 미확정(추후 협의).";
+    }
+    box.appendChild(el("span", null, text));
+    document.querySelectorAll("#relocSigungu .reloc-sgg").forEach((p) => {
+      p.classList.toggle("sel", p.getAttribute("data-code") === s.code);
+    });
+  }
+
+  function zoomRelocTo(regionId) {
+    const svg = $("#relocMap");
+    state.relocZoom = regionId;
+    const r = relocRegion(regionId);
+    const sggProv = (state.reloc.sgg && state.reloc.sgg.provinces) || {};
+    const hasSgg = !!(r && r.provinces.some((pid) => (sggProv[pid] || []).length));
+    svg.classList.add("zoomed");
+    svg.classList.toggle("no-sgg", !hasSgg);
+    svg.setAttribute("data-zoom", regionId);
+    $("#relocMapBack").hidden = false;
+    if (hasSgg) renderRelocSigungu(regionId);
+    setRelocViewBox(hasSgg ? relocZoomBox(regionId) : (
+      // 시·군·구 데이터가 없으면 시·도 경계 상자로 확대
+      (() => {
+        const b = r.provinces.map((pid) => (state.reloc.map.provinces.find((p) => p.id === pid) || {}).bbox).filter(Boolean);
+        const x0 = Math.min(...b.map((v) => v[0])), y0 = Math.min(...b.map((v) => v[1]));
+        const x1 = Math.max(...b.map((v) => v[2])), y1 = Math.max(...b.map((v) => v[3]));
+        const pad = Math.max(x1 - x0, y1 - y0) * 0.08;
+        return `${(x0 - pad).toFixed(1)} ${(y0 - pad).toFixed(1)} ${(x1 - x0 + pad * 2).toFixed(1)} ${(y1 - y0 + pad * 2).toFixed(1)}`;
+      })()), true);
+  }
+
+  function clearRelocZoom(animate) {
+    const svg = $("#relocMap");
+    state.relocZoom = null;
+    svg.classList.remove("zoomed");
+    svg.classList.remove("no-sgg");
+    svg.removeAttribute("data-zoom");
+    $("#relocMapBack").hidden = true;
+    const g = $("#relocSigungu");
+    if (g) g.textContent = "";
+    setRelocViewBox(RELOC_VB_FULL, animate);
+  }
+
+  function selectRelocRegion(id) {
+    state.relocRegion = id || "all";
+    state.relocInst = "all";
+    state.relocSgg = null;
+    $("#relocSggInfo").hidden = true;
+    if (state.relocRegion === "all") clearRelocZoom(true);
+    else zoomRelocTo(state.relocRegion);
+    syncRelocUI();
+    renderRelocList();
+    renderRelocInstCards();
+  }
+
+  function syncRelocUI() {
+    if (!state.reloc) return;
+    const doc = relocDoc();
+    const st = relocStats();
+    const byRegion = st.by_region || {};
+    const byInst = st.by_institution || {};
+    document.querySelectorAll("#relocRegionSeg button").forEach((b) => {
+      b.setAttribute("aria-selected", b.dataset.region === state.relocRegion ? "true" : "false");
+    });
+    document.querySelectorAll("#relocRegionList .reloc-region-chip").forEach((b) => {
+      const id = b.dataset.region;
+      b.classList.toggle("active", id === state.relocRegion);
+      const meta = b.querySelector('[data-role="meta"]');
+      if (meta) meta.textContent = `${byRegion[id] ? byRegion[id].institutions : 0}곳 · 진행중 ${byRegion[id] ? byRegion[id].open : 0}건`;
+    });
+    // 지도 권역 하이라이트 + 콜아웃 숫자 갱신
+    document.querySelectorAll("#relocMap .reloc-prov").forEach((p) => {
+      const rid = p.getAttribute("data-region");
+      if (!rid) return;
+      p.classList.toggle("sel", state.relocZoom === rid);
+      p.classList.toggle("dim", !!state.relocZoom && state.relocZoom !== rid);
+    });
+    document.querySelectorAll("#relocCallouts .reloc-callout").forEach((g) => {
+      const rid = g.getAttribute("data-region");
+      const r = relocRegion(rid);
+      const t1 = g.querySelector('[data-role="t1"]');
+      const t2 = g.querySelector('[data-role="t2"]');
+      if (t1) t1.textContent = `${r ? r.name : rid} · ${byRegion[rid] ? byRegion[rid].institutions : 0}곳`;
+      if (t2) t2.textContent = `진행중 ${byRegion[rid] ? byRegion[rid].open : 0}건`;
+      if (r) g.setAttribute("aria-label", `${r.name} 권역: 기관 ${byRegion[rid] ? byRegion[rid].institutions : 0}곳, 진행중 공고 ${byRegion[rid] ? byRegion[rid].open : 0}건 — 누르면 확대합니다`);
+    });
+    $("#relocInstSel").value = state.relocInst;
+    $("#relocD3Only").setAttribute("aria-pressed", state.relocD3 ? "true" : "false");
+    const dirty = state.relocRegion !== "all" || state.relocInst !== "all" || state.relocD3;
+    $("#relocReset").hidden = !dirty;
+  }
+
+  function relocPasses(j) {
+    if (state.relocRegion !== "all" && j.region_id !== state.relocRegion) return false;
+    if (state.relocInst !== "all" && j.institution_id !== state.relocInst) return false;
+    if (state.relocD3) {
+      if (j.date_kind !== "deadline" || !j.end_date) return false;
+      const diff = daysBetween(todayISO(), j.end_date);
+      if (diff === null || diff < 0 || diff > 3) return false;
+    }
+    return true;
+  }
+
+  function relocSort(list) {
+    const arr = list.slice();
+    arr.sort((a, b) => {
+      const ea = a.date_kind === "deadline" ? a.end_date : "9999-12-31";
+      const eb = b.date_kind === "deadline" ? b.end_date : "9999-12-31";
+      if (ea !== eb) return ea.localeCompare(eb);
+      return (b.posted_date || "").localeCompare(a.posted_date || "");
+    });
+    return arr;
+  }
+
+  function relocJobCard(job) {
+    const li = el("li", "job reloc-job");
+    li.dataset.id = job.id;
+    li.tabIndex = 0;
+    li.setAttribute("role", "button");
+    const inst = relocInst(job.institution_id);
+    const region = relocRegion(job.region_id);
+    const top = el("div", "job-top");
+    top.appendChild(logoNode({
+      name: job.institution, badge: inst ? inst.badge : "", color: inst ? inst.color : "#4e5968",
+      logo: inst ? inst.logo : "",
+    }, "sm"));
+    top.appendChild(el("span", "bank-name", job.institution));
+    if (region) {
+      const rt = el("span", "tag reloc-region-tag", region.name);
+      rt.style.background = region.soft; rt.style.color = region.color;
+      top.appendChild(rt);
+    }
+    const dd = ddayTag(job);
+    if (dd) top.appendChild(dd);
+    li.appendChild(top);
+    li.appendChild(el("h3", "job-title", job.title));
+    const meta = el("div", "job-meta");
+    meta.appendChild(el("span", "tag cat", job.category || "기타"));
+    meta.appendChild(el("span", "tag reloc-regular", "정규직"));
+    if (job.region) meta.appendChild(el("span", "tag region", job.region));
+    meta.appendChild(el("span", "sep", "·"));
+    const period = job.date_kind === "deadline"
+      ? fmtRange(job.start_date, job.end_date)
+      : (job.posted_date ? `${fmtDot(job.posted_date)} 게시 · 마감일 미확인` : "마감일 미확인");
+    meta.appendChild(el("span", null, period));
+    li.appendChild(meta);
+    if (inst) {
+      const sg = el("p", "reloc-job-sgg");
+      sg.textContent = inst.sigungu
+        ? `이전 예정지: ${region ? region.name : ""} ${inst.sigungu} (${inst.sigungu_basis || "보도자료 명시"})`
+        : `이전 예정지: ${region ? region.name : ""} · 세부 입지 미확정(추후 협의)`;
+      li.appendChild(sg);
+    }
+    const open = () => openModal(job);
+    li.addEventListener("click", open);
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    return li;
+  }
+
+  function renderRelocList() {
+    if (!state.reloc) return;
+    const all = relocJobs();
+    const list = relocSort(all.filter(relocPasses));
+    const ul = $("#relocJobList");
+    ul.textContent = "";
+    list.forEach((j) => ul.appendChild(relocJobCard(j)));
+    $("#relocListCount").textContent = `${list.length}건`;
+    $("#relocEmpty").hidden = list.length > 0;
+    $("#relocCount").textContent = `${all.length}건 진행중`;
+    const parts = [];
+    if (state.relocRegion !== "all") {
+      const r = relocRegion(state.relocRegion);
+      if (r) parts.push(`${r.name} 권역`);
+    }
+    if (state.relocInst !== "all") {
+      const i = relocInst(state.relocInst);
+      if (i) parts.push(i.name);
+    }
+    if (state.relocD3) parts.push("D-3 이내");
+    $("#relocListTitle").textContent = parts.length ? parts.join(" · ") : "전체 권역";
+  }
+
+  function renderRelocInstCards() {
+    if (!state.reloc) return;
+    const doc = relocDoc();
+    const byInst = relocStats().by_institution || {};
+    const grid = $("#relocInstGrid");
+    grid.textContent = "";
+    const list = doc.institutions.slice().sort((a, b) => (a.order || 0) - (b.order || 0))
+      .filter((i) => state.relocRegion === "all" || i.region_id === state.relocRegion);
+    list.forEach((inst) => {
+      const r = relocRegion(inst.region_id);
+      const n = byInst[inst.id] || 0;
+      const card = el("div", "reloc-inst-card" + (n ? "" : " quiet") + (state.relocInst === inst.id ? " sel" : ""));
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.dataset.inst = inst.id;
+      card.style.setProperty("--rc", inst.color);
+      const top = el("div", "reloc-inst-top");
+      top.appendChild(logoNode({ name: inst.name, logo: inst.logo, badge: inst.badge, color: inst.color }, "md"));
+      const names = el("div", "reloc-inst-names");
+      names.appendChild(el("span", "reloc-inst-name", inst.name));
+      names.appendChild(el("span", "reloc-inst-cat", `${r ? r.name : ""} · ${inst.category}`));
+      top.appendChild(names);
+      card.appendChild(top);
+      const nums = el("div", "reloc-inst-nums");
+      nums.appendChild(el("b", null, String(n)));
+      nums.appendChild(el("span", null, "건 진행중"));
+      card.appendChild(nums);
+      if (inst.sigungu) {
+        card.appendChild(el("span", "reloc-sgg-badge stated", `${inst.sigungu} · 보도자료 명시`));
+      } else {
+        card.appendChild(el("span", "reloc-sgg-badge", "세부 입지 미확정(추후 협의)"));
+      }
+      if (inst.condition) card.appendChild(el("span", "reloc-cond", "법령 개정·협의 후 추진"));
+      const a = document.createElement("a");
+      a.className = "reloc-inst-link";
+      a.href = safeHref(inst.url) || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = `${inst.url_label || "공식 채용사이트"} ↗`;
+      a.addEventListener("click", (e) => e.stopPropagation());
+      card.appendChild(a);
+      const toggle = () => {
+        state.relocInst = state.relocInst === inst.id ? "all" : inst.id;
+        if (state.relocRegion !== "all" && inst.region_id !== state.relocRegion) state.relocRegion = "all";
+        syncRelocUI(); renderRelocList(); renderRelocInstCards();
+        if (state.relocInst !== "all") {
+          const el2 = $("#relocJobList");
+          if (el2) window.scrollTo({ top: el2.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
+        }
+      };
+      card.addEventListener("click", toggle);
+      card.addEventListener("keydown", (e) => {
+        if (e.target !== card) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+      grid.appendChild(card);
+    });
+    $("#relocInstCount").textContent = `${list.length}곳`;
+  }
+
+  function renderRelocStatus() {
+    const ul = $("#relocStatusList");
+    if (!ul || !state.reloc) return;
+    ul.textContent = "";
+    const src = (state.reloc.jobs && state.reloc.jobs.sources) || [];
+    src.forEach((s) => {
+      const li = el("li", "reloc-status" + (s.ok ? "" : " fail"));
+      const head = el("div", "reloc-status-head");
+      head.appendChild(el("span", "reloc-status-dot " + (s.ok ? "ok" : "fail"), s.ok ? "✓" : "✕"));
+      head.appendChild(el("strong", null, s.name));
+      head.appendChild(el("span", "reloc-status-cnt", `${s.count}건`));
+      li.appendChild(head);
+      li.appendChild(el("p", "reloc-status-path", s.path || (s.ok ? "" : "수집 경로 없음")));
+      if (s.note) li.appendChild(el("p", "reloc-status-note", s.note));
+      if (s.url) {
+        const a = document.createElement("a");
+        a.className = "reloc-status-link";
+        a.href = safeHref(s.url) || "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "공식 채용사이트 ↗";
+        li.appendChild(a);
+      }
+      ul.appendChild(li);
+    });
+    const st = relocStats();
+    $("#relocStatusCount").textContent = `${st.sources_ok || 0}/${st.sources_total || 0}곳`;
+  }
+
   /* ── 모달 ───────────────────────────────────────────── */
   let lastFocused = null;
   function openModal(job) {
@@ -504,6 +1045,17 @@
       ["업권", GROUP_LABEL[job.group] || "기타"],
       ["채용구분", job.category || "기타"],
     ];
+    if (job.group === "relocation") {
+      const rg = relocRegion(job.region_id);
+      const inr = relocInst(job.institution_id);
+      if (rg) rows.push(["이전 권역", `${rg.name} (${rg.category})`]);
+      if (inr) {
+        rows.push(["이전 예정지", inr.sigungu
+          ? `${rg ? rg.name : ""} ${inr.sigungu} (${inr.sigungu_basis || "보도자료 명시"})`
+          : `${rg ? rg.name : ""} · 세부 입지 미확정(추후 협의)`]);
+      }
+      if (inr && inr.condition) rows.push(["추진 조건", inr.condition_note || "법령 개정·협의 후 추진"]);
+    }
     if (job.role) rows.push(["직무", job.role]);
     rows.push(["접수기간", fmtRange(job.start_date, job.end_date)]);
     if (job.date_kind !== "deadline") rows.push(["마감일", "원문에서 확인 필요"]);
@@ -528,7 +1080,7 @@
   }
 
   /* ── 탭·라우팅 ──────────────────────────────────────── */
-  const VIEWS = { calendar: "#viewCalendar", list: "#viewList", banks: "#viewBanks" };
+  const VIEWS = { calendar: "#viewCalendar", list: "#viewList", banks: "#viewBanks", relocation: "#viewRelocation" };
   function setView(name, opts) {
     if (!VIEWS[name]) name = "calendar";
     state.view = name;
@@ -546,7 +1098,9 @@
 
   function applyRoute(hash) {
     const name = (hash || "").replace("#", "").trim();
-    setView(VIEWS[name] ? name : "calendar", { keepHash: true });
+    const v = VIEWS[name] ? name : "calendar";
+    setView(v, { keepHash: true });
+    if (v === "relocation") renderRelocation();
   }
 
   function syncFilterUI() {
@@ -570,6 +1124,7 @@
         if (b.dataset.view === "calendar") renderCalendar();
         if (b.dataset.view === "list") renderList();
         if (b.dataset.view === "banks") renderBanks();
+        if (b.dataset.view === "relocation") renderRelocation();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
