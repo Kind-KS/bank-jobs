@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T13:50:50+09:00",
- "today": "2026-12-29",
+ "generated_at": "2026-12-30T12:41:05+09:00",
+ "today": "2026-12-30",
  "policy": "정규직 공개채용만(계약직·기간제·위촉직·무기계약직·대체직·파트타임·시간제·보조직·퇴직자 재채용·체험형 인턴·상시 인재풀 제외, 채용연계형 인턴 포함)",
  "stats": {
   "jobs": 2,
@@ -10,7 +10,7 @@
   "sources_ok": 23,
   "sources_total": 24,
   "excluded_contract": 5,
-  "closed": 34,
+  "closed": 32,
   "by_region": {
    "sejong": {
     "name": "세종",
@@ -382,11 +382,11 @@
    "channel": "site",
    "ok": true,
    "count": 0,
-   "scanned": 2,
+   "scanned": 0,
    "excluded_contract": 0,
-   "closed": 2,
-   "path": "우체국금융개발원 채용 홈페이지(recruit.posid.or.kr)",
-   "note": "",
+   "closed": 0,
+   "path": " + 알리오(공공기관 채용정보) 진행중 공고 검색",
+   "note": "공식 채용사이트 수집 실패: GET 실패: https://recruit.posid.or.kr/MAIN.inbus (<urlopen error timed out>) — 알리오로 보완",
    "url": "https://recruit.posid.or.kr/",
    "alio_checked": true,
    "via_alio": false
@@ -449,7 +449,7 @@
    "date_kind": "deadline",
    "url": "https://sema.career.co.kr/jobs/jobs_view.asp?ID=1003",
    "source_id": "career24",
-   "updated_at": "2026-12-29T13:50:50+09:00",
+   "updated_at": "2026-12-30T12:41:05+09:00",
    "institution": "과학기술인공제회",
    "institution_id": "sema",
    "region_id": "jeonbuk",
@@ -467,7 +467,7 @@
    "date_kind": "posted",
    "url": "https://www.nfcf.or.kr/forest/user.tdf?a=user.board.BoardApp&c=2002&d=&board_id=GPB_RECRUIT&mc=KOR_RCT_NTC&ctx=&skin=&seq=3687&search_cons_with_keyword=&search_cons_without_keyword=&clobs=&sel_basic=&searchVal=&cp=1&pg=1&basic=&isSearch=",
    "source_id": "reuse",
-   "updated_at": "2026-12-29T13:50:50+09:00",
+   "updated_at": "2026-12-30T12:41:05+09:00",
    "institution": "산림조합중앙회",
    "institution_id": "nfcf",
    "region_id": "gyeongbuk",
